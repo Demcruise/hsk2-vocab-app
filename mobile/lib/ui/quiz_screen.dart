@@ -26,6 +26,7 @@ class _Q {
   final int ansIdx; // index of the correct option in [opts]
   int selMc = -1; // picked option index
   bool firstTry = true;
+  bool showText = false; // listening hint: reveal hanzi + pinyin
   _Q(this.word, this.sent, this.answer, this.bank,
       {this.type = QType.bank, this.ch, this.opts = const [], this.ansIdx = -1});
 }
@@ -392,20 +393,45 @@ class QuizScreenState extends State<QuizScreen> {
   Widget _bankBody(_Q q, bool dark, {bool listenMode = false}) {
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       if (listenMode && !_answered)
-        Center(
-          child: GestureDetector(
-            onTap: () => widget.tts.speak(q.sent.hanzi),
-            child: Container(
-              width: 110, height: 110,
-              decoration: BoxDecoration(
-                color: Duo.blueLight.withValues(alpha: dark ? .18 : 1),
-                shape: BoxShape.circle,
-                border: Border.all(color: Duo.blue, width: 3),
+        Column(children: [
+          Center(
+            child: GestureDetector(
+              onTap: () => widget.tts.speak(q.sent.hanzi),
+              child: Container(
+                width: 110, height: 110,
+                decoration: BoxDecoration(
+                  color: Duo.blueLight.withValues(alpha: dark ? .18 : 1),
+                  shape: BoxShape.circle,
+                  border: Border.all(color: Duo.blue, width: 3),
+                ),
+                child: const Icon(Icons.volume_up_rounded, size: 52, color: Duo.blue),
               ),
-              child: const Icon(Icons.volume_up_rounded, size: 52, color: Duo.blue),
             ),
           ),
-        )
+          const SizedBox(height: 10),
+          GestureDetector(
+            onTap: () => setState(() => q.showText = !q.showText),
+            child: Text(q.showText ? '🙈 Hide text' : '👁 Show text',
+                style: duoFont(size: 13, weight: FontWeight.w800, color: Duo.blue)),
+          ),
+          if (q.showText) ...[
+            const SizedBox(height: 10),
+            Container(
+              width: double.infinity,
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: Theme.of(context).cardColor,
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(color: Theme.of(context).dividerColor, width: 2),
+              ),
+              child: Column(children: [
+                _bubbleText(q, dark),
+                const SizedBox(height: 4),
+                Text(q.sent.pinyin, style: duoFont(size: 13, weight: FontWeight.w700, color: Duo.blue)),
+              ]),
+            ),
+          ],
+        ])
       else
         _bubbleRow(q, dark),
       const SizedBox(height: 16),
