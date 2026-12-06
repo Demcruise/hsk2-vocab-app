@@ -484,6 +484,7 @@ html[data-theme="dark"] .hz.open{background:#4A3F14;color:#FFD966;box-shadow:0 0
 .ex-chip.used{opacity:.28;pointer-events:none;cursor:default}
 .ex-chip.in-ans{background:var(--green-l);border-color:var(--green);color:var(--green-d)}
 html[data-theme="dark"] .ex-chip.in-ans{color:var(--green)}
+.ex-chip .chip-py{display:block;font-size:10.5px;font-weight:700;color:var(--blue-text);margin-top:2px}
 .ex-bank{display:flex;flex-wrap:wrap;gap:9px;min-height:80px}
 .ex-foot{padding:10px 0 4px}
 .ex-foot.hidden{display:none}
@@ -1193,9 +1194,9 @@ function renderVocab(){let q=document.getElementById('vocabSearch').value.toLowe
 function jumpToVocab(id){for(let k=0;k<vocab.length;k++)if(vocab[k].id===id){S.mode='all';applyMode();let j=cv.indexOf(k);if(j>=0){switchScreen('learn');sessKey=null;openSession('Card #'+id);showCard(j);}break;}}
 
 // ===== WORD-BANK EXERCISE (gaya Duolingo "Translate this sentence") =====
-let exPinyin=true;try{exPinyin=localStorage.getItem('khsk-expinyin')!=='0';}catch(e){}
-function setExPinyin(on){exPinyin=!!on;try{localStorage.setItem('khsk-expinyin',exPinyin?'1':'0');}catch(e){}renderExPinyin();let q=S.qList&&S.qList[S.qIdx];if(q&&!S.qDone)showQ();}
-function openQSettings(){renderExPinyin();document.getElementById('quizSettings').className='sd open';}
+// Pinyin hints are level-driven: always on for HSK 1–2 quizzes, off from HSK 3 up.
+function usePinyin(){let k=LEVELS[LEVEL];let s=String((k&&(k.label||k.key))||LEVEL||'');let m=s.match(/HSK\s*(\d+)/i)||s.match(/(\d)/);return m?+m[1]<=2:true;}
+function openQSettings(){renderExPinyin();let n=document.getElementById('pyRule');if(n)n.textContent=usePinyin()?'Pinyin is always shown in HSK 1–2 quizzes. It is never shown when pinyin is the answer.':'Pinyin hints are off from HSK 3 up.';document.getElementById('quizSettings').className='sd open';}
 function closeQSettings(){document.getElementById('quizSettings').className='sd';}
 let exListen=true;try{exListen=localStorage.getItem('khsk-exlisten')!=='0';}catch(e){}
 let noListen=false;
@@ -1203,7 +1204,7 @@ function exListenOK(){return exListen&&!noListen;}
 function setListen(on){exListen=!!on;try{localStorage.setItem('khsk-exlisten',exListen?'1':'0');}catch(e){}renderListenToggle();}
 function renderListenToggle(){let on=document.getElementById('listenOn'),off=document.getElementById('listenOff');if(on)on.className=exListen?'active':'';if(off)off.className=exListen?'':'active';}
 function cantListen(){let q=S.qList&&S.qList[S.qIdx];if(!q||q.type!=='listen'||S.qDone)return;noListen=true;S.qList[S.qIdx]=buildQTyped(q.word,S.qIdx);toast('Listening exercises off for this session');showQ();}
-function renderExPinyin(){let py=document.getElementById('exPy');if(py)py.className='ex-py'+(exPinyin?'':' hidden');let on=document.getElementById('pyOn'),off=document.getElementById('pyOff');if(on)on.className=exPinyin?'active':'';if(off)off.className=exPinyin?'':'active';}
+function renderExPinyin(){let py=document.getElementById('exPy');if(py)py.className='ex-py'+(usePinyin()?'':' hidden');}
 
 function exTokens(s){return s.split(/\s+/).filter(Boolean);}
 function exNorm(s){return s.toLowerCase().replace(/[.,!?…'"()\-—;:]/g,'').replace(/\s+/g,' ').trim();}
@@ -1268,13 +1269,13 @@ function showQ(){
 
 function renderExAnswer(){
   let q=S.qList[S.qIdx],box=document.getElementById('exAnswer');let h='';
-  q.sel.forEach(function(bi,j){h+='<button class="ex-chip in-ans" onclick="tapAns('+j+')">'+exEsc(q.bank[bi])+'</button>';});
+  q.sel.forEach(function(bi,j){h+='<button class="ex-chip in-ans" onclick="tapAns('+j+')">'+chipLabel(q,q.bank[bi])+'</button>';});
   box.innerHTML=h||'<span class="ex-ans-hint"></span>';
   document.getElementById('checkBtn').disabled=q.sel.length===0;
 }
 function renderExBank(){
   let q=S.qList[S.qIdx],box=document.getElementById('exBank');let h='';
-  q.bank.forEach(function(t,i){let used=q.sel.includes(i);h+='<button class="ex-chip'+(used?' used':'')+'" '+(used?'disabled':'')+' onclick="tapBank('+i+')">'+exEsc(t)+'</button>';});
+  q.bank.forEach(function(t,i){let used=q.sel.includes(i);h+='<button class="ex-chip'+(used?' used':'')+'" '+(used?'disabled':'')+' onclick="tapBank('+i+')">'+chipLabel(q,t)+'</button>';});
   if(q.type==='zh')h+='<button class="ex-zh-toggle" onclick="toggleZhInput()">USE KEYBOARD</button>';
   box.innerHTML=h;
 }
@@ -1602,6 +1603,17 @@ function renderQuizPicker(){
 }
 const UNIT_COLOR={dasar:'#58CC02',waktu:'#1CB0F6',orang:'#FF9600',tubuh:'#FF4B4B',makan:'#FFC800',rumah:'#A560E8',sekolah:'#2B70C9',jalan:'#FF86D0',belanja:'#CE82FF',hobi:'#8ED8F8',alam:'#58CC02',sifat:'#FF4B4B',umum:'#1CB0F6',fungsi:'#A560E8'};
 
+// Pinyin for a zh word-bank chip: whole-word match first, else per-character.
+function chipPinyin(t){
+  let w=vocab.find(function(x){return x.hanzi===t;});
+  if(w)return w.pinyin;
+  return t.split('').map(charPinyin).join(' ').trim();
+}
+function chipLabel(q,t){
+  let h=exEsc(t);
+  if(q.type==='zh'&&usePinyin()){let py=chipPinyin(t);if(py)h+='<span class="chip-py">'+exEsc(py)+'</span>';}
+  return h;
+}
 // Wrong-answer fallback for every question type — MC/fill/zh/match have no q.ans.
 function correctAnswerText(q){
   if(q.ans&&q.ans.length)return q.ans.join(' ');
@@ -1618,7 +1630,7 @@ function resolveQ(ok,ansHtml){
   let id=q.id+'';if(!S.prog[id])S.prog[id]={l:0,c:0,w:0,t:''};
   srsGrade(q.id,ok?'good':'again');S.ty=S.ty||{};let tyc=S.ty[q.type]=S.ty[q.type]||[0,0];tyc[1]++;if(ok)tyc[0]++; // before the counters below change (seeding reads them)
   // reveal kalimat untuk tipe listen
-  if(q.type==='listen'){let s=document.getElementById('exSent');if(s)s.innerHTML=segSentence(q.sent[0],q.word.hanzi);}
+  if(q.type==='listen'){let s=document.getElementById('exSent');if(s)s.innerHTML=segSentence(q.sent[0],q.word.hanzi);let ep=document.getElementById('exPy');if(ep)ep.textContent=usePinyin()?q.sent[1]:'';}
   if(ok){
     S.qRight++;S.qRow++;sfx('correct.wav');addXP(10);
     S.prog[id].c++;S.prog[id].l=Math.min(3,(S.prog[id].l||0)+.5);S.prog[id].t=new Date().toISOString();
@@ -1632,7 +1644,7 @@ function resolveQ(ok,ansHtml){
     S.prog[id].w++;
     let sk=SKILL_MISS[q.type];if(sk)S.prog[id][sk]=(S.prog[id][sk]||0)+1;
     band.className='quiz-band show bad';ic.textContent='\u2717';
-    r.innerHTML='Correct answer: '+(ansHtml||('<b>'+exEsc(correctAnswerText(q))+'</b>'))+meaningLine(q);
+    r.innerHTML='Correct answer: '+(ansHtml||('<b>'+exEsc(correctAnswerText(q))+'</b>'))+(q.type==='listen'?'':meaningLine(q));
     // Missed exercises come back at the end, flagged as PREVIOUS MISTAKE (fresh state).
     if(S.qIdx+1<S.qList.length)S.qList.push(Object.assign({},q,{sel:[],firstTry:false,again:true,selMc:-1,matched:[],miss:0,pick:null,typed:false,input:''}));
   }
@@ -1685,7 +1697,7 @@ function renderBankQ(q){
     speak(q.sent[0]);
   }else{
     document.getElementById('exSent').innerHTML=segSentence(q.sent[0],q.word.hanzi);
-    document.getElementById('exPy').textContent=exPinyin?q.sent[1]:'';
+    document.getElementById('exPy').textContent=usePinyin()?q.sent[1]:'';
     speak(q.sent[0]);
   }
   document.getElementById('exTts').onclick=function(){speak(q.sent[0]);};
@@ -1695,7 +1707,7 @@ function renderSpeakQ(q){
   document.getElementById('exPrompt').textContent='Say this sentence';
   document.getElementById('exBubbleRow').style.display='';
   document.getElementById('exSent').innerHTML=segSentence(q.sent[0],q.word.hanzi);
-  document.getElementById('exPy').textContent=exPinyin?q.sent[1]:'';
+  document.getElementById('exPy').textContent=usePinyin()?q.sent[1]:'';
   document.getElementById('exTts').onclick=function(){speak(q.sent[0]);};
   document.getElementById('exAnswer').className='hidden';
   document.getElementById('exBank').className='hidden';
@@ -1714,7 +1726,7 @@ function renderMCQ(q){
   document.getElementById('exWriteZone').className='hidden';
   let isPy=q.type==='py2hz';
   document.getElementById('exSent').innerHTML='<span class="ex-mc-tgt'+(isPy?' py':'')+'">'+exEsc(isPy?q.word.pinyin:q.word.hanzi)+'</span>';
-  document.getElementById('exPy').textContent=(q.type==='hz2mn'&&exPinyin)?q.word.pinyin:'';
+  document.getElementById('exPy').textContent=(q.type==='hz2mn'&&usePinyin())?q.word.pinyin:'';
   document.getElementById('exTts').onclick=function(){speak(q.word.hanzi);};
   try{speak(q.word.hanzi);}catch(e){}
   let box=document.getElementById('exBank');box.className='ex-mc';
@@ -1757,7 +1769,7 @@ function buildFill(v){
 // Fill-in-blank pinyin: whole sentence with the answer word's pinyin masked.
 // Hidden when the word's pinyin can't be found at a syllable boundary (tone sandhi etc).
 function fillPinyin(q){
-  if(!exPinyin)return '';
+  if(!usePinyin())return '';
   let s=q.sent[1],w=q.word.pinyin.toLowerCase(),L=s.toLowerCase(),i=-1;
   for(let p=0;(p=L.indexOf(w,p))>=0;p++){
     let b=p===0||L[p-1]===' ',e=p+w.length===L.length||/[\s.,!?;:'"’]/.test(L[p+w.length]);
@@ -1799,7 +1811,7 @@ function renderMatchQ(q){
   let byId={};q.pairs.forEach(function(w){byId[w.id]=w;});
   let btn=function(side,id,label,cls){
     let done=q.matched.indexOf(id)>=0,sel=q.pick&&q.pick.side===side&&q.pick.id===id;
-    let inner=exEsc(label)+(side==='R'&&exPinyin?'<span class="mb-py">'+exEsc(byId[id].pinyin)+'</span>':'');
+    let inner=exEsc(label)+(side==='R'&&usePinyin()?'<span class="mb-py">'+exEsc(byId[id].pinyin)+'</span>':'');
     return '<button class="ex-match-btn'+cls+(done?' done':'')+(sel?' sel':'')+'" '+(done?'disabled':'')+' data-side="'+side+'" data-id="'+id+'" onclick="pickMatch(\''+side+'\','+id+')">'+inner+'</button>';
   };
   let box=document.getElementById('exBank');box.className='ex-match';
@@ -1812,7 +1824,7 @@ function pickMatch(side,id){
   if(side==='R'){let w=q.pairs.find(function(x){return x.id===id;});if(w)speak(w.hanzi);}
   if(!q.pick||q.pick.side===side){q.pick={side:side,id:id};renderMatchQ(q);return;}
   if(q.pick.id===id){q.matched.push(id);q.pick=null;renderMatchQ(q);
-    if(q.matched.length===q.pairs.length)resolveQ(q.miss===0,q.pairs.map(function(w){return '<b>'+exEsc(w.hanzi)+'</b> '+exEsc(shortMeaning(w.meaning));}).join(' · '));
+    if(q.matched.length===q.pairs.length)resolveQ(q.miss===0,q.pairs.map(function(w){return '<b>'+exEsc(w.hanzi)+'</b> '+exEsc(w.pinyin)+' — '+exEsc(shortMeaning(w.meaning));}).join(' · '));
     return;}
   q.miss++;let a=q.pick;q.pick=null;renderMatchQ(q);
   document.querySelectorAll('#exBank .ex-match-btn').forEach(function(b){
@@ -1859,7 +1871,7 @@ function renderWriteQ(q){
   document.getElementById('exPrompt').textContent='Write this character';
   document.getElementById('exBubbleRow').style.display='';
   document.getElementById('exSent').innerHTML='<span class="ex-w nw">'+exEsc(q.ch)+'</span> <span style="font-size:15px;color:var(--text-light)">from 「'+exEsc(q.word.hanzi)+'」 = '+exEsc(q.word.meaning)+'</span>';
-  document.getElementById('exPy').textContent=exPinyin?q.word.pinyin:'';
+  document.getElementById('exPy').textContent=usePinyin()?q.word.pinyin:'';
   document.getElementById('exTts').onclick=function(){speak(q.ch);};
   document.getElementById('exAnswer').className='hidden';
   document.getElementById('exBank').className='hidden';
@@ -1890,7 +1902,7 @@ function checkAns(){
   }
   if(MC_FIELD[q.type]||q.type==='fill'){
     if(q.selMc<0)return;
-    if(q.type==='fill'){let fs=document.getElementById('exSent');if(fs)fs.innerHTML=segSentence(q.sent[0],q.word.hanzi);}
+    if(q.type==='fill'){let fs=document.getElementById('exSent');if(fs)fs.innerHTML=segSentence(q.sent[0],q.word.hanzi);let ep=document.getElementById('exPy');if(ep)ep.textContent=usePinyin()?q.sent[1]:'';}
     let ok=q.selMc===q.ansIdx;
     document.querySelectorAll('#exBank .ex-mc-opt').forEach(function(b,j){
       b.disabled=true;
@@ -1898,7 +1910,7 @@ function checkAns(){
       else if(j===q.selMc)b.className='ex-mc-opt no';
       else b.className='ex-mc-opt off';
     });
-    resolveQ(ok,'<b>'+exEsc(q.opts[q.ansIdx])+'</b>');
+    resolveQ(ok,'<b>'+exEsc(q.opts[q.ansIdx])+'</b>'+(q.type==='fill'?'<span class="qb-meaning">'+exEsc(q.sent[1])+'</span>':''));
     return;
   }
   if(q.type&&q.type!=='bank'&&q.type!=='listen')return;
@@ -2588,7 +2600,9 @@ function unitCharacters(){
     return {key:u.key,name:u.name,intro:intro,reused:reused};
   });
 }
-function charPinyin(c){let d=HANZI_DATA[c];if(d&&d[0])return d[0];let v=vocab.find(function(x){return x.hanzi===c;});return v?v.pinyin:'';}
+// HSK1-only chars absent from HANZI_DATA (names & words outside the vocab list: 咖啡, 钥匙…).
+const EXTRA_PY={饿:'è',把:'bǎ',每:'měi',右:'yòu',担:'dān',麻:'má',烦:'fán',咖:'kā',啡:'fēi',辣:'là',首:'shǒu',椒:'jiāo',双:'shuāng',城:'chéng',始:'shǐ',台:'tái',俩:'liǎ',顿:'dùn',张:'zhāng',踢:'tī',足:'zú',香:'xiāng',蕉:'jiāo',趟:'tàng',冰:'bīng',箱:'xiāng',玛:'mǎ',丽:'lì',陪:'péi',渴:'kě',李:'lǐ',盒:'hé',王:'wáng',步:'bù',厕:'cè',减:'jiǎn',总:'zǒng',吵:'chǎo',戏:'xì',案:'àn',容:'róng',易:'yì',陈:'chén',赵:'zhào',聪:'cōng',需:'xū',跳:'tiào',舞:'wǔ',美:'měi',聊:'liáo',钥:'yào',匙:'shi',附:'fù',父:'fù',母:'mǔ'};
+function charPinyin(c){let d=HANZI_DATA[c];if(d&&d[0])return d[0];let v=vocab.find(function(x){return x.hanzi===c;});return v?v.pinyin:(EXTRA_PY[c]||'');}
 function renderCharUnits(){
   let host=document.getElementById('hzPaneChars');if(!host)return;
   loadHW().then(function(){
@@ -2840,7 +2854,7 @@ applyTheme(document.documentElement.dataset.theme==='dark'?'dark':'light');
 <!-- Unit guidebook overlay -->
 <div id="guideView" role="dialog" aria-label="Unit guidebook"><div class="wr-view-top"><button class="icon-btn" onclick="closeGuide()" title="Close" aria-label="Close guidebook"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg></button><b style="font-size:16px">📖 Guidebook</b></div><div class="gd-body" id="gdBody"></div></div>
 <div id="badgeView" class="sd" role="dialog" aria-modal="true" aria-labelledby="bvName"><div class="sd-card"><div class="bv-ring" id="bvRing"><span id="bvIcon" aria-hidden="true"></span></div><div class="bv-kicker">Badge unlocked!</div><h2 id="bvName"></h2><div class="bv-tier" id="bvTier"></div><p id="bvDesc"></p><button class="btn pri wide" id="bvBtn" onclick="nextBadge()">CONTINUE</button></div></div>
-<div id="quizSettings" class="sd" role="dialog" aria-modal="true" aria-labelledby="qsTitle"><div class="sd-card"><h2 id="qsTitle">⚙️ Quiz settings</h2><div class="set-label">拼音 Pinyin hints</div><p class="save-note">Show pinyin under hanzi during exercises. Never shown when pinyin is the answer.</p><div class="goal-pick" style="grid-template-columns:1fr 1fr"><button id="pyOn" onclick="setExPinyin(1)">With pinyin</button><button id="pyOff" onclick="setExPinyin(0)">No pinyin</button></div><button class="btn pri wide" onclick="closeQSettings()">DONE</button></div></div>
+<div id="quizSettings" class="sd" role="dialog" aria-modal="true" aria-labelledby="qsTitle"><div class="sd-card"><h2 id="qsTitle">⚙️ Quiz settings</h2><div class="set-label">拼音 Pinyin hints</div><p class="save-note" id="pyRule"></p><button class="btn pri wide" onclick="closeQSettings()">DONE</button></div></div>
 <div id="examIntro" class="sd" role="dialog" aria-modal="true" aria-labelledby="eiTitle"><div class="sd-card"><div class="ei-ic" id="eiIcon" aria-hidden="true"></div><h2 id="eiTitle"></h2><p id="eiMsg"></p><div class="ei-meta" id="eiMeta"></div><button class="btn pri wide" id="eiStart">START</button><button class="btn wide mt-8" onclick="closeExamIntro()">NOT NOW</button></div></div>
 <div id="writeView"><div class="wr-view-top"><button class="icon-btn" onclick="closeWrite()" title="Close" aria-label="Close writing practice"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z" fill="currentColor"/></svg></button><div style="font-weight:800;color:var(--text)">Writing Practice</div></div><div class="wr-view-body" id="wrViewBody"></div></div>
 <!-- Speak overlay -->
