@@ -760,6 +760,7 @@ html[data-theme="dark"]{--hm0:#22333B;--hm1:#24461A;--hm2:#3D7A12;--hm3:#58CC02;
 .lst-slow{background:none;border:2px solid var(--border);border-radius:99px;padding:6px 14px;font-size:13px;color:var(--text-light);cursor:pointer;font-family:inherit}
 .lst-skip{background:none;border:none;color:var(--text-light);font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;text-decoration:underline dotted;margin-top:2px}
 .lst-skip:hover{color:var(--text)}
+.lst-sentence{width:100%;margin-top:8px;text-align:center;font-size:20px;font-weight:800;line-height:1.5;color:var(--text)}
 
 /* unit banner quiz btn + book node */
 .ub-quiz{border:2px solid rgba(255,255,255,.5);background:rgba(0,0,0,.15);color:#fff;border-radius:10px;padding:6px 10px;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit;min-height:40px}
@@ -1646,7 +1647,7 @@ function resolveQ(ok,ansHtml){
     band.className='quiz-band show bad';ic.textContent='\u2717';
     r.innerHTML='Correct answer: '+(ansHtml||('<b>'+exEsc(correctAnswerText(q))+'</b>'))+(q.type==='listen'?'':meaningLine(q));
     // Missed exercises come back at the end, flagged as PREVIOUS MISTAKE (fresh state).
-    if(S.qIdx+1<S.qList.length)S.qList.push(Object.assign({},q,{sel:[],firstTry:false,again:true,selMc:-1,matched:[],miss:0,pick:null,typed:false,input:''}));
+    if(S.qIdx+1<S.qList.length)S.qList.push(Object.assign({},q,{sel:[],firstTry:false,again:true,selMc:-1,matched:[],miss:0,pick:null,typed:false,input:'',showText:false}));
   }
   if(q.type==='listen'||q.type==='speak'||q.type==='write')dailyTrack(q.type);
   saveState();
@@ -1690,11 +1691,12 @@ function renderBankQ(q){
   document.getElementById('exAnswer').className='ex-answer';
   document.getElementById('exBank').className='ex-bank';
   if(q.type==='listen'){
-    document.getElementById('exSent').innerHTML='<div class="ex-listen-big"><button class="lst-btn" id="lstPlay">🔊</button><button class="lst-slow" id="lstSlow">🐢 Slow</button><button class="lst-skip" onclick="cantListen()">I can’t listen now</button></div>';
+    document.getElementById('exSent').innerHTML='<div class="ex-listen-big"><button class="lst-btn" id="lstPlay">🔊</button><button class="lst-slow" id="lstSlow">🐢 Slow</button><button class="lst-slow" id="lstShow" onclick="toggleListenText()">👁 Show text</button><button class="lst-skip" onclick="cantListen()">I can’t listen now</button></div>';
     document.getElementById('exPy').textContent='';
     document.getElementById('lstPlay').onclick=function(){speak(q.sent[0]);};
     document.getElementById('lstSlow').onclick=function(){speakSlow(q.sent[0]);};
     speak(q.sent[0]);
+    if(q.showText)renderListenText(q);
   }else{
     document.getElementById('exSent').innerHTML=segSentence(q.sent[0],q.word.hanzi);
     document.getElementById('exPy').textContent=usePinyin()?q.sent[1]:'';
@@ -1702,6 +1704,21 @@ function renderBankQ(q){
   }
   document.getElementById('exTts').onclick=function(){speak(q.sent[0]);};
   renderExAnswer();renderExBank();
+}
+// Listening hint: reveal the hanzi sentence (+ pinyin on HSK 1–2) before answering.
+function toggleListenText(){
+  let q=S.qList&&S.qList[S.qIdx];if(!q||q.type!=='listen'||S.qDone)return;
+  q.showText=!q.showText;renderListenText(q);
+}
+function renderListenText(q){
+  let sent=document.getElementById('exSent');if(!sent)return;
+  let old=sent.querySelector('.lst-sentence');if(old)old.remove();
+  let btn=document.getElementById('lstShow');if(btn)btn.textContent=q.showText?'🙈 Hide text':'👁 Show text';
+  let py=document.getElementById('exPy');
+  if(q.showText){
+    let d=document.createElement('div');d.className='lst-sentence';d.innerHTML=segSentence(q.sent[0],q.word.hanzi);sent.appendChild(d);
+    if(py)py.textContent=usePinyin()?q.sent[1]:'';
+  }else if(py)py.textContent='';
 }
 function renderSpeakQ(q){
   document.getElementById('exPrompt').textContent='Say this sentence';

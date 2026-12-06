@@ -203,7 +203,10 @@ void main() {
       // CHECK disabled until an option is picked
       final check = find.text('CHECK');
       expect(check, findsOneWidget);
-      await tester.tap(find.text(opts[ai]).first);
+      final opt = find.text(opts[ai]).first;
+      await tester.ensureVisible(opt);
+      await tester.pump();
+      await tester.tap(opt);
       await tester.pump();
       await tester.tap(check);
       await tester.pump();
@@ -211,7 +214,8 @@ void main() {
       expect(st.debugAnswered, true);
       await tester.tap(find.text('CONTINUE'));
       await tester.pump();
-      for (var i = 0; i < 6; i++) { await tester.pump(const Duration(milliseconds: 50)); }
+      // Let the perfect/confetti overlay finish (950 ms) before the next tap.
+      for (var i = 0; i < 25; i++) { await tester.pump(const Duration(milliseconds: 50)); }
     }
 
     // q4 = sentence word-bank exercise
