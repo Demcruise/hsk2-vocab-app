@@ -48,7 +48,6 @@ class AppState extends ChangeNotifier {
   int? wid;
   String savedAt = '';
   String theme = 'light'; // 'light' | 'dark' | 'system'
-  bool exPinyin = true; // tampilkan pinyin di bubble exercise
 
   SharedPreferences? _prefs;
   VoidCallback? onToast;
@@ -65,7 +64,6 @@ class AppState extends ChangeNotifier {
   Future<void> load(SharedPreferences prefs) async {
     _prefs = prefs;
     theme = prefs.getString(themeKey) ?? 'system';
-    exPinyin = prefs.getBool('khsk-expinyin') ?? true;
     final lv = prefs.getString(levelKey) ?? '';
     if (lv == 'hsk1' || lv == 'hsk2') level = lv;
     _loadLevelData();
@@ -129,12 +127,6 @@ class AppState extends ChangeNotifier {
   void saveTheme(String t) {
     theme = t;
     _prefs?.setString(themeKey, t);
-    notifyListeners();
-  }
-
-  void setExPinyin(bool v) {
-    exPinyin = v;
-    _prefs?.setBool('khsk-expinyin', exPinyin);
     notifyListeners();
   }
 

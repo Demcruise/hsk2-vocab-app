@@ -194,7 +194,7 @@ class QuizScreenState extends State<QuizScreen> {
     setState(() => _qs[_idx].selMc = i);
   }
 
-  /// Quiz settings sheet — pinyin hints on/off (never shown when pinyin is the answer).
+  /// Quiz settings sheet — explains the level pinyin rule.
   void _openSettings() {
     showModalBottomSheet(
       context: context,
@@ -207,44 +207,12 @@ class QuizScreenState extends State<QuizScreen> {
             const SizedBox(height: 14),
             Text('拼音 PINYIN HINTS', style: duoFont(size: 12, weight: FontWeight.w900, color: Duo.textLight, spacing: 1)),
             const SizedBox(height: 4),
-            Text('Show pinyin under hanzi during exercises. Never shown when pinyin is the answer.',
+            Text('Pinyin is always shown in HSK 1–2 quizzes. It is never shown when pinyin is the answer.',
                 style: duoFont(size: 12, weight: FontWeight.w600, color: Duo.textLight)),
-            const SizedBox(height: 12),
-            Row(children: [
-              Expanded(child: _pyOpt(ctx, true, 'With pinyin')),
-              const SizedBox(width: 10),
-              Expanded(child: _pyOpt(ctx, false, 'No pinyin')),
-            ]),
             const SizedBox(height: 14),
             DuoButton(label: 'DONE', wide: true, onTap: () => Navigator.of(ctx).pop()),
           ]),
         ),
-      ),
-    );
-  }
-
-  Widget _pyOpt(BuildContext ctx, bool on, String label) {
-    final active = widget.state.exPinyin == on;
-    final border = active ? Duo.greenDark : Theme.of(context).dividerColor;
-    return GestureDetector(
-      onTap: () {
-        widget.state.setExPinyin(on);
-        setState(() {});
-        Navigator.of(ctx).pop();
-      },
-      child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 12),
-        decoration: BoxDecoration(
-          color: active ? Duo.greenLight : Theme.of(context).cardColor,
-          borderRadius: BorderRadius.circular(12),
-          border: Border(
-            top: BorderSide(color: border, width: 2),
-            left: BorderSide(color: border, width: 2),
-            right: BorderSide(color: border, width: 2),
-            bottom: BorderSide(color: border, width: 4),
-          ),
-        ),
-        child: Center(child: Text(label, style: duoFont(size: 13, weight: FontWeight.w900, color: active ? Duo.greenDark : Duo.text))),
       ),
     );
   }
@@ -423,7 +391,7 @@ class QuizScreenState extends State<QuizScreen> {
   // ---------- per-type bodies ----------
   Widget _bankBody(_Q q, bool dark, {bool listenMode = false}) {
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      if (listenMode)
+      if (listenMode && !_answered)
         Center(
           child: GestureDetector(
             onTap: () => widget.tts.speak(q.sent.hanzi),
@@ -484,7 +452,7 @@ class QuizScreenState extends State<QuizScreen> {
           const SizedBox(height: 6),
           Text(isPy ? q.word.pinyin : q.word.hanzi,
               style: duoFont(size: isPy ? 30 : 44, weight: FontWeight.w900, color: dark ? Duo.dText : Duo.text)),
-          if (q.type == QType.hz2mn && widget.state.exPinyin)
+          if (q.type == QType.hz2mn)
             Padding(
               padding: const EdgeInsets.only(top: 4),
               child: Text(q.word.pinyin, style: duoFont(size: 14, weight: FontWeight.w700, color: Duo.blue)),
@@ -553,8 +521,7 @@ class QuizScreenState extends State<QuizScreen> {
         const SizedBox(width: 14),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            if (widget.state.exPinyin)
-              Text(v.pinyin, style: duoFont(size: 15, weight: FontWeight.w800, color: Duo.blue)),
+            Text(v.pinyin, style: duoFont(size: 15, weight: FontWeight.w800, color: Duo.blue)),
             Text(v.meaning, style: duoFont(size: 13, weight: FontWeight.w700, color: Duo.textLight)),
           ]),
         ),
@@ -623,12 +590,11 @@ class QuizScreenState extends State<QuizScreen> {
             ),
             Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               _bubbleText(q, dark),
-              if (widget.state.exPinyin)
-                Padding(
-                  padding: const EdgeInsets.only(top: 4),
-                  child: Text(q.sent.pinyin,
-                      style: duoFont(size: 13, weight: FontWeight.w700, color: Duo.blue)),
-                ),
+              Padding(
+                padding: const EdgeInsets.only(top: 4),
+                child: Text(q.sent.pinyin,
+                    style: duoFont(size: 13, weight: FontWeight.w700, color: Duo.blue)),
+              ),
             ]),
           ]),
         ),

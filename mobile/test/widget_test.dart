@@ -192,7 +192,7 @@ void main() {
     expect(st.debugType, QType.hz2py);
     expect(find.text('Choose the correct pinyin'), findsOneWidget);
     expect(find.text('∞'), findsOneWidget);
-    expect(find.text('拼音'), findsOneWidget);
+    expect(find.byIcon(Icons.settings_rounded), findsOneWidget);
 
     // MC questions 1–3: select correct option → CHECK → CONTINUE
     for (var qi = 0; qi < 3; qi++) {

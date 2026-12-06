@@ -26,7 +26,15 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   await page.reload({ waitUntil: 'networkidle2' }); await sleep(1500);
 
   console.log('=== B-01 per-word glosses ===');
-  await page.evaluate(() => { switchScreen('quiz'); startQuiz(null, null, 'bank'); });
+  await page.evaluate(() => {
+    switchScreen('quiz');
+    // Sentences are random; some contain no multi-char vocab word, so retry until
+    // the rendered sentence has glossable .ex-w spans.
+    for (let i = 0; i < 40; i++) {
+      startQuiz(null, null, 'bank');
+      if (document.querySelectorAll('#exSent .ex-w').length > 0) break;
+    }
+  });
   await sleep(200);
   ok('sentence words wrapped as .ex-w with data-w', await page.evaluate(() => {
     const w = document.querySelectorAll('#exSent .ex-w');
