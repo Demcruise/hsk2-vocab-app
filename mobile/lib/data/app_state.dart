@@ -9,6 +9,9 @@ import 'models.dart';
 class AppState extends ChangeNotifier {
   static const levelKey = 'khsk-level';
   static const themeKey = 'khsk2-theme';
+  static const onboardedKey = 'khsk-onboarded';
+  static const goalKey = 'khsk-goal';
+  static const goals = [30, 60, 120]; // XP per day
 
   /// Active level: 'hsk1' | 'hsk2'. Each level has its own storage key.
   String level = 'hsk2';
@@ -49,6 +52,15 @@ class AppState extends ChangeNotifier {
   String savedAt = '';
   String theme = 'light'; // 'light' | 'dark' | 'system'
 
+  // Device-only settings: kept out of [payload] so backups stay PWA-compatible.
+  bool onboarded = true;
+  int goal = 60;
+  int _dayStartXp = 0;
+
+  /// XP earned today on the active level.
+  /// shortcut: the day rolls over at launch or level switch only (like [streak]).
+  int get todayXp => xp > _dayStartXp ? xp - _dayStartXp : 0;
+
   SharedPreferences? _prefs;
   VoidCallback? onToast;
   VoidCallback? onConfetti;
@@ -66,6 +78,12 @@ class AppState extends ChangeNotifier {
     theme = prefs.getString(themeKey) ?? 'system';
     final lv = prefs.getString(levelKey) ?? '';
     if (lv == 'hsk1' || lv == 'hsk2') level = lv;
+    goal = prefs.getInt(goalKey) ?? goal;
+    // Must run before _loadLevelData, which writes the level bucket. The flag is
+    // stored right away so quitting halfway shows onboarding again.
+    final fresh = !prefs.containsKey('khsk1') && !prefs.containsKey('khsk2');
+    onboarded = prefs.getBool(onboardedKey) ?? !fresh;
+    await prefs.setBool(onboardedKey, onboarded);
     _loadLevelData();
     notifyListeners();
   }
@@ -80,6 +98,29 @@ class AppState extends ChangeNotifier {
     _loadLevelData();
     _toast('Switched to $levelLabel');
     notifyListeners();
+  }
+
+  void setGoal(int g) {
+    goal = g;
+    _prefs?.setInt(goalKey, g);
+    notifyListeners();
+  }
+
+  void finishOnboarding() {
+    onboarded = true;
+    _prefs?.setBool(onboardedKey, true);
+    notifyListeners();
+  }
+
+  void _startDay() {
+    _dayStartXp = xp;
+    _prefs?.setString('$storageKey-day', '${_dateStr(DateTime.now())}|$xp');
+  }
+
+  void _loadDay() {
+    final parts = (_prefs?.getString('$storageKey-day') ?? '').split('|');
+    final start = parts.length == 2 && parts[0] == _dateStr(DateTime.now()) ? int.tryParse(parts[1]) : null;
+    if (start == null) { _startDay(); } else { _dayStartXp = start; }
   }
 
   void _resetFields() {
@@ -108,6 +149,7 @@ class AppState extends ChangeNotifier {
         _applyPayload(p);
       } catch (_) {}
     }
+    _loadDay();
     // streak bookkeeping (same as web)
     final today = _dateStr(DateTime.now());
     if (last != today) {
@@ -172,6 +214,11 @@ class AppState extends ChangeNotifier {
     if (p['md'] is String) mode = p['md'];
     if (p['vf'] is String) vf = p['vf'];
     if (p['kf'] is String) kf = p['kf'];
+    // The web app has a separate Known tab; here it is a filter of Words.
+    if (screen == 'known') {
+      screen = 'vocab';
+      vf = 'sudah';
+    }
     wid = p['wid'] as int?;
     storyDone.clear();
     final st = p['st'];
@@ -193,6 +240,7 @@ class AppState extends ChangeNotifier {
   bool importPayload(Map<String, dynamic> p) {
     try {
       _applyPayload(p);
+      _startDay();
       last = _dateStr(DateTime.now());
       save();
       return true;
@@ -212,6 +260,7 @@ class AppState extends ChangeNotifier {
     storyDone.clear();
     lessonsDone.clear();
     wid = null;
+    _startDay();
     save();
     _toast('Progress reset!');
   }
@@ -293,6 +342,9 @@ class AppState extends ChangeNotifier {
     known.add(id);
     save();
   }
+
+  /// Stories are stored by id ('hsk2-dasar'), like the web app; screens ask by topic.
+  bool isStoryRead(String topic) => storyDone.contains('$level-$topic');
 
   /// Mark a finished story + award XP once.
   void finishStory(String storyId, {int xpReward = 20}) {

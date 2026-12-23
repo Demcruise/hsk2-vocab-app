@@ -1,10 +1,11 @@
 import 'dart:math' as math;
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import '../data/app_state.dart';
 import '../data/content.dart';
 import '../data/models.dart';
-import 'duo.dart';
-import 'widgets.dart';
+import 'kit.dart';
+import 'theme.dart';
 
 /// Tracing surface for one hanzi character, validated stroke-by-stroke
 /// against the bundled hanzi-writer median data (offline).
@@ -28,7 +29,8 @@ class StrokeTraceViewState extends State<StrokeTraceView> {
   int _missOnCur = 0;
   List<Offset> _cur = [];
   bool _finished = false;
-  bool _showGhost = true;
+  bool _replaying = false;
+  int? _pointer;
 
   static const _rawBox = 1024.0;
   double get _scale => widget.size / _rawBox;
@@ -75,7 +77,7 @@ class StrokeTraceViewState extends State<StrokeTraceView> {
   }
 
   void _endStroke() {
-    if (_finished || _done >= widget.ch.strokeCount) return;
+    if (_finished || _replaying || _done >= widget.ch.strokeCount) return;
     final ok = _judge(_cur);
     setState(() {
       _cur = [];
@@ -94,35 +96,59 @@ class StrokeTraceViewState extends State<StrokeTraceView> {
     });
   }
 
-  /// Reveal strokes one-by-one (tutorial "Tonton").
+  /// Reveal strokes one-by-one, then hand the canvas back.
   Future<void> replay() async {
-    setState(() { _done = 0; _finished = false; _showGhost = true; });
+    if (_replaying) return;
+    setState(() { _done = 0; _cur = []; _finished = false; _replaying = true; });
     for (var i = 0; i < widget.ch.strokeCount; i++) {
-      if (!mounted) return;
       await Future.delayed(const Duration(milliseconds: 650));
+      if (!mounted) return;
       setState(() => _done = i + 1);
     }
     await Future.delayed(const Duration(milliseconds: 300));
-    if (mounted) setState(() { _done = 0; _finished = false; });
+    if (mounted) setState(() { _done = 0; _replaying = false; });
   }
 
   @override
   Widget build(BuildContext context) {
-    final dark = Theme.of(context).brightness == Brightness.dark;
-    return GestureDetector(
-      onPanStart: (d) => setState(() => _cur = [d.localPosition]),
-      onPanUpdate: (d) => setState(() => _cur.add(d.localPosition)),
-      onPanEnd: (_) => _endStroke(),
-      child: CustomPaint(
-        size: Size.square(widget.size),
-        painter: _TracePainter(
-          ch: widget.ch,
-          toDisp: _m,
-          done: _done,
-          cur: _cur,
-          dark: dark,
-          hint: _missOnCur >= 2,
-          showGhost: _showGhost && !_finished,
+    // Raw pointer events plus an eager recognizer: a drag recognizer would lose
+    // the first pixels of a stroke, and vertical strokes would scroll the page.
+    return RawGestureDetector(
+      gestures: {
+        EagerGestureRecognizer: GestureRecognizerFactoryWithHandlers<EagerGestureRecognizer>(EagerGestureRecognizer.new, (_) {}),
+      },
+      child: Listener(
+        behavior: HitTestBehavior.opaque,
+        onPointerDown: (e) {
+          if (_pointer != null) return;
+          _pointer = e.pointer;
+          setState(() => _cur = [e.localPosition]);
+        },
+        onPointerMove: (e) {
+          if (e.pointer == _pointer) setState(() => _cur = [..._cur, e.localPosition]);
+        },
+        onPointerUp: (e) {
+          if (e.pointer != _pointer) return;
+          _pointer = null;
+          // A plain tap is not a stroke.
+          if (_cur.length > 1) { _endStroke(); } else { setState(() => _cur = []); }
+        },
+        onPointerCancel: (e) {
+          if (e.pointer != _pointer) return;
+          _pointer = null;
+          setState(() => _cur = []);
+        },
+        child: CustomPaint(
+          size: Size.square(widget.size),
+          painter: _TracePainter(
+            ch: widget.ch,
+            toDisp: _m,
+            done: _done,
+            cur: _cur,
+            c: context.c,
+            hint: _missOnCur >= 2,
+            showGhost: !_finished,
+          ),
         ),
       ),
     );
@@ -134,10 +160,10 @@ class _TracePainter extends CustomPainter {
   final Offset Function(double x, double y) toDisp;
   final int done;
   final List<Offset> cur;
-  final bool dark;
+  final AppColors c;
   final bool hint;
   final bool showGhost;
-  _TracePainter({required this.ch, required this.toDisp, required this.done, required this.cur, required this.dark, required this.hint, required this.showGhost});
+  _TracePainter({required this.ch, required this.toDisp, required this.done, required this.cur, required this.c, required this.hint, required this.showGhost});
 
   Paint _line(Color c, double w) => Paint()
     ..color = c
@@ -157,19 +183,21 @@ class _TracePainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final grid = Paint()..color = (dark ? Duo.dBorder : Duo.border);
+    final grid = Paint()..color = c.line;
     canvas.drawLine(Offset(size.width / 2, 0), Offset(size.width / 2, size.height), grid);
     canvas.drawLine(Offset(0, size.height / 2), Offset(size.width, size.height / 2), grid);
 
     // ghost = all remaining strokes as fat translucent centerlines
     if (showGhost) {
-      final gp = _line(dark ? const Color(0xFF3A4750) : const Color(0xFFE3E6E8), size.width * .09);
-      for (var i = done; i < ch.strokeCount; i++) {
+      final gp = _line(c.soft, size.width * .09);
+      for (var i = done + 1; i < ch.strokeCount; i++) {
         canvas.drawPath(_med(ch.medians[i]), gp);
       }
+      // the stroke to write next is darker
+      if (done < ch.strokeCount) canvas.drawPath(_med(ch.medians[done]), _line(c.softStrong, size.width * .09));
     }
     // done strokes — solid
-    final dp = _line(dark ? Duo.dText : Duo.text, size.width * .085);
+    final dp = _line(c.ink, size.width * .085);
     for (var i = 0; i < done && i < ch.strokeCount; i++) {
       canvas.drawPath(_med(ch.medians[i]), dp);
     }
@@ -177,16 +205,16 @@ class _TracePainter extends CustomPainter {
     if (hint && done < ch.strokeCount) {
       final m = ch.medians[done];
       final a = toDisp(m[0].$1, m[0].$2);
-      final hp = _line(Duo.blue, size.width * .05);
+      final hp = _line(c.accent, size.width * .05);
       canvas.drawPath(_med(m), hp);
       final b = toDisp(m[1].$1, m[1].$2);
       final dir = (b - a).direction;
-      canvas.drawCircle(a, 9, Paint()..color = Duo.blue);
-      canvas.drawCircle(b + Offset(math.cos(dir), math.sin(dir)) * 6, 5, Paint()..color = Duo.blue);
+      canvas.drawCircle(a, 9, Paint()..color = c.accent);
+      canvas.drawCircle(b + Offset(math.cos(dir), math.sin(dir)) * 6, 5, Paint()..color = c.accent);
     }
     // in-progress user stroke
     if (cur.length > 1) {
-      final up = _line(Duo.blue, size.width * .055);
+      final up = _line(c.accent, size.width * .055);
       final p = Path()..moveTo(cur.first.dx, cur.first.dy);
       for (final o in cur.skip(1)) { p.lineTo(o.dx, o.dy); }
       canvas.drawPath(p, up);
@@ -195,7 +223,7 @@ class _TracePainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _TracePainter old) =>
-      old.done != done || old.cur.length != cur.length || old.hint != hint || old.showGhost != showGhost || old.dark != dark;
+      old.done != done || old.cur != cur || old.hint != hint || old.showGhost != showGhost || old.c != c;
 }
 
 /// Full-screen "Writing Practice" — step-by-step tutorial + tracing per char.
@@ -209,7 +237,7 @@ class WritingScreen extends StatefulWidget {
   static void open(BuildContext context, AppState state, ContentRepository content, List<String> chars, {String title = 'Writing Practice'}) {
     final ok = chars.where((c) => content.hw.containsKey(c)).toSet().toList().take(20).toList();
     if (ok.isEmpty) {
-      duoToast(context, 'No stroke data available');
+      toast(context, 'No stroke data available');
       return;
     }
     Navigator.of(context).push(MaterialPageRoute(
@@ -225,81 +253,99 @@ class WritingScreen extends StatefulWidget {
 class _WritingScreenState extends State<WritingScreen> {
   int _i = 0;
   GlobalKey<StrokeTraceViewState> _key = GlobalKey<StrokeTraceViewState>();
-  String _info = 'Watch first, then write it yourself';
+  static const _hint = 'Watch first, then write it yourself';
+  String _info = _hint;
 
   void _go(int i) => setState(() {
         _i = i;
-        _key = GlobalKey<StrokeTraceViewState>();
-        _info = 'Watch first, then write it yourself';
+        _reset(_hint);
       });
+
+  void _reset(String info) {
+    _key = GlobalKey<StrokeTraceViewState>(); // a new key clears the canvas
+    _info = info;
+  }
 
   @override
   Widget build(BuildContext context) {
+    final c = context.c;
     final ch = widget.chars[_i];
     final data = widget.content.hw[ch]!;
-    final word = widget.content.vocab.where((v) => v.hanzi.contains(ch)).firstOrNull;
-    final size = math.min(MediaQuery.sizeOf(context).width * .72, 300.0);
+    final whole = widget.chars.join(); // prefer the word being practiced over any word with this character
+    final vocab = widget.content.vocab;
+    final word = vocab.where((v) => v.hanzi == whole).firstOrNull ?? vocab.where((v) => v.hanzi.contains(ch)).firstOrNull;
+    final size = math.min(MediaQuery.sizeOf(context).width * .8, 320.0);
+    final last = _i == widget.chars.length - 1;
 
     return Scaffold(
       body: SafeArea(
         child: Column(children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(10, 12, 16, 4),
-            child: Row(children: [
-              IconButton(onPressed: () => Navigator.pop(context), icon: const Icon(Icons.close_rounded), color: Duo.textLight),
-              Expanded(child: DuoBar(pct: (_i + 1) / widget.chars.length)),
-              const SizedBox(width: 10),
-              Text('${widget.title} • ${_i + 1}/${widget.chars.length}',
-                  style: duoFont(size: 11, weight: FontWeight.w800, color: Duo.textLight)),
-            ]),
+          SessionHeader(
+            onClose: () => Navigator.pop(context),
+            pct: (_i + 1) / widget.chars.length,
+            trailing: Text('${_i + 1}/${widget.chars.length}', style: num_(size: 14, weight: FontWeight.w700, color: c.inkMuted)),
           ),
           Expanded(
-            child: ListView(padding: const EdgeInsets.all(16), children: [
-              Center(
-                child: Text.rich(TextSpan(children: [
-                  TextSpan(text: '「$ch」', style: duoFont(size: 20, weight: FontWeight.w900)),
-                  if (word != null) TextSpan(text: '  ${word.pinyin} — ${word.meaning}', style: duoFont(size: 13, weight: FontWeight.w700, color: Duo.textLight)),
-                ])),
-              ),
+            child: ListView(padding: const EdgeInsets.fromLTRB(16, 8, 16, 16), children: [
+              Text(widget.title, style: tx(size: 22, weight: FontWeight.w800)),
               const SizedBox(height: 4),
-              Center(child: Text('${data.strokeCount} strokes', style: duoFont(size: 12, weight: FontWeight.w700, color: Duo.textLight))),
-              const SizedBox(height: 14),
+              Text([if (word != null) '${word.hanzi} ${word.pinyin}, ${word.meaning}', '${data.strokeCount} strokes'].join('. '),
+                  style: tx(size: 15, color: c.inkMuted)),
+              const SizedBox(height: 16),
               Center(
-                child: Container(
-                  decoration: BoxDecoration(
-                    color: Theme.of(context).cardColor,
-                    borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: Theme.of(context).dividerColor, width: 2),
+                child: DecoratedBox(
+                  decoration: squircle(c.card),
+                  child: StrokeTraceView(
+                    key: _key,
+                    ch: data,
+                    size: size,
+                    onMistake: (m) => setState(() => _info = 'Try that stroke again. $m missed.'),
+                    onComplete: (m) {
+                      setState(() => _info = m == 0 ? 'Perfect. +2 XP' : 'Done. $m strokes missed.');
+                      if (m == 0) {
+                        widget.state.addXP(2);
+                      }
+                      if (word != null && m > 0) {
+                        widget.state.recordQuizAnswer(word, false, skill: 'write');
+                      }
+                    },
                   ),
-                  child: StrokeTraceView(key: _key, ch: data, size: size, onMistake: (m) {
-                    setState(() => _info = 'Try again… ($m missed)');
-                  }, onComplete: (m) {
-                    setState(() => _info = m == 0 ? 'Perfect! 🎉' : 'Done — $m strokes missed');
-                    if (m == 0) {
-                      widget.state.addXP(2);
-                    }
-                    if (word != null && m > 0) {
-                      widget.state.recordQuizAnswer(word, false, skill: 'write');
-                    }
-                  }),
                 ),
               ),
               const SizedBox(height: 12),
-              Center(child: Text(_info, style: duoFont(size: 13, weight: FontWeight.w700, color: Duo.textLight))),
-              const SizedBox(height: 14),
+              Semantics(
+                liveRegion: true,
+                child: Text(_info, textAlign: TextAlign.center, style: tx(size: 15, weight: FontWeight.w700)),
+              ),
+              const SizedBox(height: 16),
               Row(children: [
-                Expanded(child: DuoButton.secondary(label: '▶ Watch the order', onTap: () { setState(() => _info = 'Watch the stroke order…'); _key.currentState?.replay(); })),
-                const SizedBox(width: 10),
-                Expanded(child: DuoButton.secondary(label: '↺ Redo', onTap: () => setState(() => _info = 'Try writing: follow the ghost'))),
+                Expanded(
+                  child: AppButton.secondary(
+                    label: 'Watch',
+                    icon: Icons.play_arrow_rounded,
+                    onTap: () {
+                      setState(() => _info = 'Watch the stroke order');
+                      _key.currentState?.replay();
+                    },
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: AppButton.secondary(
+                    label: 'Redo',
+                    icon: Icons.refresh_rounded,
+                    onTap: () => setState(() => _reset('Trace the darker stroke')),
+                  ),
+                ),
               ]),
-              const SizedBox(height: 10),
-              Row(children: [
-                Expanded(child: DuoButton.secondary(label: '◀', onTap: _i > 0 ? () => _go(_i - 1) : null, disabled: _i <= 0)),
-                const SizedBox(width: 10),
-                Expanded(child: DuoButton(label: 'Next ▶', onTap: () {
-                  if (_i < widget.chars.length - 1) { _go(_i + 1); } else { Navigator.pop(context); }
-                })),
-              ]),
+            ]),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+            child: Row(children: [
+              Expanded(child: AppButton.secondary(label: 'Previous', onTap: _i > 0 ? () => _go(_i - 1) : null)),
+              const SizedBox(width: 8),
+              Expanded(child: AppButton(label: last ? 'Done' : 'Next', onTap: () => last ? Navigator.pop(context) : _go(_i + 1))),
             ]),
           ),
         ]),

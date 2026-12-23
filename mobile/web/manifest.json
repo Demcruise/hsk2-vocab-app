@@ -1,11 +1,11 @@
 {
-    "name": "kunkwan_hsk2",
-    "short_name": "kunkwan_hsk2",
+    "name": "Kunkwan HSK",
+    "short_name": "Kunkwan HSK",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#EBF5EC",
+    "theme_color": "#EBF5EC",
+    "description": "HSK 1 and HSK 2 vocabulary practice.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

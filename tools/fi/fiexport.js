@@ -15,7 +15,7 @@ const fs = require('fs');
       const W=frames.length*cell;
       const sheet=document.createElement('canvas');sheet.width=W;sheet.height=cell;
       const sc=sheet.getContext('2d');
-      const tmp=document.createElement('canvas');tmp.width=tmp.height=cell;
+      const tmp=document.createElement('canvas');tmp.width=tmp.height=cell;tmp.style.width=tmp.style.height=cell+'px';document.body.append(tmp); // paint() sizes from clientWidth, 0 when detached
       frames.forEach((f,i)=>{
         const tc=tmp.getContext('2d');tc.setTransform(1,0,0,1,0,0);tc.clearRect(0,0,cell,cell);
         paint(tmp,icon,f,1,pal);

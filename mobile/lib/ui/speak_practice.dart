@@ -1,19 +1,18 @@
 import 'package:flutter/material.dart';
 import '../data/services.dart';
-import 'duo.dart';
+import 'kit.dart';
+import 'theme.dart';
 
 /// Speaking practice panel — ASR (zh-CN) via speech_to_text when available,
 /// otherwise a self-check flow (hear model → speak → self-rate).
 ///
-/// onDone(ok): called when the user is scored. Pass null to keep it open
-/// (caller decides).
+/// [onDone] is called when the user is scored; leave it null to keep practicing.
 class SpeakPanel extends StatefulWidget {
   final String target; // hanzi to pronounce
   final AsrService asr;
   final TtsService tts;
   final void Function(bool ok, String heard)? onDone;
-  final bool autoFinish; // auto-close after correct (sheet mode)
-  const SpeakPanel({super.key, required this.target, required this.asr, required this.tts, this.onDone, this.autoFinish = false});
+  const SpeakPanel({super.key, required this.target, required this.asr, required this.tts, this.onDone});
 
   @override
   State<SpeakPanel> createState() => _SpeakPanelState();
@@ -22,7 +21,8 @@ class SpeakPanel extends StatefulWidget {
 class _SpeakPanelState extends State<SpeakPanel> {
   bool _busy = false;
   bool _selfMode = false;
-  String _status = 'Tap 🎤 and speak';
+  bool? _ok;
+  String _status = 'Tap the microphone and speak';
   String _heard = '';
 
   @override
@@ -33,106 +33,107 @@ class _SpeakPanelState extends State<SpeakPanel> {
 
   Future<void> _listen() async {
     if (_busy) return;
-    setState(() { _busy = true; _status = 'Listening… say it now'; _heard = ''; });
+    setState(() {
+      _busy = true;
+      _ok = null;
+      _status = 'Listening. Say it now.';
+      _heard = '';
+    });
     final heard = await widget.asr.listenOnce('zh-CN');
     if (!mounted) return;
     if (heard == null) {
       // ASR unsupported/failed → self-check
-      setState(() { _busy = false; _selfMode = true; _status = 'Mic/ASR not supported — hear the example, speak, rate yourself'; });
+      setState(() {
+        _busy = false;
+        _selfMode = true;
+        _status = 'Nothing was recognized. Listen to the example, say it, then rate yourself.';
+      });
       widget.tts.speak(widget.target);
       return;
     }
     final ok = AsrService.matchHanzi(heard, widget.target);
     setState(() {
       _busy = false;
+      _ok = ok;
       _heard = 'You said: $heard';
-      _status = ok ? 'Nice! Your pronunciation matches ✅' : 'Not matching — try again';
+      _status = ok ? 'Your pronunciation matches.' : 'That does not match yet. Try again.';
     });
     widget.onDone?.call(ok, heard);
   }
 
   void _selfScore(bool ok) {
-    setState(() { _selfMode = false; _status = ok ? 'Nice! ✅' : 'Keep practicing 💪'; });
+    setState(() {
+      _selfMode = false;
+      _ok = ok;
+      _status = ok ? 'Nice work.' : 'Keep practicing.';
+    });
     widget.onDone?.call(ok, '');
   }
 
   @override
   Widget build(BuildContext context) {
-    final dark = Theme.of(context).brightness == Brightness.dark;
+    final c = context.c;
     return Column(mainAxisSize: MainAxisSize.min, children: [
-      GestureDetector(
-        onTap: _listen,
+      Pressable(
+        onTap: _busy ? null : _listen,
+        label: _busy ? 'Listening' : 'Start speaking',
+        radius: Radii.pill,
         child: AnimatedContainer(
-          duration: (MediaQuery.maybeDisableAnimationsOf(context) ?? false) ? Duration.zero : const Duration(milliseconds: 120),
-          width: 84, height: 84,
-          decoration: BoxDecoration(
-            shape: BoxShape.circle,
-            color: _busy ? Duo.rose : Duo.blue,
-            boxShadow: [BoxShadow(color: _busy ? Duo.roseDark : Duo.blueDark, offset: const Offset(0, 4))],
+          duration: motion(context, 200),
+          curve: easeOutStrong,
+          width: 112,
+          height: 112,
+          padding: EdgeInsets.all(_busy ? 4 : 14),
+          decoration: BoxDecoration(shape: BoxShape.circle, color: c.soft),
+          child: DecoratedBox(
+            decoration: BoxDecoration(shape: BoxShape.circle, color: c.accent),
+            child: Icon(_busy ? Icons.graphic_eq_rounded : Icons.mic_rounded, size: 40, color: c.onAccent),
           ),
-          child: Icon(_busy ? Icons.mic : Icons.mic_none_rounded, size: 38, color: Colors.white),
         ),
       ),
-      const SizedBox(height: 14),
-      Text(_status, textAlign: TextAlign.center,
-          style: duoFont(size: 13.5, weight: FontWeight.w700, color: dark ? Duo.dTextLight : Duo.textLight)),
+      const SizedBox(height: 12),
+      Semantics(
+        liveRegion: true,
+        child: Text(_status,
+            textAlign: TextAlign.center,
+            style: tx(size: 15, color: switch (_ok) { true => c.good, false => c.bad, null => c.inkMuted })),
+      ),
       if (_heard.isNotEmpty) ...[
-        const SizedBox(height: 6),
-        Text(_heard, textAlign: TextAlign.center, style: duoFont(size: 15, weight: FontWeight.w800)),
+        const SizedBox(height: 4),
+        Text(_heard, textAlign: TextAlign.center, style: tx(size: 16, weight: FontWeight.w700)),
       ],
       if (_selfMode) ...[
-        const SizedBox(height: 14),
+        const SizedBox(height: 16),
         Row(children: [
-          Expanded(child: DuoButton(label: '✅ Correct', small: true, onTap: () => _selfScore(true))),
-          const SizedBox(width: 10),
-          Expanded(child: DuoButton(label: '❌ Not yet', small: true, color: Duo.orange, borderColor: Duo.orangeDark, onTap: () => _selfScore(false))),
+          Expanded(child: AppButton.secondary(label: 'Not yet', onTap: () => _selfScore(false))),
+          const SizedBox(width: 8),
+          Expanded(child: AppButton(label: 'I got it', onTap: () => _selfScore(true))),
         ]),
       ],
     ]);
   }
 }
 
-/// Bottom-sheet wrapper used from flashcard sessions.
-class SpeakSheet extends StatelessWidget {
-  final String word; // hanzi
-  final String pinyin;
-  final String meaning;
-  final String sentence;
-  final AsrService asr;
-  final TtsService tts;
-  const SpeakSheet({super.key, required this.word, required this.pinyin, required this.meaning, required this.sentence, required this.asr, required this.tts});
-
+/// Bottom sheet used from flashcard sessions.
+abstract final class SpeakSheet {
   static void show(BuildContext context, {required String word, required String pinyin, required String meaning, String sentence = '', required AsrService asr, required TtsService tts}) {
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
-      builder: (_) => Padding(
-        padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
-        child: SpeakSheet(word: word, pinyin: pinyin, meaning: meaning, sentence: sentence, asr: asr, tts: tts),
-      ),
-    );
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return SafeArea(
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(20, 18, 20, 24),
-        child: Column(mainAxisSize: MainAxisSize.min, children: [
-          Text('Speaking Practice', style: duoFont(size: 16, weight: FontWeight.w900)),
-          const SizedBox(height: 12),
-          Text(word, style: duoFont(size: 44, weight: FontWeight.w900, height: 1.1)),
-          Text(pinyin, style: duoFont(size: 16, weight: FontWeight.w800, color: Duo.blue)),
-          Text(meaning, textAlign: TextAlign.center, style: duoFont(size: 13, weight: FontWeight.w600, color: Duo.textLight)),
+    final target = sentence.isNotEmpty ? sentence : word;
+    showAppSheet<void>(
+      context,
+      (ctx) => SizedBox(
+        width: double.infinity,
+        child: Column(children: [
+          Text(word, style: tx(size: 48, weight: FontWeight.w800, height: 1.15)),
+          Text(pinyin, style: tx(size: 17, weight: FontWeight.w700, color: ctx.c.accentText)),
+          Text(meaning, textAlign: TextAlign.center, style: tx(size: 14, color: ctx.c.inkMuted)),
           if (sentence.isNotEmpty) ...[
-            const SizedBox(height: 10),
-            Text(sentence, textAlign: TextAlign.center, style: duoFont(size: 15, weight: FontWeight.w700)),
+            const SizedBox(height: 16),
+            Text(sentence, textAlign: TextAlign.center, style: tx(size: 18, weight: FontWeight.w700)),
           ],
-          const SizedBox(height: 10),
-          DuoButton.secondary(label: '🔊 Hear example', small: true, onTap: () => tts.speak(sentence.isNotEmpty ? sentence : word)),
           const SizedBox(height: 16),
-          SpeakPanel(target: sentence.isNotEmpty ? sentence : word, asr: asr, tts: tts),
+          AppButton.secondary(label: 'Hear example', icon: Icons.volume_up_rounded, wide: false, onTap: () => tts.speak(target)),
+          const SizedBox(height: 16),
+          SpeakPanel(target: target, asr: asr, tts: tts),
         ]),
       ),
     );

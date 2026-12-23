@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
-import '../data/app_state.dart';
 import '../data/content.dart';
 import '../data/models.dart';
-import 'duo.dart';
 import 'fi_sticker.dart';
+import 'kit.dart';
+import 'theme.dart';
+import 'widgets.dart';
 
-/// Radicals tab: search + 149-card grid + expandable detail card on top.
+/// Radicals tab: search + grid; details open in a sheet.
 class RadicalsScreen extends StatefulWidget {
-  final AppState state;
   final ContentRepository content;
   final void Function(String hanziWord) onJumpWord;
-  const RadicalsScreen({super.key, required this.state, required this.content, required this.onJumpWord});
+  const RadicalsScreen({super.key, required this.content, required this.onJumpWord});
 
   @override
   State<RadicalsScreen> createState() => _RadicalsScreenState();
@@ -18,7 +18,6 @@ class RadicalsScreen extends StatefulWidget {
 
 class _RadicalsScreenState extends State<RadicalsScreen> {
   final _search = TextEditingController();
-  RadicalEntry? _selected;
 
   @override
   void dispose() {
@@ -28,168 +27,118 @@ class _RadicalsScreenState extends State<RadicalsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final c = context.c;
     final q = _search.text.toLowerCase();
-    final list = q.isEmpty
-        ? widget.content.radicals
-        : widget.content.radicals.where((r) =>
+    final list = widget.content.radicals
+        .where((r) =>
+            q.isEmpty ||
             r.radical.contains(q) ||
             r.pinyin.toLowerCase().contains(q) ||
             r.meaning.toLowerCase().contains(q) ||
-            r.explanation.toLowerCase().contains(q)).toList();
+            r.explanation.toLowerCase().contains(q))
+        .toList();
+    final bottom = MediaQuery.paddingOf(context).bottom + 16;
 
     return Column(children: [
       Padding(
-        padding: const EdgeInsets.fromLTRB(16, 14, 16, 0),
-        child: TextField(
-          controller: _search,
-          onChanged: (_) => setState(() {}),
-          style: duoFont(size: 14, weight: FontWeight.w700),
-          decoration: InputDecoration(
-            hintText: 'Search radicals…',
-            hintStyle: duoFont(size: 14, weight: FontWeight.w600, color: Duo.textLight),
-            prefixIcon: const Icon(Icons.search_rounded, color: Duo.textLight),
-            filled: true,
-            fillColor: Theme.of(context).cardColor,
-            contentPadding: const EdgeInsets.symmetric(vertical: 12),
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(14),
-              borderSide: BorderSide(color: Theme.of(context).dividerColor, width: 2),
-            ),
-            enabledBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(14),
-              borderSide: BorderSide(color: Theme.of(context).dividerColor, width: 2),
-            ),
-            focusedBorder: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(14),
-              borderSide: const BorderSide(color: Duo.blue, width: 2),
-            ),
-          ),
-        ),
+        padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          SearchField(controller: _search, hint: 'Search radicals', onChanged: () => setState(() {})),
+          const SizedBox(height: 8),
+          Text('${list.length} radicals in ${widget.content.vocab.length} ${widget.content.levelLabel} words',
+              style: num_(size: 14, weight: FontWeight.w600, color: c.inkMuted)),
+        ]),
       ),
       Expanded(
-        child: ListView(padding: const EdgeInsets.all(16), children: [
-          if (_selected != null) _detail(_selected!),
-          Padding(
-            padding: const EdgeInsets.only(bottom: 10),
-            child: Center(
-              child: Text('${list.length} radicals • covering ${widget.content.vocab.length} ${widget.content.levelLabel} words',
-                  style: duoFont(size: 12, weight: FontWeight.w700, color: Duo.textLight)),
-            ),
-          ),
-          if (list.isEmpty)
-            Center(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(vertical: 24),
-                child: Column(mainAxisSize: MainAxisSize.min, children: [
-                  const FiSticker.tile(),
-                  const SizedBox(height: 10),
-                  Text('No radicals match', style: duoFont(size: 17, weight: FontWeight.w900)),
-                  const SizedBox(height: 4),
-                  Text('Try a different search.',
-                      style: duoFont(size: 13, weight: FontWeight.w600, color: Duo.textLight)),
-                ]),
+        child: list.isEmpty
+            ? Center(
+                child: SingleChildScrollView(
+                  padding: EdgeInsets.fromLTRB(24, 24, 24, bottom),
+                  child: Column(children: [
+                    const FiSticker.tile(),
+                    const SizedBox(height: 12),
+                    Text('No radicals match', style: tx(size: 18, weight: FontWeight.w800)),
+                    const SizedBox(height: 4),
+                    Text('Try a different search.', style: tx(size: 15, color: c.inkMuted)),
+                  ]),
+                ),
+              )
+            : GridView.builder(
+                keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+                padding: EdgeInsets.fromLTRB(16, 0, 16, bottom),
+                gridDelegate: SliverGridDelegateWithMaxCrossAxisExtent(
+                  maxCrossAxisExtent: 140,
+                  mainAxisSpacing: 8,
+                  crossAxisSpacing: 8,
+                  mainAxisExtent: 24 + MediaQuery.textScalerOf(context).scale(98),
+                ),
+                itemCount: list.length,
+                itemBuilder: (_, i) => _card(list[i]),
               ),
-            )
-          else
-          GridView.builder(
-            shrinkWrap: true,
-            physics: const NeverScrollableScrollPhysics(),
-            gridDelegate: const SliverGridDelegateWithMaxCrossAxisExtent(
-              maxCrossAxisExtent: 150,
-              mainAxisSpacing: 10,
-              crossAxisSpacing: 10,
-              childAspectRatio: .92,
-            ),
-            itemCount: list.length,
-            itemBuilder: (_, i) => _card(list[i]),
-          ),
-        ]),
       ),
     ]);
   }
 
-  Widget _card(RadicalEntry r) {
-    return DuoCard(
-      padding: const EdgeInsets.all(10),
-      onTap: () => setState(() => _selected = r),
-      child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-        Text(r.radical, style: duoFont(size: 30, weight: FontWeight.w800, height: 1.1)),
-        const SizedBox(height: 4),
-        Text(r.pinyin, style: duoFont(size: 12, weight: FontWeight.w800, color: Duo.blue)),
-        Text(r.meaning, textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis,
-            style: duoFont(size: 10.5, weight: FontWeight.w700, color: Duo.textLight, height: 1.2)),
-        const SizedBox(height: 3),
-        Text('${r.words.length} words', style: duoFont(size: 10, weight: FontWeight.w700, color: Duo.textLight)),
-      ]),
-    );
-  }
+  Widget _card(RadicalEntry r) => AppCard(
+        padding: const EdgeInsets.all(8),
+        onTap: () => _open(r),
+        child: SizedBox.expand(
+          child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+            Text(r.radical, style: tx(size: 30, weight: FontWeight.w700, height: 1.2)),
+            Text(r.pinyin, maxLines: 1, overflow: TextOverflow.ellipsis, style: tx(size: 14, weight: FontWeight.w700, color: context.c.accentText)),
+            Text(r.meaning,
+                textAlign: TextAlign.center,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                style: tx(size: 13, color: context.c.inkMuted, height: 1.2)),
+          ]),
+        ),
+      );
 
-  Widget _detail(RadicalEntry r) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 14),
-      child: DuoCard(
-        child: Column(children: [
+  void _open(RadicalEntry r) => showAppSheet<void>(context, (ctx) {
+        final c = ctx.c;
+        return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(children: [
-            const Spacer(),
-            GestureDetector(
-              onTap: () => setState(() => _selected = null),
-              child: const Icon(Icons.close_rounded, color: Duo.textLight, size: 20),
+            Text(r.radical, style: tx(size: 56, weight: FontWeight.w800, height: 1.1)),
+            const SizedBox(width: 16),
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Text(r.pinyin, style: tx(size: 18, weight: FontWeight.w700, color: c.accentText)),
+                Text(r.meaning, style: tx(size: 16, weight: FontWeight.w700)),
+                if (r.variant.isNotEmpty) Text('Full form: ${r.variant}', style: tx(size: 14, color: c.inkMuted)),
+              ]),
             ),
           ]),
-          Text(r.radical, style: duoFont(size: 52, weight: FontWeight.w900, height: 1)),
-          const SizedBox(height: 4),
-          Text('${r.pinyin} — ${r.meaning}', style: duoFont(size: 15, weight: FontWeight.w800)),
-          if (r.variant.isNotEmpty)
-            Text('full form: ${r.variant}', style: duoFont(size: 12, weight: FontWeight.w700, color: Duo.textLight)),
-          if (r.explanation.isNotEmpty)
-            Padding(
-              padding: const EdgeInsets.only(top: 8),
-              child: Text(r.explanation,
-                  style: duoFont(size: 12.5, weight: FontWeight.w600, color: Duo.textLight, height: 1.4)),
-            ),
-          const SizedBox(height: 12),
-          Align(
-            alignment: Alignment.centerLeft,
-            child: Text('${widget.content.levelLabel.toUpperCase()} CHARACTERS WITH THIS RADICAL (${r.chars.length})',
-                style: duoFont(size: 11, weight: FontWeight.w900, color: Duo.textLight, spacing: .5)),
-          ),
-          const SizedBox(height: 8),
-          Wrap(
-            spacing: 8, runSpacing: 8,
-            children: r.chars.map((c) => Container(
-                  width: 42, height: 42,
+          if (r.explanation.isNotEmpty) ...[
+            const SizedBox(height: 12),
+            Text(r.explanation, style: tx(size: 15, color: c.inkMuted, height: 1.4)),
+          ],
+          SectionHeader('Characters', trailing: '${r.chars.length}'),
+          Wrap(spacing: 8, runSpacing: 8, children: [
+            for (final ch in r.chars)
+              Pressable(
+                onTap: () => HanziTooltip.show(context, ch),
+                child: Container(
+                  width: 48,
+                  height: 48,
                   alignment: Alignment.center,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: Theme.of(context).dividerColor, width: 2),
-                  ),
-                  child: Text(c, style: duoFont(size: 20, weight: FontWeight.w800)),
-                )).toList(),
-          ),
-          const SizedBox(height: 12),
-          Align(
-            alignment: Alignment.centerLeft,
-            child: Text('${widget.content.levelLabel.toUpperCase()} WORDS USING IT (${r.words.length}) — TAP TO OPEN',
-                style: duoFont(size: 11, weight: FontWeight.w900, color: Duo.textLight, spacing: .5)),
-          ),
-          const SizedBox(height: 8),
-          Wrap(
-            spacing: 8, runSpacing: 8,
-            children: r.words.map((w) => GestureDetector(
-                  onTap: () => widget.onJumpWord(w),
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
-                    decoration: BoxDecoration(
-                      color: Duo.greenLight.withValues(alpha: .5),
-                      borderRadius: BorderRadius.circular(10),
-                      border: Border.all(color: Duo.green, width: 2),
-                    ),
-                    child: Text(w, style: duoFont(size: 14, weight: FontWeight.w800, color: Duo.greenDark)),
-                  ),
-                )).toList(),
-          ),
-        ]),
-      ),
-    );
-  }
+                  decoration: squircle(c.card, radius: Radii.control),
+                  child: Text(ch, textScaler: TextScaler.noScaling, style: tx(size: 24, weight: FontWeight.w700)),
+                ),
+              ),
+          ]),
+          SectionHeader('Words', trailing: '${r.words.length}'),
+          Wrap(spacing: 8, runSpacing: 4, children: [
+            for (final w in r.words)
+              AppChip(
+                label: w,
+                selected: false,
+                onTap: () {
+                  Navigator.pop(ctx);
+                  widget.onJumpWord(w);
+                },
+              ),
+          ]),
+        ]);
+      });
 }
