@@ -12,6 +12,8 @@ Single-file PWA (`index.html`) + Flutter app (`mobile/`). Vocab data is embedded
 
 Bump `VERSION` in `sw.js` whenever the app shell or `index.html` behavior changes.
 
+Bump it too when rebuilding `app/` (the deployed Flutter web build): the root service worker serves `/app/` cache-first, so returning visitors otherwise keep the old `main.dart.js`. Build with `flutter build web --release --base-href /hsk2-vocab-app/app/` and copy the output without `*.symbols`. In Git Bash, set `MSYS_NO_PATHCONV=1`.
+
 ## Mobile UI
 
 - Tokens, radii, text styles and `motion(context, ms)` live in `mobile/lib/ui/theme.dart`; read colors with `context.c`. Shared widgets are in `kit.dart`. No raw colors or durations in screens.

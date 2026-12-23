@@ -8,7 +8,7 @@
  * re-precached; normal `index.html` edits are picked up by the network-first
  * navigation handler.
  */
-const VERSION = 'v42';
+const VERSION = 'v43';
 const CACHE = `khsk2-${VERSION}`;
 
 const APP_SHELL = [
@@ -103,7 +103,8 @@ self.addEventListener('fetch', (event) => {
   event.respondWith(
     caches.match(req).then((cached) => {
       if (cached) return cached;
-      return fetch(req).then((res) => {
+      // Revalidate, or a new VERSION could be filled with stale files from the HTTP cache.
+      return fetch(req, { cache: 'no-cache' }).then((res) => {
         if (res && res.status === 200 && res.type === 'basic') {
           const copy = res.clone();
           caches
