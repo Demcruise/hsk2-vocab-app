@@ -4,7 +4,7 @@ Single-file PWA (`index.html`) + Flutter app (`mobile/`). Vocab data is embedded
 
 ## Verify
 
-- PWA smoke test: serve root over http, then `node tools/_smoke.js` (Puppeteer, 42 checks).
+- PWA: serve root over http, then run each `node tools/<name>.test.js <base url>` (needs `puppeteer-core` and Chrome).
 - Flutter: `cd mobile && dart analyze lib test && flutter test`
 - Layout stress: `tools/_break.js`-style scripts (write temp scripts outside `tools/_*` — that pattern is gitignored but read-blocked).
 
@@ -13,6 +13,14 @@ Single-file PWA (`index.html`) + Flutter app (`mobile/`). Vocab data is embedded
 Bump `VERSION` in `sw.js` whenever the app shell or `index.html` behavior changes.
 
 Bump it too when rebuilding `app/` (the deployed Flutter web build): the root service worker serves `/app/` cache-first, so returning visitors otherwise keep the old `main.dart.js`. Build with `flutter build web --release --base-href /hsk2-vocab-app/app/` and copy the output without `*.symbols`. In Git Bash, set `MSYS_NO_PATHCONV=1`.
+
+## PWA UI
+
+- Same look as the Flutter app. The CSS variables at the top of `index.html` mirror `mobile/lib/ui/theme.dart`; change both together. No raw colors in markup or JS.
+- Icons and the mascot are one inline SVG sprite at the top of `<body>`. Render them with `ic('name')` and `bao('happy')`; a new icon needs a `<symbol id="i-name">` (Material Icons, rounded).
+- Emoji only as content: story cast, podcast covers, badges.
+- "Memorized" is a filter of the Words screen. `switchScreen('known')` still works for old saved state.
+- `icons/icon-*.png` are copies of `mobile/web/icons`; copy them again after re-rendering the mascot.
 
 ## Mobile UI
 

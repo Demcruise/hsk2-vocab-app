@@ -63,7 +63,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   // Jump to the re-queued copy at the end.
   await page.evaluate(() => { S.qIdx = S.qList.length - 2; nextQuizQ(); }); await sleep(150);
   s = await state();
-  ok('re-queued item shows PREVIOUS MISTAKE', /PREVIOUS MISTAKE/.test(s.badge), s.badge);
+  ok('re-queued item shows PREVIOUS MISTAKE', /Previous mistake/.test(s.badge), s.badge);
 
   console.log('=== match pairs ===');
   await start('match');

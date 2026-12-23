@@ -8,7 +8,7 @@
  * re-precached; normal `index.html` edits are picked up by the network-first
  * navigation handler.
  */
-const VERSION = 'v43';
+const VERSION = 'v44';
 const CACHE = `khsk2-${VERSION}`;
 
 const APP_SHELL = [
@@ -21,15 +21,6 @@ const APP_SHELL = [
   './icons/icon-maskable-512.png',
   './icons/apple-touch-icon.png',
   './icons/favicon-32.png',
-  './assets/mascot.svg',
-  './assets/mascot_sad.svg',
-  './assets/learn.svg',
-  './assets/leaderboard.svg',
-  './assets/quests.svg',
-  './assets/points.svg',
-  './assets/heart.svg',
-  './assets/finish.svg',
-  './assets/cn.svg',
   './assets/correct.wav',
   './assets/incorrect.wav',
   './assets/finish.mp3',
@@ -48,7 +39,8 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     caches
       .open(CACHE)
-      .then((cache) => cache.addAll(APP_SHELL))
+      // Skip the HTTP cache, or a new VERSION could store the previous release.
+      .then((cache) => cache.addAll(APP_SHELL.map((u) => new Request(u, { cache: 'no-cache' }))))
       .then(() => self.skipWaiting())
       .catch(() => self.skipWaiting())
   );
@@ -80,7 +72,7 @@ self.addEventListener('fetch', (event) => {
   // Page loads: try the network so updates land, fall back to cache offline.
   if (req.mode === 'navigate') {
     event.respondWith(
-      fetch(req)
+      fetch(req, { cache: 'no-cache' })
         .then((res) => {
           const copy = res.clone();
           caches
