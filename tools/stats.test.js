@@ -97,7 +97,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   ok('accuracy survives reload and is in backup', await page.evaluate(() => S.ty.hz2mn[1] === 2 && progressPayload().ty.hz2mn[1] === 2));
   await page.evaluate(() => { switchScreen('progress'); applyTheme('dark'); }); await sleep(200);
   const dk = await page.evaluate(() => ({ hm0: getComputedStyle(document.documentElement).getPropertyValue('--hm0').trim(), hm4: getComputedStyle(document.documentElement).getPropertyValue('--hm4').trim() }));
-  ok('dark mode uses its own ramp (empty dark, top step bright)', dk.hm0 === '#22333B' && dk.hm4 === '#8EE04A', JSON.stringify(dk));
+  ok('dark mode uses its own ramp (empty dark, top step bright)', dk.hm0 === '#29342C' && dk.hm4 === '#A3E4B9', JSON.stringify(dk));
   await page.evaluate(() => applyTheme('light'));
   const over = await page.evaluate(() => { const card = document.getElementById('statsCard'); return document.documentElement.scrollWidth <= document.documentElement.clientWidth && card.scrollWidth <= card.clientWidth; });
   ok('no horizontal overflow at 390px', over);
