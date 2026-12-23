@@ -5,12 +5,21 @@ Single-file PWA (`index.html`) + Flutter app (`mobile/`). Vocab data is embedded
 ## Verify
 
 - PWA smoke test: serve root over http, then `node tools/_smoke.js` (Puppeteer, 42 checks).
-- Flutter: `cd mobile && dart analyze lib/ui`
+- Flutter: `cd mobile && dart analyze lib test && flutter test`
 - Layout stress: `tools/_break.js`-style scripts (write temp scripts outside `tools/_*` — that pattern is gitignored but read-blocked).
 
 ## Service worker
 
 Bump `VERSION` in `sw.js` whenever the app shell or `index.html` behavior changes.
+
+## Mobile UI
+
+- Tokens, radii, text styles and `motion(context, ms)` live in `mobile/lib/ui/theme.dart`; read colors with `context.c`. Shared widgets are in `kit.dart`. No raw colors or durations in screens.
+- One coral accent, always with dark text on it (white on coral fails contrast). Material rounded icons in the chrome; emoji only as content (story cast, achievements).
+- The mascot (`mascot.dart`) is drawn in code. After changing it, re-render the launcher and web icons: `cd mobile && flutter test tool/icons_test.dart`.
+- Screens scroll behind the floating navigation bar: pad lists with `MediaQuery.paddingOf(context).bottom + 16`.
+- Daily goal and onboarding flags are device-only prefs. Keep them out of `AppState.payload()`, which is shared with the PWA.
+- `mobile/test/redesign_test.dart` renders every screen at 360x640 and 390x844, light and dark, text scale 1.0 and 1.3, and fails on overflow.
 
 ## Stickers (fun-isometric)
 

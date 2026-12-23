@@ -150,14 +150,14 @@ void main() {
       home: StoryScreen(state: s, content: repo, sfx: SfxService(), tts: TtsService(), story: story),
     ));
     for (var i = 0; i < 10; i++) { await tester.pump(const Duration(milliseconds: 50)); }
-    expect(find.text('CONTINUE'), findsOneWidget);
+    expect(find.text('Continue'), findsOneWidget);
     // first beat = narrate/say text rendered
     expect(find.text(story.beats.first.en), findsOneWidget);
 
     // advance 4 beats — each beat appends a widget; ListView unmounts
     // offscreen children, so verify _shown grew and the latest beat renders.
     for (var i = 0; i < 4; i++) {
-      await tester.tap(find.text('CONTINUE'));
+      await tester.tap(find.text('Continue'));
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 50));
       final st = tester.state<StoryScreenState>(find.byType(StoryScreen));
@@ -201,7 +201,7 @@ void main() {
       expect(opts.length, greaterThanOrEqualTo(4), reason: 'q$qi opts');
       expect(ai, isNonNegative);
       // CHECK disabled until an option is picked
-      final check = find.text('CHECK');
+      final check = find.text('Check');
       expect(check, findsOneWidget);
       final opt = find.text(opts[ai]).first;
       await tester.ensureVisible(opt);
@@ -212,7 +212,7 @@ void main() {
       await tester.pump();
       for (var i = 0; i < 10; i++) { await tester.pump(const Duration(milliseconds: 50)); }
       expect(st.debugAnswered, true);
-      await tester.tap(find.text('CONTINUE'));
+      await tester.tap(find.text('Continue'));
       await tester.pump();
       // Let the perfect/confetti overlay finish (950 ms) before the next tap.
       for (var i = 0; i < 25; i++) { await tester.pump(const Duration(milliseconds: 50)); }
@@ -237,13 +237,13 @@ void main() {
       await tester.pump();
     }
 
-    await tester.tap(find.text('CHECK'));
+    await tester.tap(find.text('Check'));
     await tester.pump();
     for (var i = 0; i < 10; i++) { await tester.pump(const Duration(milliseconds: 50)); }
     expect(st.debugAnswered, true);
-    expect(find.text('CONTINUE'), findsOneWidget);
+    expect(find.text('Continue'), findsOneWidget);
 
-    await tester.tap(find.text('CONTINUE'));
+    await tester.tap(find.text('Continue'));
     await tester.pump();
     await tester.pump(const Duration(seconds: 4)); // flush confetti timers
   });

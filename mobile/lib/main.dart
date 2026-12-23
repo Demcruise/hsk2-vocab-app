@@ -4,8 +4,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'data/app_state.dart';
 import 'data/content.dart';
 import 'data/services.dart';
-import 'ui/duo.dart';
 import 'ui/home_shell.dart';
+import 'ui/onboarding_screen.dart';
+import 'ui/theme.dart';
 import 'ui/widgets.dart';
 
 Future<void> main() async {
@@ -23,11 +24,6 @@ Future<void> main() async {
   await tts.init();
   TtsServiceHolder.instance = tts;
   AppStateHolder.instance = state;
-
-  SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
-    statusBarColor: Colors.transparent,
-    statusBarIconBrightness: Brightness.light,
-  ));
 
   runApp(Hsk2App(state: state, content: content, tts: tts, sfx: SfxService(), backup: BackupService()));
 }
@@ -51,29 +47,21 @@ class Hsk2App extends StatelessWidget {
         return MaterialApp(
           title: 'Kunkwan HSK',
           debugShowCheckedModeBanner: false,
-          theme: _theme(false),
-          darkTheme: _theme(true),
+          theme: appTheme(false),
+          darkTheme: appTheme(true),
           themeMode: dark ? ThemeMode.dark : ThemeMode.light,
-          home: HomeShell(state: state, content: content, tts: tts, sfx: sfx, backup: backup),
+          builder: (context, child) => AnnotatedRegion<SystemUiOverlayStyle>(
+            value: (dark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark).copyWith(
+              statusBarColor: Colors.transparent,
+              systemNavigationBarColor: Colors.transparent,
+            ),
+            child: child!,
+          ),
+          home: state.onboarded
+              ? HomeShell(state: state, content: content, tts: tts, sfx: sfx, backup: backup)
+              : OnboardingScreen(state: state, content: content),
         );
       },
-    );
-  }
-
-  ThemeData _theme(bool dark) {
-    final base = dark ? ThemeData.dark() : ThemeData.light();
-    return base.copyWith(
-      scaffoldBackgroundColor: dark ? Duo.dBg : Duo.bg,
-      cardColor: dark ? Duo.dCard : Colors.white,
-      dividerColor: dark ? Duo.dBorder : Duo.border,
-      colorScheme: (dark ? const ColorScheme.dark() : const ColorScheme.light()).copyWith(
-        primary: Duo.green,
-        surface: dark ? Duo.dCard : Colors.white,
-        onSurface: dark ? Duo.dText : Duo.text,
-      ),
-      textTheme: base.textTheme.apply(fontFamily: 'Nunito', bodyColor: dark ? Duo.dText : Duo.text, displayColor: dark ? Duo.dText : Duo.text),
-      splashFactory: NoSplash.splashFactory,
-      highlightColor: Colors.transparent,
     );
   }
 }

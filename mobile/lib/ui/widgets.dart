@@ -4,145 +4,182 @@ import '../data/app_state.dart';
 import '../data/content.dart';
 import '../data/models.dart';
 import '../data/services.dart';
-import 'duo.dart';
+import 'kit.dart';
+import 'theme.dart';
 import 'writing.dart';
 
+const _unitIcons = {
+  'dasar': Icons.waving_hand_rounded,
+  'waktu': Icons.schedule_rounded,
+  'orang': Icons.family_restroom_rounded,
+  'tubuh': Icons.favorite_rounded,
+  'makan': Icons.ramen_dining_rounded,
+  'rumah': Icons.home_rounded,
+  'sekolah': Icons.school_rounded,
+  'jalan': Icons.explore_rounded,
+  'belanja': Icons.shopping_bag_rounded,
+  'hobi': Icons.sports_esports_rounded,
+  'alam': Icons.wb_sunny_rounded,
+  'sifat': Icons.emoji_emotions_rounded,
+  'umum': Icons.category_rounded,
+  'fungsi': Icons.extension_rounded,
+};
+
+IconData unitIcon(String topic) => _unitIcons[topic] ?? Icons.menu_book_rounded;
+
 /// Renders a Chinese sentence with tappable hanzi characters.
-/// Tapping a char shows a tooltip card: pinyin, meaning, radical.
+/// Tapping a character opens its detail sheet.
 class HanziText extends StatelessWidget {
   final String text;
   final double fontSize;
   final FontWeight weight;
-  const HanziText(this.text, {super.key, this.fontSize = 16, this.weight = FontWeight.w700});
+  const HanziText(this.text, {super.key, this.fontSize = 18, this.weight = FontWeight.w700});
 
   static bool _isHanzi(String c) => c.runes.every((r) => r >= 0x4E00 && r <= 0x9FFF);
 
   @override
   Widget build(BuildContext context) {
-    final chars = text.split('');
-    return Wrap(
-      crossAxisAlignment: WrapCrossAlignment.center,
-      children: chars.map((c) {
-        if (!_isHanzi(c)) {
-          return Text(c, style: duoFont(size: fontSize, weight: weight));
-        }
-        return GestureDetector(
-          onTap: () => HanziTooltip.show(context, c),
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 1),
-            decoration: BoxDecoration(
-              border: Border(bottom: BorderSide(color: Duo.blue.withValues(alpha: .35), width: 1.5)),
-            ),
-            child: Text(c, style: duoFont(size: fontSize, weight: weight)),
-          ),
-        );
-      }).toList(),
+    return Semantics(
+      label: text,
+      child: Wrap(
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          for (final ch in text.split(''))
+            if (_isHanzi(ch))
+              GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => HanziTooltip.show(context, ch),
+                child: Container(
+                  margin: const EdgeInsets.symmetric(horizontal: 1),
+                  padding: const EdgeInsets.symmetric(vertical: 4),
+                  decoration: BoxDecoration(border: Border(bottom: BorderSide(color: context.c.softStrong, width: 1.5))),
+                  child: Text(ch, style: tx(size: fontSize, weight: weight)),
+                ),
+              )
+            else
+              Text(ch, style: tx(size: fontSize, weight: weight)),
+        ],
+      ),
     );
   }
 }
 
+/// One example sentence: tappable hanzi, pinyin, translation, audio.
+class SentenceCard extends StatelessWidget {
+  final Sentence s;
+  final VoidCallback onSpeak;
+  const SentenceCard(this.s, {super.key, required this.onSpeak});
+
+  @override
+  Widget build(BuildContext context) => Padding(
+        padding: const EdgeInsets.only(bottom: 8),
+        child: AppCard(
+          padding: const EdgeInsets.fromLTRB(16, 8, 4, 12),
+          child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Expanded(
+              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                HanziText(s.hanzi),
+                const SizedBox(height: 4),
+                Text(s.pinyin, style: tx(size: 14, color: context.c.accentText)),
+                Text(s.en, style: tx(size: 14, color: context.c.inkMuted)),
+              ]),
+            ),
+            SpeakIcon(onTap: onSpeak),
+          ]),
+        ),
+      );
+}
+
 class HanziTooltip {
-  /// Rich detail sheet: pinyin, meaning, radical, strokes, words using it,
-  /// hear-it button and a direct writing-practice shortcut.
+  /// Detail sheet: pinyin, meaning, radical, strokes, words using it,
+  /// audio and a shortcut to writing practice.
   static void show(BuildContext context, String ch) {
     final repo = ContentRepositoryHolder.instance;
     final d = repo.hanzi[ch];
     if (d == null) return;
-    final cs = Theme.of(context).colorScheme;
+    String at(int i) => d.length > i ? d[i] : '';
     final strokes = repo.hw[ch];
     final uses = repo.vocab.where((v) => v.hanzi.contains(ch)).take(4).toList();
     final state = AppStateHolder.instance;
-    showModalBottomSheet(
-      context: context,
-      backgroundColor: cs.surface,
-      isScrollControlled: true,
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
-      builder: (ctx) => Padding(
-        padding: const EdgeInsets.fromLTRB(20, 16, 20, 28),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Row(children: [
-              Text(ch, style: duoFont(size: 44, weight: FontWeight.w800)),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  if (d.isNotEmpty && d[0].isNotEmpty)
-                    Text(d[0], style: duoFont(size: 16, weight: FontWeight.w800, color: Duo.blue)),
-                  if (d.length > 1 && d[1].isNotEmpty)
-                    Text(d[1], style: duoFont(size: 13, weight: FontWeight.w600, color: cs.onSurface.withValues(alpha: .7))),
-                ]),
-              ),
-              GestureDetector(
-                onTap: () => TtsServiceHolder.instance.speak(ch),
-                child: const Icon(Icons.volume_up_rounded, size: 24, color: Duo.blue),
-              ),
+    final radical = at(2).isEmpty ? '' : 'Radical ${at(2)}${at(3).isEmpty ? '' : ' (${at(3)})'}${at(4).isEmpty ? '' : ', ${at(4)}'}';
+    showAppSheet<void>(context, (ctx) {
+      final c = ctx.c;
+      return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Row(children: [
+          Text(ch, style: tx(size: 56, weight: FontWeight.w800, height: 1.1)),
+          const SizedBox(width: 16),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(at(0), style: tx(size: 18, weight: FontWeight.w700, color: c.accentText)),
+              Text(at(1), style: tx(size: 15, color: c.inkMuted)),
             ]),
-            const SizedBox(height: 10),
-            Wrap(spacing: 8, runSpacing: 8, children: [
-              if (d.length > 2 && d[2].isNotEmpty)
-                _tag('Radical: ${d[2]}${d.length > 3 && d[3].isNotEmpty ? ' (${d[3]})' : ''}${d.length > 4 && d[4].isNotEmpty ? ' — ${d[4]}' : ''}'),
-              if (strokes != null) _tag('${strokes.strokeCount} strokes'),
-              if (uses.isNotEmpty) _tag('${uses.length} related words'),
-            ]),
-            if (uses.isNotEmpty) ...[
-              const SizedBox(height: 12),
-              Text('Used in:', style: duoFont(size: 12, weight: FontWeight.w900, color: Duo.textLight)),
-              const SizedBox(height: 6),
-              for (final v in uses) _useRow(ctx, v, state),
-            ],
-            if (strokes != null) ...[
-              const SizedBox(height: 14),
-              DuoButton.secondary(
-                label: '✍️ Practice writing $ch',
-                onTap: () {
-                  Navigator.pop(ctx);
-                  if (state != null) {
-                    WritingScreen.open(ctx, state, repo, [ch], title: 'Write $ch');
-                  }
-                },
-                wide: true,
-              ),
-            ],
-          ],
-        ),
-      ),
-    );
-  }
-
-  static Widget _tag(String t) => Container(
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-        decoration: BoxDecoration(
-          color: Duo.blueLight.withValues(alpha: .35),
-          borderRadius: BorderRadius.circular(9),
-        ),
-        child: Text(t, style: duoFont(size: 12, weight: FontWeight.w800, color: Duo.blueDark)),
-      );
-
-  static Widget _useRow(BuildContext ctx, VocabWord v, AppState? state) {
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 4),
-      child: Row(children: [
-        Expanded(
-          child: Text.rich(TextSpan(children: [
-            TextSpan(text: '${v.hanzi}  ', style: duoFont(size: 15, weight: FontWeight.w800)),
-            TextSpan(text: v.pinyin, style: duoFont(size: 12, weight: FontWeight.w700, color: Duo.blue)),
-          ])),
-        ),
-        Text(v.meaning, style: duoFont(size: 11.5, weight: FontWeight.w600, color: Duo.textLight)),
-        const SizedBox(width: 8),
-        if (state != null)
-          GestureDetector(
-            onTap: () { state.markKnown(v.id); duoToast(ctx, '${v.hanzi} marked as known ✓'); },
-            child: Icon(
-              state.isKnown(v.id) ? Icons.check_circle : Icons.check_circle_outline_rounded,
-              size: 22, color: Duo.green,
-            ),
           ),
-      ]),
-    );
+          SpeakButton(onTap: () => TtsServiceHolder.instance.speak(ch)),
+        ]),
+        if (radical.isNotEmpty || strokes != null) ...[
+          const SizedBox(height: 12),
+          Text([if (radical.isNotEmpty) radical, if (strokes != null) '${strokes.strokeCount} strokes'].join('. '),
+              style: tx(size: 14, color: c.inkMuted)),
+        ],
+        if (uses.isNotEmpty) ...[
+          const SectionHeader('Used in'),
+          AppCard(
+            padding: const EdgeInsets.fromLTRB(16, 4, 4, 4),
+            child: Column(children: [
+              for (final v in uses)
+                Row(children: [
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 8),
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        Text.rich(TextSpan(children: [
+                          TextSpan(text: '${v.hanzi}  ', style: tx(size: 17, weight: FontWeight.w700)),
+                          TextSpan(text: v.pinyin, style: tx(size: 14, color: c.accentText)),
+                        ])),
+                        Text(v.meaning, style: tx(size: 14, color: c.inkMuted)),
+                      ]),
+                    ),
+                  ),
+                  if (state != null)
+                    ListenableBuilder(
+                      listenable: state,
+                      builder: (_, __) => KnownButton(known: state.isKnown(v.id), word: v.hanzi, onTap: () => state.toggleKnown(v.id)),
+                    ),
+                ]),
+            ]),
+          ),
+        ],
+        if (strokes != null && state != null) ...[
+          const SizedBox(height: 16),
+          AppButton(
+            label: 'Practice writing $ch',
+            icon: Icons.draw_rounded,
+            onTap: () {
+              Navigator.pop(ctx);
+              WritingScreen.open(context, state, repo, [ch], title: 'Write $ch');
+            },
+          ),
+        ],
+      ]);
+    });
   }
+}
+
+/// Check toggle for "I know this word".
+class KnownButton extends StatelessWidget {
+  final bool known;
+  final String word;
+  final VoidCallback onTap;
+  const KnownButton({super.key, required this.known, required this.word, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) => IconButton(
+        tooltip: known ? 'Unmark $word' : 'Mark $word as memorized',
+        isSelected: known,
+        onPressed: onTap,
+        icon: Icon(Icons.check_circle_outline_rounded, color: context.c.inkMuted),
+        selectedIcon: Icon(Icons.check_circle_rounded, color: context.c.accent),
+      );
 }
 
 /// Shared holders for app-wide singletons (set in main).
@@ -158,16 +195,16 @@ class TtsServiceHolder {
   static late TtsService instance;
 }
 
-/// Full-screen confetti burst — call ConfettiOverlay.show(context).
+/// Full-screen confetti burst for finished sessions. Skipped with reduced motion.
 class ConfettiOverlay extends StatefulWidget {
-  const ConfettiOverlay({super.key});
+  final VoidCallback onDone;
+  const ConfettiOverlay({super.key, required this.onDone});
 
   static void show(BuildContext context) {
-    final ov = Overlay.of(context);
-    late OverlayEntry entry;
-    entry = OverlayEntry(builder: (_) => const ConfettiOverlay());
-    ov.insert(entry);
-    Future.delayed(const Duration(milliseconds: 3400), entry.remove);
+    if (reduceMotion(context)) return;
+    late final OverlayEntry entry;
+    entry = OverlayEntry(builder: (_) => ConfettiOverlay(onDone: () => entry.remove()));
+    Overlay.of(context, rootOverlay: true).insert(entry);
   }
 
   @override
@@ -175,21 +212,19 @@ class ConfettiOverlay extends StatefulWidget {
 }
 
 class _ConfettiOverlayState extends State<ConfettiOverlay> with SingleTickerProviderStateMixin {
-  late final AnimationController _c;
+  static const _colors = [Color(0xFFFF6D5E), Color(0xFFFFD35C), Color(0xFFC3B5F0), Color(0xFF8FC7A2), Color(0xFFFFB3A8)];
+  late final _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 3200))
+    ..addStatusListener((s) {
+      if (s == AnimationStatus.completed) widget.onDone();
+    })
+    ..forward();
   late final List<_P> _ps;
-  static const _colors = [Duo.green, Duo.blue, Duo.amber, Duo.rose, Duo.purple, Duo.orange];
 
   @override
   void initState() {
     super.initState();
-    _c = AnimationController(vsync: this, duration: const Duration(milliseconds: 3200));
-    if (WidgetsBinding.instance.platformDispatcher.accessibilityFeatures.disableAnimations) {
-      _c.value = .35;
-    } else {
-      _c.forward();
-    }
     final rnd = math.Random();
-    _ps = List.generate(140, (i) => _P(
+    _ps = List.generate(110, (i) => _P(
           x: rnd.nextDouble(),
           y: -0.05 - rnd.nextDouble() * .5,
           w: 6 + rnd.nextDouble() * 8,
@@ -209,14 +244,12 @@ class _ConfettiOverlayState extends State<ConfettiOverlay> with SingleTickerProv
   }
 
   @override
-  Widget build(BuildContext context) {
-    return IgnorePointer(
-      child: AnimatedBuilder(
-        animation: _c,
-        builder: (_, __) => CustomPaint(painter: _ConfettiPainter(_ps, _c.value), size: Size.infinite),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => IgnorePointer(
+        child: AnimatedBuilder(
+          animation: _c,
+          builder: (_, __) => CustomPaint(painter: _ConfettiPainter(_ps, _c.value), size: Size.infinite),
+        ),
+      );
 }
 
 class _P {
@@ -248,31 +281,4 @@ class _ConfettiPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _ConfettiPainter old) => true;
-}
-
-/// Duo-style toast (bottom center pill).
-void duoToast(BuildContext context, String msg) {
-  final ov = Overlay.of(context);
-  final entry = OverlayEntry(
-    builder: (_) => Positioned(
-      bottom: 90,
-      left: 0,
-      right: 0,
-      child: Center(
-        child: Material(
-          color: Colors.transparent,
-          child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
-            decoration: BoxDecoration(
-              color: const Color(0xFF323232),
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: Text(msg, style: duoFont(size: 13, weight: FontWeight.w800, color: Colors.white)),
-          ),
-        ),
-      ),
-    ),
-  );
-  ov.insert(entry);
-  Future.delayed(const Duration(milliseconds: 1900), entry.remove);
 }

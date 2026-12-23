@@ -39,19 +39,6 @@ class ContentRepository {
 
   static const waveOffsets = [0.0, 46.0, 80.0, 46.0, 0.0, -46.0, -80.0, -46.0];
 
-  static const unitIcons = {
-    'dasar': '👋', 'waktu': '🕐', 'orang': '👨‍👩‍👧', 'tubuh': '🩺',
-    'makan': '🍜', 'rumah': '🏠', 'sekolah': '🎓', 'jalan': '🧭',
-    'belanja': '🛍️', 'hobi': '🎮', 'alam': '🌤️', 'sifat': '😊',
-    'umum': '📦', 'fungsi': '🧩',
-  };
-  static const unitColors = {
-    'dasar': 0xFF58CC02, 'waktu': 0xFF1CB0F6, 'orang': 0xFFFF9600, 'tubuh': 0xFFFF4B4B,
-    'makan': 0xFFFFC800, 'rumah': 0xFFA560E8, 'sekolah': 0xFF2B70C9, 'jalan': 0xFFFF86D0,
-    'belanja': 0xFFCE82FF, 'hobi': 0xFF4BB4E8, 'alam': 0xFF58CC02, 'sifat': 0xFFFF4B4B,
-    'umum': 0xFF1CB0F6, 'fungsi': 0xFFA560E8,
-  };
-
   Future<void> load() async {
     final v2 = jsonDecode(await rootBundle.loadString('assets/data/vocab.json')) as List;
     _levelVocab['hsk2'] = v2.map((e) => VocabWord.fromJson(e as Map<String, dynamic>)).toList();

@@ -3,11 +3,13 @@ import '../data/app_state.dart';
 import '../data/content.dart';
 import '../data/models.dart';
 import '../data/services.dart';
-import 'duo.dart';
+import 'kit.dart';
+import 'mascot.dart';
 import 'quiz_screen.dart';
+import 'theme.dart';
+import 'widgets.dart';
 
-/// Quiz tab landing — practice per theme (unit) first, then free & skill drills.
-/// Quiz launches as a fullscreen route.
+/// Exercises tab: free practice, skill drills, mistakes, then quizzes by theme.
 class QuizPickerScreen extends StatelessWidget {
   final AppState state;
   final ContentRepository content;
@@ -15,142 +17,146 @@ class QuizPickerScreen extends StatelessWidget {
   final SfxService sfx;
   const QuizPickerScreen({super.key, required this.state, required this.content, required this.tts, required this.sfx});
 
-  static void startQuiz(BuildContext context, {required AppState state, required ContentRepository content, required TtsService tts, required SfxService sfx, String? topic, List<VocabWord>? pool, String? forceType, String? title}) {
+  static void startQuiz(BuildContext context, {required AppState state, required ContentRepository content, required TtsService tts, required SfxService sfx, String? topic, List<VocabWord>? pool, String? forceType}) {
     Navigator.of(context).push(MaterialPageRoute(
       fullscreenDialog: true,
-      builder: (_) => QuizScreen(
-        state: state, content: content, sfx: sfx, tts: tts,
-        topic: topic, pool: pool, forceType: forceType, title: title,
-        onQuit: () => Navigator.of(context).pop(),
+      builder: (route) => Scaffold(
+        body: SafeArea(
+          bottom: false,
+          child: QuizScreen(
+            state: state, content: content, sfx: sfx, tts: tts,
+            topic: topic, pool: pool, forceType: forceType,
+            onQuit: () {
+              tts.stop();
+              Navigator.of(route).pop();
+            },
+          ),
+        ),
       ),
     ));
   }
 
+  void _start(BuildContext context, {String? topic, List<VocabWord>? pool, String? type}) =>
+      startQuiz(context, state: state, content: content, tts: tts, sfx: sfx, topic: topic, pool: pool, forceType: type);
+
   @override
-  Widget build(BuildContext context) {
-    final dark = Theme.of(context).brightness == Brightness.dark;
-    return ListenableBuilder(
-      listenable: state,
-      builder: (context, _) {
-        final total = content.vocab.length;
-        final mastered = state.masteredCount;
-        return ListView(padding: const EdgeInsets.fromLTRB(16, 14, 16, 24), children: [
-          Text('Practice by theme', style: duoFont(size: 22, weight: FontWeight.w900)),
-          const SizedBox(height: 2),
-          Text('Mixed exercises: translate, listen, speak & write',
-              style: duoFont(size: 13, weight: FontWeight.w700, color: Duo.textLight)),
-          const SizedBox(height: 14),
-          for (final u in content.units) ...[
-            _unitTile(context, u, dark),
-            const SizedBox(height: 10),
-          ],
-          const SizedBox(height: 4),
-          Text('MORE PRACTICE',
-              style: duoFont(size: 12, weight: FontWeight.w900, color: Duo.textLight, spacing: 1)),
-          const SizedBox(height: 10),
-          _freeTile(context, mastered, total),
-          const SizedBox(height: 10),
-          Row(children: [
-            Expanded(child: _skillTile(context, '🎧', 'Listening', 'listen')),
-            const SizedBox(width: 8),
-            Expanded(child: _skillTile(context, '🎤', 'Speaking', 'speak')),
-            const SizedBox(width: 8),
-            Expanded(child: _skillTile(context, '✍️', 'Writing', 'write')),
-          ]),
-        ]);
-      },
-    );
-  }
+  Widget build(BuildContext context) => ListenableBuilder(
+        listenable: state,
+        builder: (context, _) {
+          final wrong = state.mistakeIds().toSet();
+          final mistakes = content.vocab.where((v) => wrong.contains(v.id)).toList();
+          return ListView(
+            padding: EdgeInsets.fromLTRB(16, 8, 16, MediaQuery.paddingOf(context).bottom + 16),
+            children: [
+              _free(context),
+              const SectionHeader('Skills'),
+              TileGrid(children: [
+                _skill(context, Icons.headphones_rounded, 'Listening', 'listen'),
+                _skill(context, Icons.mic_rounded, 'Speaking', 'speak'),
+                _skill(context, Icons.draw_rounded, 'Writing', 'write'),
+                _tile(
+                  context,
+                  Icons.refresh_rounded,
+                  'Mistakes',
+                  mistakes.isEmpty ? 'None yet' : '${mistakes.length} to fix',
+                  () => mistakes.isEmpty ? toast(context, 'No mistakes yet. Take a quiz first.') : _mistakeSheet(context, mistakes),
+                ),
+              ]),
+              const SectionHeader('Themes'),
+              for (final u in content.units) _theme(context, u),
+            ],
+          );
+        },
+      );
 
-  Widget _freeTile(BuildContext context, int mastered, int total) {
-    final pct = total == 0 ? 0.0 : mastered / total;
-    return GestureDetector(
-      onTap: () => startQuiz(context, state: state, content: content, tts: tts, sfx: sfx),
-      child: Container(
-        padding: const EdgeInsets.all(14),
-        decoration: BoxDecoration(
-          gradient: const LinearGradient(colors: [Duo.green, Duo.greenDark], begin: Alignment.topLeft, end: Alignment.bottomRight),
-          borderRadius: BorderRadius.circular(16),
-          border: const Border(bottom: BorderSide(color: Duo.greenDark, width: 4)),
-        ),
-        child: Row(children: [
-          Container(
-            width: 48, height: 48,
-            decoration: BoxDecoration(color: Colors.white.withValues(alpha: .2), borderRadius: BorderRadius.circular(12)),
-            child: const Center(child: Text('⚡', style: TextStyle(fontSize: 24))),
+  Widget _free(BuildContext context) {
+    final c = context.c;
+    return AppCard(
+      color: c.soft,
+      child: Column(children: [
+        Row(children: [
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text('Mixed quiz', style: tx(size: 20, weight: FontWeight.w800)),
+              const SizedBox(height: 4),
+              Text('10 questions from all ${content.vocab.length} ${content.levelLabel} words.', style: tx(size: 14, color: c.inkMuted)),
+            ]),
           ),
-          const SizedBox(width: 14),
-          Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text('Free Practice', style: duoFont(size: 15, weight: FontWeight.w900, color: Colors.white)),
-            Text('All $total words • ${content.levelLabel}', style: duoFont(size: 12, weight: FontWeight.w700, color: Colors.white.withValues(alpha: .85))),
-            const SizedBox(height: 6),
-            ClipRRect(borderRadius: BorderRadius.circular(99), child: LinearProgressIndicator(value: pct, minHeight: 7, backgroundColor: Colors.white.withValues(alpha: .3), valueColor: const AlwaysStoppedAnimation(Colors.white))),
-          ])),
-          const Icon(Icons.play_arrow_rounded, color: Colors.white, size: 28),
+          const SizedBox(width: 16),
+          const Mascot(size: 76, mood: Mood.wow),
         ]),
-      ),
+        const SizedBox(height: 16),
+        AppButton(label: 'Start quiz', onTap: () => _start(context)),
+      ]),
     );
   }
 
-  Widget _skillTile(BuildContext context, String icon, String name, String type) {
+  Widget _skill(BuildContext context, IconData icon, String name, String type) {
     final misses = state.skillMiss(type);
-    return GestureDetector(
-      onTap: () => startQuiz(context, state: state, content: content, tts: tts, sfx: sfx,
-          forceType: type, title: '$name Practice'),
-      child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
-        decoration: BoxDecoration(
-          color: Theme.of(context).cardColor,
-          borderRadius: BorderRadius.circular(14),
-          border: Border(
-            top: BorderSide(color: Theme.of(context).dividerColor, width: 2),
-            left: BorderSide(color: Theme.of(context).dividerColor, width: 2),
-            right: BorderSide(color: Theme.of(context).dividerColor, width: 2),
-            bottom: BorderSide(color: Theme.of(context).dividerColor, width: 4),
-          ),
-        ),
-        child: Column(children: [
-          Text(icon, style: const TextStyle(fontSize: 26)),
-          const SizedBox(height: 6),
-          Text(name, style: duoFont(size: 12.5, weight: FontWeight.w900)),
-          Text('$misses missed', style: duoFont(size: 11, weight: FontWeight.w700, color: Duo.textLight)),
-        ]),
-      ),
-    );
+    return _tile(context, icon, name, misses == 0 ? 'No misses' : '$misses missed', () => _start(context, type: type));
   }
 
-  Widget _unitTile(BuildContext context, Unit u, bool dark) {
+  Widget _tile(BuildContext context, IconData icon, String name, String sub, VoidCallback onTap) => AppCard(
+        onTap: onTap,
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          IconBadge(icon),
+          const SizedBox(height: 12),
+          Text(name, style: tx(size: 16, weight: FontWeight.w800)),
+          Text(sub, style: tx(size: 13, color: context.c.inkMuted)),
+        ]),
+      );
+
+  /// Drill only the words answered wrong before, mixed or by one skill.
+  void _mistakeSheet(BuildContext context, List<VocabWord> pool) => showAppSheet<void>(
+        context,
+        (ctx) => Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Text('Practice mistakes', style: tx(size: 20, weight: FontWeight.w800)),
+          Text('Words you answered wrong before: ${pool.length}', style: tx(size: 14, color: ctx.c.inkMuted)),
+          const SizedBox(height: 16),
+          for (final (icon, name, type) in const [
+            (Icons.shuffle_rounded, 'Mixed', null),
+            (Icons.headphones_rounded, 'Listening', 'listen'),
+            (Icons.mic_rounded, 'Speaking', 'speak'),
+            (Icons.draw_rounded, 'Writing', 'write'),
+          ]) ...[
+            OptionTile(
+              icon: icon,
+              label: name,
+              onTap: () {
+                Navigator.pop(ctx);
+                _start(context, pool: pool, type: type);
+              },
+            ),
+            const SizedBox(height: 8),
+          ],
+        ]),
+      );
+
+  Widget _theme(BuildContext context, Unit u) {
     var mst = 0;
     for (final l in u.lessons) {
       for (final i in l.vocabIdx) {
         if (state.wordLevel(content.vocab[i].id) >= 3) mst++;
       }
     }
-    final pct = u.wordCount == 0 ? 0.0 : mst / u.wordCount;
-    final c = Color(ContentRepository.unitColors[u.key] ?? 0xFF1CB0F6);
-    return GestureDetector(
-      onTap: () => startQuiz(context, state: state, content: content, tts: tts, sfx: sfx, topic: u.key, title: u.name),
-      child: Container(
-        padding: const EdgeInsets.all(13),
-        decoration: BoxDecoration(
-          color: Theme.of(context).cardColor,
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: Theme.of(context).dividerColor, width: 2),
-        ),
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: AppCard(
+        padding: const EdgeInsets.all(12),
+        onTap: () => _start(context, topic: u.key),
         child: Row(children: [
-          Container(
-            width: 48, height: 48,
-            decoration: BoxDecoration(color: c.withValues(alpha: .18), borderRadius: BorderRadius.circular(12)),
-            child: Center(child: Text(ContentRepository.unitIcons[u.key] ?? '📚', style: const TextStyle(fontSize: 24))),
+          IconBadge(unitIcon(u.key)),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(u.name, style: tx(size: 15, weight: FontWeight.w700)),
+              Text('$mst of ${u.wordCount} mastered', style: num_(size: 13, weight: FontWeight.w600, color: context.c.inkMuted)),
+              const SizedBox(height: 8),
+              AppProgress(pct: u.wordCount == 0 ? 0 : mst / u.wordCount, height: 6),
+            ]),
           ),
-          const SizedBox(width: 14),
-          Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(u.name, style: duoFont(size: 14.5, weight: FontWeight.w900)),
-            Text('${u.wordCount} words • ${(pct * 100).round()}% mastered', style: duoFont(size: 12, weight: FontWeight.w700, color: Duo.textLight)),
-            const SizedBox(height: 6),
-            ClipRRect(borderRadius: BorderRadius.circular(99), child: LinearProgressIndicator(value: pct, minHeight: 7, backgroundColor: Theme.of(context).dividerColor, valueColor: const AlwaysStoppedAnimation(Duo.green))),
-          ])),
-          const Icon(Icons.play_arrow_rounded, color: Duo.textLight, size: 26),
+          const SizedBox(width: 8),
+          Icon(Icons.chevron_right_rounded, color: context.c.inkMuted),
         ]),
       ),
     );
