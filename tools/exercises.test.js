@@ -84,6 +84,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   await start('zh');
   s = await state();
   ok('zh rendered with English prompt', s.type === 'zh' && await page.evaluate(() => /[A-Za-z]/.test(document.getElementById('exSent').textContent)));
+  const noPy = await page.evaluate(() => vocab.flatMap((v) => v.sentences).filter((x) => segWords(x[0]).some((w) => !segPinyin(x)[w])).map((x) => x[0]));
+  ok('chips take their pinyin from the sentence', !noPy.length, noPy.slice(0, 3).join());
   await page.evaluate(() => { const q = S.qList[S.qIdx]; q.ans.forEach((t) => { const i = q.bank.findIndex((b, k) => b === t && !q.sel.includes(k)); tapBank(i); }); });
   ok('keyboard toggle survives chip taps', await page.evaluate(() => !!document.querySelector('#exBank .ex-zh-toggle')));
   await page.evaluate(() => checkAns()); await sleep(100);

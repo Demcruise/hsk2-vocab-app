@@ -330,7 +330,7 @@
 {"t":"say","who":"cur","hz":"喂，你的外卖到了。","py":"wéi, nǐ de wàimài dào le.","en":"Hi, your delivery is here."},
 {"t":"say","who":"you","hz":"好，我马上下去。","py":"hǎo, wǒ mǎshàng xiàqu.","en":"OK, coming right down."},
 {"t":"say","who":"cur","hz":"我在南门。","py":"wǒ zài nánmén.","en":"I'm at the south gate."},
-{"t":"say","who":"you","hz":"看到了，穿黑衣服的是你吗？","py":"kàndào le, chuān hēisè yīfu de shì nǐ ma?","en":"I see you — the one in black?"},
+{"t":"say","who":"you","hz":"看到了，穿黑衣服的是你吗？","py":"kàndào le, chuān hēi yīfu de shì nǐ ma?","en":"I see you — the one in black?"},
 {"t":"say","who":"cur","hz":"对，是我。","py":"duì, shì wǒ.","en":"Right, that's me."},
 {"t":"say","who":"you","hz":"我线上已经付过了。","py":"wǒ xiànshàng yǐjīng fùguo le.","en":"I already paid online."},
 {"t":"say","who":"cur","hz":"对。用餐愉快！","py":"duì. yòngcān yúkuài!","en":"Right. Enjoy your meal!"},
@@ -582,7 +582,7 @@
 {"t":"say","who":"you","hz":"都要，谢谢。还要一个吹风机。","py":"dōu yào, xièxie. hái yào yí ge chuīfēngjī.","en":"All of them, thanks. Plus a hairdryer."},
 {"t":"say","who":"fd","hz":"好，五分钟后送到。","py":"hǎo, wǔ fēnzhōng hòu sòng dào.","en":"OK — delivered in five minutes."},
 {"t":"host","en":"拖鞋 — slippers. 牙刷 toothpaste is 牙膏, don't mix them up — toothpaste on your feet won't help anyone."}],
-"vocab":[["拖鞋","tuōxié","slippers"],["牙刷","yáshuā","toothbrush"],["牙膏","yágāo","toothpaste"],["一次性的","yícìxìng","disposable"],["吹风机","chuīfēngjī","hairdryer"]]
+"vocab":[["拖鞋","tuōxié","slippers"],["牙刷","yáshuā","toothbrush"],["牙膏","yágāo","toothpaste"],["一次性的","yícìxìng de","disposable"],["吹风机","chuīfēngjī","hairdryer"]]
 },
 {"id":"pod-unionpay","title":"China Union Pay","emoji":"💳","color":"#58CC02","desc":"Your foreign card says 'declined'. Now what?",
 "cast":[{"key":"you","name":"You","emoji":"🧑"},{"key":"clk","name":"店员 Clerk","emoji":"🧑‍💼"}],
@@ -854,7 +854,7 @@
 {"t":"say","who":"you","hz":"你好，我房间没有热水。","py":"nǐhǎo, wǒ fángjiān méiyǒu rè shuǐ.","en":"Hi, my room has no hot water."},
 {"t":"say","who":"fd","hz":"您开了多久？","py":"nín kāi le duō jiǔ?","en":"How long did you run it?"},
 {"t":"say","who":"you","hz":"十分钟了，还是凉的。","py":"shí fēnzhōng le, hái shì liáng de.","en":"Ten minutes — still cold."},
-{"t":"say","who":"fd","hz":"往左边转，等五分钟。","py":"wǎng zuǒbiān zhuàn, děng wǔ fēnzhōng.","en":"Turn it left and wait five minutes."},
+{"t":"say","who":"fd","hz":"往左边转，等五分钟。","py":"wǎng zuǒbiān zhuǎn, děng wǔ fēnzhōng.","en":"Turn it left and wait five minutes."},
 {"t":"say","who":"you","hz":"我试过了，没用。","py":"wǒ shìguo le, méiyòng.","en":"I tried — didn't work."},
 {"t":"say","who":"fd","hz":"抱歉，我马上叫人去看。","py":"bàoqiàn, wǒ mǎshàng jiào rén qù kàn.","en":"Sorry — sending someone up right away."},
 {"t":"say","who":"you","hz":"好，麻烦快点。","py":"hǎo, máfan kuài diǎn.","en":"OK, please hurry."},
