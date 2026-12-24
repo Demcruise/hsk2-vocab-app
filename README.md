@@ -9,7 +9,7 @@ An **HSK 3.0** vocabulary-learning app — **HSK 1 (300 words)** and **HSK 2 (77
 - **Example sentences per word** (3,000 HSK 1 + 2,310 HSK 2 sentences) with hanzi + pinyin + English translation.
 - **TTS audio** for words and every sentence, two speeds (normal / slow) via the browser's `speechSynthesis`.
 - **Per-hanzi tooltips** — tap/hover any character in an example sentence for pinyin, meaning, radical, stroke count, and related words.
-- **Radicals** — 149 explained entries for HSK 2; the HSK 1 radical list is derived automatically from the hanzi map.
+- **Radicals** — 148 explained entries for HSK 2; the HSK 1 radical list is derived automatically from the hanzi map.
 - **Duolingo-style learning path** — words grouped into **thematic units** (Greetings, Numbers & Time, Family, Health, Food, Home, School & Work, Transport, Shopping, Hobbies, Nature, Adjectives, etc.), each unit a winding path of lesson nodes (~10 words/node). Finished nodes show ✓, the active node has a progress ring.
 - **Flashcards** with Not Memorized / Learning / New / Review / Mastered modes — full-screen lesson sessions with instant **✅ Memorized** marking.
 - **"Memorized" & "Vocab" pages** — words **grouped by pinyin initial (A–Z)**, per-word/per-letter mark buttons, filters, and hanzi/pinyin/meaning search.
@@ -41,7 +41,7 @@ Open `index.html` with Chrome/Safari/Edge — it just works, offline-capable, no
 | File | Description |
 |---|---|
 | `index.html` | The complete app (HTML + CSS + JS + all embedded data, including HSK 1) |
-| `vocab_data.json` | HSK 2 data source: 770 words + 149 radicals |
+| `vocab_data.json` | HSK 2 data source: 770 words + 148 radicals |
 | `hsk1_data.json` | HSK 1 data source: 300 words (PDF extraction + generated sentences) |
 | `assets/data/` | Stories (14 per level), hanzi map, stroke-order data (`hw.json`) |
 | `manifest.webmanifest` | PWA manifest (name, icons, theme colors) |
