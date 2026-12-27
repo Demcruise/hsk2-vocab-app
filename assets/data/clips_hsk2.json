@@ -14,5 +14,24 @@
       { "who": "mei", "t": [13.25, 15.1], "w": [["你", "nǐ"], ["花", "huā", 1], ["了", "le"], ["五百", "wǔ bǎi"], ["块", "kuài"], ["！"]], "en": "You spent 500 yuan!" }
     ],
     "truth": { "en": "One shirt costs 500 yuan.", "ans": false }
+  },
+  "waktu_3": {
+    "title": "The nap",
+    "video": "assets/video/hsk2-waktu-3.mp4",
+    "cast": { "mei": "小美 Xiǎo Měi", "lin": "大林 Dà Lín" },
+    "words": [182, 578, 84, 422, 652, 167, 228, 472, 643, 11, 294, 648],
+    "lines": [
+      { "who": "mei", "t": [0.35, 3.05], "w": [["大林", "Dà Lín"], ["，"], ["你", "nǐ"], ["刚才", "gāng cái", 1], ["在", "zài"], ["午睡", "wǔ shuì", 1], ["吗", "ma"], ["？"]], "en": "Dalin, were you napping just now?" },
+      { "who": "lin", "t": [3.1, 6.2], "w": [["对", "duì"], ["，"], ["我", "wǒ"], ["从小", "cóng xiǎo", 1], ["就", "jiù"], ["喜欢", "xǐ huan"], ["午睡", "wǔ shuì", 1], ["。"]], "en": "Yes, I've loved naps since I was little." },
+      { "who": "mei", "t": [6.25, 8.1], "w": [["你", "nǐ"], ["平时", "píng shí", 1], ["睡", "shuì"], ["多久", "duō jiǔ"], ["？"]], "en": "How long do you usually sleep?" },
+      { "who": "lin", "t": [8.3, 10.5], "w": [["以前", "yǐ qián", 1], ["睡", "shuì"], ["十", "shí"], ["分钟", "fēn zhōng", 1], ["。"]], "en": "It used to be ten minutes." },
+      { "who": "mei", "t": [10.6, 12.0], "w": [["后来", "hòu lái", 1], ["呢", "ne"], ["？"]], "en": "And later?" },
+      { "who": "lin", "t": [15.2, 17.7], "w": [["上周", "shàng zhōu", 1], ["睡", "shuì"], ["了", "le"], ["三", "sān"], ["个", "ge"], ["小时", "xiǎo shí"], ["！"]], "en": "Last week I slept three hours!" },
+      { "who": "mei", "t": [17.8, 19.3], "w": [["那", "nà"], ["夜里", "yè lǐ", 1], ["呢", "ne"], ["？"]], "en": "And at night?" },
+      { "who": "lin", "t": [19.9, 23.2], "w": [["夜里", "yè lǐ", 1], ["睡不着", "shuì bu zháo"], ["，"], ["半夜", "bàn yè", 1], ["还", "hái"], ["在", "zài"], ["看", "kàn"], ["电视", "diàn shì"], ["。"]], "en": "I can't sleep. At midnight I'm still watching TV." },
+      { "who": "mei", "t": [24.0, 26.3], "w": [["今后", "jīn hòu", 1], ["别", "bié"], ["睡", "shuì"], ["这么", "zhè me"], ["久", "jiǔ"], ["！"]], "en": "From now on, don't nap so long!" },
+      { "who": "lin", "t": [26.8, 29.3], "w": [["好", "hǎo"], ["，"], ["那", "nà"], ["我", "wǒ"], ["再", "zài"], ["睡", "shuì"], ["一会儿", "yí huì r", 1], ["。"]], "en": "OK, then I'll sleep a bit more." }
+    ],
+    "truth": { "en": "Dalin used to nap for ten minutes.", "ans": true }
   }
 }

@@ -25,8 +25,9 @@ Bump it too when rebuilding `app/` (the deployed Flutter web build): the root se
 ## Checkpoint clips
 
 - A unit with an entry in `assets/data/clips_hsk2.json` gets Words, Clip and Check stages before its checkpoint test. Units without one go straight to the test. PWA only.
+- A key with a number, such as `waktu_3`, is a path video: it sits after lesson 3 of that unit, uses only words from the lessons before it, and ends after Check. It does not change the checkpoint. Watched path videos are kept in `S.cp`.
 - The Videos page (`screenClips`, from Exercises or the sidebar) lists the same clips and skips the Words and Test stages.
-- Videos are 16:9 720p H.264 in `assets/video/`, about 15 seconds, with no text in the picture, each with a 640px `.jpg` still of the same name. `t` is a line's start and end in seconds: put both in the pauses around the speech (`ffmpeg -af silencedetect=noise=-32dB:d=0.15`).
+- Videos are 16:9 720p H.264 in `assets/video/`, 15 to 30 seconds (Flow makes at most 15 at a time; join two), with no text in the picture, each with a 640px `.jpg` still of the same name. `t` is a line's start and end in seconds: put both in the pauses around the speech (`ffmpeg -af silencedetect=noise=-32dB:d=0.15`).
 - `words` are vocab ids from that unit, and each must be spoken and marked in a line. `node tools/clip.test.js <base url>` checks the data and the player.
 - Check the spoken lines with `node tools/clip_speech.js <unit key> <base url>` before publishing: Flow says some words wrong (信用卡 failed in every take, even with pinyin in the prompt). Change the sentence rather than retrying the same one.
 - Made in Google Flow: 360p draft, then the 720p upscale, both from the same reference image so the characters stay the same.
