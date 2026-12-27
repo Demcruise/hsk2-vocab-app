@@ -32,6 +32,15 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   await page.reload({ waitUntil: 'networkidle2' });
   await sleep(1000);
 
+  const count = () => page.evaluate(() => Object.keys(S.known).length);
+  ok('new user starts with no memorized words', (await count()) === 0);
+  await page.evaluate(() => { S.known = { 1: 1, 769: 1 }; saveState(); });
+  await page.reload({ waitUntil: 'networkidle2' });
+  await sleep(1000);
+  ok('memorized words survive reload', (await count()) === 2);
+  await page.evaluate(() => resetProgress());
+  ok('reset clears memorized words', (await count()) === 0);
+
   // Real flow: finish lesson node 0_0 through the session-complete path.
   await page.evaluate(() => {
     if (LEVEL !== 'hsk2') switchLevel('hsk2');

@@ -8,7 +8,7 @@
  * re-precached; normal `index.html` edits are picked up by the network-first
  * navigation handler.
  */
-const VERSION = 'v45';
+const VERSION = 'v48';
 const CACHE = `khsk2-${VERSION}`;
 
 const APP_SHELL = [
@@ -32,6 +32,7 @@ const APP_SHELL = [
   './assets/data/stories_hsk1.json',
   './assets/data/stories_hsk2.json',
   './assets/data/podcasts_hsk2.json',
+  './assets/data/clips_hsk2.json',
   './assets/data/grammar.json',
 ];
 

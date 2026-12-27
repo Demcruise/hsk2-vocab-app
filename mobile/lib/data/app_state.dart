@@ -17,22 +17,6 @@ class AppState extends ChangeNotifier {
   String level = 'hsk2';
   String get levelLabel => level == 'hsk1' ? 'HSK 1' : 'HSK 2';
   String get storageKey => 'khsk${level.substring(3)}';
-  Set<int> get _seed => level == 'hsk2' ? knownDefault.toSet() : <int>{};
-
-  /// Words pre-marked as known (same seed list as the web app).
-  static const knownDefault = [
-    1, 2, 3, 4, 6, 10, 12, 15, 18, 21, 22, 30, 34, 35, 37, 41, 43, 48, 49, 60,
-    68, 69, 70, 71, 72, 74, 76, 80, 84, 101, 104, 105, 106, 120, 125, 126, 128,
-    133, 137, 140, 146, 148, 149, 156, 167, 171, 189, 190, 194, 195, 196, 214,
-    223, 225, 226, 227, 231, 239, 246, 255, 258, 261, 266, 276, 290, 295, 300,
-    301, 302, 306, 311, 318, 321, 322, 329, 331, 333, 334, 336, 337, 342, 347,
-    351, 353, 357, 364, 368, 369, 370, 371, 372, 375, 376, 387, 391, 405, 408,
-    409, 414, 416, 418, 430, 432, 433, 445, 459, 461, 463, 469, 479, 497, 499,
-    509, 512, 515, 521, 523, 531, 535, 537, 538, 545, 547, 553, 561, 566, 570,
-    572, 576, 588, 604, 608, 610, 631, 633, 634, 637, 638, 651, 657, 660, 668,
-    669, 670, 671, 673, 674, 675, 681, 683, 687, 688, 700, 703, 704, 708, 714,
-    717, 721, 728, 741, 751, 761, 762, 769
-  ];
 
   final Map<int, WordProgress> prog = {};
   Set<int> known = {};
@@ -125,7 +109,7 @@ class AppState extends ChangeNotifier {
 
   void _resetFields() {
     prog.clear();
-    known = _seed;
+    known = {};
     streak = 0;
     last = '';
     xp = 0;
@@ -141,7 +125,7 @@ class AppState extends ChangeNotifier {
   }
 
   void _loadLevelData() {
-    known = _seed;
+    known = {};
     final s = _prefs?.getString(storageKey);
     if (s != null) {
       try {
@@ -256,7 +240,7 @@ class AppState extends ChangeNotifier {
     xp = 0;
     quizzes = 0;
     ach.clear();
-    known = _seed;
+    known = {};
     storyDone.clear();
     lessonsDone.clear();
     wid = null;
