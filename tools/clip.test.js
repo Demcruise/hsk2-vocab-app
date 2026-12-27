@@ -1,6 +1,6 @@
 // Tests for checkpoint clips: clip data, intro buttons, words -> clip -> check -> test flow,
-// stopping at the end of a line, line controls, a clip that fails to load, and units
-// without a clip staying unchanged.
+// stopping at the end of a line, line controls, a clip that fails to load, the Videos
+// page, and units without a clip staying unchanged.
 //
 // Usage: serve the repo root over http, then
 //   node tools/clip.test.js [baseUrl]
@@ -119,6 +119,24 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   await click('#clNext'); await sleep(300);
   ok('then the usual checkpoint test starts', await page.evaluate((u) => S.qExam && S.qExam.kind === 'cp' && S.qExam.ui === u && !CL && !document.getElementById('clipView').classList.contains('open') && document.body.style.overflow === '', at));
 
+  console.log('=== videos page ===');
+  await page.evaluate(() => switchScreen('quiz')); await sleep(100);
+  await page.evaluate(() => [...document.querySelectorAll('#quizPicker .qp-tile')].find((t) => /Videos/.test(t.textContent)).click()); await sleep(200);
+  ok('Exercises leads to the Videos page', await page.evaluate(() => document.getElementById('screenClips').classList.contains('active') && document.querySelector('.bottom-nav .active').dataset.screen === 'quiz' && document.querySelector('.sb-item.active').dataset.screen === 'clips'));
+  ok('one tile per clip, each with a picture', await until(() => { const t = [...document.querySelectorAll('.vid-tile img')]; return t.length === Object.keys(CLIPS).length && t.every((i) => i.complete && i.naturalWidth > 0); }));
+  ok('no sideways scroll on Videos', await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth));
+  await click('.vid-tile');
+  ok('tile starts the clip directly, without a Test step', await until(() => !document.getElementById('clVideo').paused) && (await text('#clSteps')) === 'ClipCheck');
+  await click('#clNext'); await sleep(150);
+  for (let q = 0; q < 4; q++) {
+    await page.evaluate(() => { const c = CL.qs[CL.q]; document.querySelectorAll('#clBody .stv-opt')[c.opts.indexOf(c.ans)].click(); });
+    if (q === 3) ok('last button is Finish', (await text('#clNext')) === 'Finish');
+    await click('#clNext'); await sleep(100);
+  }
+  ok('Finish returns to the Videos page, no test', await page.evaluate(() => !CL && S.screen === 'clips' && document.getElementById('screenClips').classList.contains('active')));
+  await page.reload({ waitUntil: 'networkidle2' }); await sleep(600);
+  ok('reload stays on the Videos page', await until(() => S.screen === 'clips' && !!document.querySelector('.vid-tile')));
+
   console.log('=== clip fails to load, close ===');
   await page.evaluate((u) => { switchScreen('learn'); window._f = fetch; window.fetch = (x, o) => /\.mp4/.test(x) ? Promise.reject(new Error('offline')) : _f(x, o); openClip(u, CLIPS[UNITS[u].key]); }, at);
   await sleep(100); await click('#clNext'); await sleep(100);
@@ -129,6 +147,8 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   ok('Escape closes and stops the clip', await page.evaluate(() => !CL && document.getElementById('clVideo').paused && !document.getElementById('clipView').classList.contains('open')));
   await page.evaluate(() => { LEVEL = 'hsk1'; }); // loadClips() reads only the level
   ok('HSK 1 has no clips', await page.evaluate(async () => Object.keys(await loadClips()).length === 0));
+  await page.evaluate(() => { switchScreen('clips'); }); await sleep(100);
+  ok('HSK 1 shows an empty Videos page', /No videos yet/.test(await text('#vidGrid')));
 
   ok('no page errors', errors.length === 0, errors.join(' | '));
   await browser.close();

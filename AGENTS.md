@@ -25,7 +25,8 @@ Bump it too when rebuilding `app/` (the deployed Flutter web build): the root se
 ## Checkpoint clips
 
 - A unit with an entry in `assets/data/clips_hsk2.json` gets Words, Clip and Check stages before its checkpoint test. Units without one go straight to the test. PWA only.
-- Videos are 16:9 720p H.264 in `assets/video/`, about 15 seconds, with no text in the picture. `t` is a line's start and end in seconds: put both in the pauses around the speech (`ffmpeg -af silencedetect=noise=-32dB:d=0.15`).
+- The Videos page (`screenClips`, from Exercises or the sidebar) lists the same clips and skips the Words and Test stages.
+- Videos are 16:9 720p H.264 in `assets/video/`, about 15 seconds, with no text in the picture, each with a 640px `.jpg` still of the same name. `t` is a line's start and end in seconds: put both in the pauses around the speech (`ffmpeg -af silencedetect=noise=-32dB:d=0.15`).
 - `words` are vocab ids from that unit, and each must be spoken and marked in a line. `node tools/clip.test.js <base url>` checks the data and the player.
 - Made in Google Flow: 360p draft, then the 720p upscale, both from the same reference image so the characters stay the same.
 
