@@ -24,20 +24,30 @@ void main() {
     await s.load(prefs);
     expect(s.level, 'hsk2');
     expect(s.storageKey, 'khsk2');
-    expect(s.known.isNotEmpty, true); // hsk2 seed
+    expect(s.known.isEmpty, true); // a new user starts from zero
 
     await s.setLevel('hsk1');
     expect(s.level, 'hsk1');
     expect(s.storageKey, 'khsk1');
-    expect(s.known.isEmpty, true); // hsk1 has no seed
+    expect(s.known.isEmpty, true);
     expect(s.prog.isEmpty, true);
 
-    // mark a word (id 5 is NOT in the hsk2 seed) in hsk1, switch back — hsk2 untouched
+    // mark a word in hsk1, switch back — hsk2 untouched
     s.toggleKnown(5);
     await s.setLevel('hsk2');
     expect(s.isKnown(5), false);
     await s.setLevel('hsk1');
     expect(s.isKnown(5), true);
+  });
+
+  test('saved memorized words survive an update; reset clears them', () async {
+    SharedPreferences.setMockInitialValues({'khsk2': '{"p":{},"x":35,"k":{"1":1,"769":1}}'});
+    final s = AppState();
+    await s.load(await SharedPreferences.getInstance());
+    expect(s.known, {1, 769});
+    expect(s.xp, 35);
+    s.resetProgress();
+    expect(s.known, isEmpty);
   });
 
   test('backup payload carries level key', () async {
