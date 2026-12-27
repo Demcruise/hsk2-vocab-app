@@ -3,15 +3,15 @@
     "title": "At the clothes shop",
     "video": "assets/video/hsk2-belanja.mp4",
     "cast": { "mei": "小美 Xiǎo Měi", "lin": "大林 Dà Lín" },
-    "words": [128, 414, 372, 619, 481, 232],
+    "words": [128, 414, 372, 309, 481, 232],
     "lines": [
       { "who": "mei", "t": [0.2, 1.85], "w": [["这", "zhè"], ["家", "jiā"], ["店", "diàn", 1], ["真", "zhēn"], ["便宜", "pián yi", 1], ["！"]], "en": "This shop is really cheap!" },
       { "who": "lin", "t": [1.9, 3.5], "w": [["这", "zhè"], ["件", "jiàn"], ["衣服", "yī fu"], ["卖", "mài", 1], ["多少", "duō shao"], ["钱", "qián"], ["？"]], "en": "How much is this shirt?" },
       { "who": "mei", "t": [3.7, 4.7], "w": [["一百", "yì bǎi"], ["块", "kuài"], ["。"]], "en": "100 yuan." },
-      { "who": "lin", "t": [5.05, 6.6], "w": [["可以", "kě yǐ"], ["用", "yòng"], ["信用卡", "xìn yòng kǎ", 1], ["吗", "ma"], ["？"]], "en": "Can I use a credit card?" },
-      { "who": "mei", "t": [6.85, 8.9], "w": [["可以", "kě yǐ"], ["。"], ["你", "nǐ"], ["想", "xiǎng"], ["买", "mǎi"], ["几", "jǐ"], ["件", "jiàn"], ["？"]], "en": "Yes. How many do you want to buy?" },
-      { "who": "lin", "t": [9.25, 12.1], "w": [["五", "wǔ"], ["件", "jiàn"], ["！"], ["这样", "zhè yàng"], ["很", "hěn"], ["省", "shěng", 1], ["钱", "qián"], ["！"]], "en": "Five! That saves a lot of money!" },
-      { "who": "mei", "t": [12.35, 14.2], "w": [["你", "nǐ"], ["花", "huā", 1], ["了", "le"], ["五百", "wǔ bǎi"], ["块", "kuài"], ["！"]], "en": "You spent 500 yuan!" }
+      { "who": "lin", "t": [5.05, 6.5], "w": [["可以", "kě yǐ"], ["用", "yòng"], ["卡", "kǎ", 1], ["吗", "ma"], ["？"]], "en": "Can I pay by card?" },
+      { "who": "mei", "t": [7.0, 9.75], "w": [["可以", "kě yǐ"], ["。"], ["你", "nǐ"], ["想", "xiǎng"], ["买", "mǎi"], ["几", "jǐ"], ["件", "jiàn"], ["？"]], "en": "Yes. How many do you want to buy?" },
+      { "who": "lin", "t": [10.15, 13.0], "w": [["五", "wǔ"], ["件", "jiàn"], ["！"], ["这样", "zhè yàng"], ["很", "hěn"], ["省", "shěng", 1], ["钱", "qián"], ["！"]], "en": "Five! That saves a lot of money!" },
+      { "who": "mei", "t": [13.25, 15.1], "w": [["你", "nǐ"], ["花", "huā", 1], ["了", "le"], ["五百", "wǔ bǎi"], ["块", "kuài"], ["！"]], "en": "You spent 500 yuan!" }
     ],
     "truth": { "en": "One shirt costs 500 yuan.", "ans": false }
   }
