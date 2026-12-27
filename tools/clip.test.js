@@ -1,4 +1,4 @@
-// Tests for checkpoint clips: clip data, intro buttons, words -> clip -> check -> test flow,
+// Tests for clips: clip data, intro buttons, words -> clip -> check -> test flow, path videos,
 // stopping at the end of a line, line controls, a clip that fails to load, the Videos
 // page, and units without a clip staying unchanged.
 //
@@ -32,8 +32,12 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const bad = await page.evaluate(async () => {
     const out = [], clips = await loadClips();
     for (const [key, c] of Object.entries(clips)) {
-      const ui = UNITS.findIndex((u) => u.key === key);
+      const [unit, after] = key.split('_'), ui = UNITS.findIndex((u) => u.key === unit);
       if (ui < 0) { out.push(key + ': no such unit'); continue; }
+      if (after) {
+        const taught = UNITS[ui].lessons.slice(0, +after).flat().map((i) => vocab[i].id);
+        if (!UNITS[ui].lessons[after - 1] || c.words.some((id) => !taught.includes(id))) out.push(key + ': word from a later lesson');
+      }
       const words = c.words.map((id) => unitWords(ui).find((v) => v.id === id));
       if (words.some((w) => !w)) out.push(key + ': word not in unit');
       const hz = words.filter(Boolean).map((w) => w.hanzi);
@@ -119,6 +123,25 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   await click('#clNext'); await sleep(300);
   ok('then the usual checkpoint test starts', await page.evaluate((u) => S.qExam && S.qExam.kind === 'cp' && S.qExam.ui === u && !CL && !document.getElementById('clipView').classList.contains('open') && document.body.style.overflow === '', at));
 
+  console.log('=== path video ===');
+  await page.evaluate(() => switchScreen('learn')); await sleep(100);
+  const order = await page.evaluate(() => [...document.querySelectorAll('#learnPath .unit')].map((s) => [...s.querySelectorAll('.node-wrap button')].map((b) => b.dataset.cl || (b.dataset.lp ? 'lesson' : '')).join()).filter((s) => /_/.test(s)));
+  const keys = await page.evaluate(() => Object.keys(CLIPS).filter((k) => k.includes('_')));
+  ok('each path video follows its lesson', keys.length > 0 && keys.every((k) => { const row = order.map((s) => s.split(',')).find((s) => s.includes(k)); return row && row.slice(0, row.indexOf(k)).filter((x) => x === 'lesson').length === +k.split('_')[1]; }), order.join(' | '));
+  ok('no sideways scroll on the path', await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth));
+  const done = await page.evaluate(() => JSON.stringify([S.ld, S.xp]));
+  await click('[data-cl]'); await sleep(100);
+  ok('path video starts with its words and has no Test step', (await text('#clSteps')) === 'WordsClipCheck' && await page.evaluate(() => document.querySelectorAll('#clBody .clp-row').length === CL.c.words.length) && await noOverflow());
+  await until(() => !!CL.url); await click('#clNext'); await sleep(150); ok('no sideways scroll on a long line', await page.evaluate(() => { clPlay(7); return true; }) && await noOverflow());
+  await click('#clNext'); await sleep(150);
+  for (let q = 0; q < 4; q++) {
+    await page.evaluate(() => { const c = CL.qs[CL.q]; document.querySelectorAll('#clBody .stv-opt')[c.opts.indexOf(c.ans)].click(); });
+    await click('#clNext'); await sleep(100);
+  }
+  ok('Finish marks only the video as watched', await page.evaluate((d) => !CL && document.querySelector('[data-cl]').classList.contains('passed') && JSON.stringify([S.ld, S.xp]) === d, done));
+  await page.reload({ waitUntil: 'networkidle2' }); await sleep(600);
+  ok('watched survives a reload', await until(() => { const b = document.querySelector('[data-cl]'); return !!b && b.classList.contains('passed'); }));
+
   console.log('=== videos page ===');
   await page.evaluate(() => switchScreen('quiz')); await sleep(100);
   await page.evaluate(() => [...document.querySelectorAll('#quizPicker .qp-tile')].find((t) => /Videos/.test(t.textContent)).click()); await sleep(200);
@@ -138,7 +161,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   ok('reload stays on the Videos page', await until(() => S.screen === 'clips' && !!document.querySelector('.vid-tile')));
 
   console.log('=== clip fails to load, close ===');
-  await page.evaluate((u) => { switchScreen('learn'); window._f = fetch; window.fetch = (x, o) => /\.mp4/.test(x) ? Promise.reject(new Error('offline')) : _f(x, o); openClip(u, CLIPS[UNITS[u].key]); }, at);
+  await page.evaluate((u) => { switchScreen('learn'); window._f = fetch; window.fetch = (x, o) => /\.mp4/.test(x) ? Promise.reject(new Error('offline')) : _f(x, o); openClip(u, UNITS[u].key); }, at);
   await sleep(100); await click('#clNext'); await sleep(100);
   ok('shows a message and a way to the test', /could not be loaded/.test(await text('#clBody')) && (await text('#clNext')) === 'Go to test');
   await page.evaluate(() => { window.fetch = _f; clRetry(); });
