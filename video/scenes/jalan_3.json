@@ -1,0 +1,19 @@
+{
+  "lines": [
+    {"who": "mei", "text": "你要出门吗？", "shot": "wide"},
+    {"who": "lin", "text": "对，我要去公园。", "shot": "wide"},
+    {"who": "mei", "text": "怎么去？", "shot": "two"},
+    {"who": "lin", "text": "坐出租车去。", "shot": "two"},
+    {"who": "mei", "text": "现在交通不好，很慢。", "shot": "mei"},
+    {"who": "lin", "text": "那坐公共汽车呢？", "shot": "lin"},
+    {"who": "mei", "text": "也很慢，坐地铁吧。", "shot": "two"},
+    {"who": "lin", "text": "地铁站在哪儿？", "shot": "lin"},
+    {"who": "mei", "text": "就在酒店对面。", "shot": "mei"},
+    {"who": "lin", "text": "从哪个出口出来？", "shot": "lin"},
+    {"who": "mei", "text": "二号出口，就是公园。", "shot": "two"},
+    {"who": "lin", "text": "要坐多长时间？", "shot": "two"},
+    {"who": "mei", "text": "十分钟就到。", "shot": "mei"},
+    {"who": "lin", "text": "太好了，我现在出发！", "shot": "lin", "lin": "raise"},
+    {"who": "mei", "text": "好，再见！", "shot": "wide", "lin": "raise"}
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "lines": [
+    {"who": "mei", "text": "假期你去旅行吗？", "shot": "wide"},
+    {"who": "lin", "text": "对，我想去爬山。", "shot": "wide"},
+    {"who": "mei", "text": "去哪儿爬山？", "shot": "two"},
+    {"who": "lin", "text": "你看这张图片。", "shot": "lin", "lin": "raise"},
+    {"who": "mei", "text": "真漂亮！远不远？", "shot": "mei", "lin": "raise"},
+    {"who": "lin", "text": "不远，坐车一小时。", "shot": "lin"},
+    {"who": "mei", "text": "你一个人去吗？", "shot": "two"},
+    {"who": "lin", "text": "你想一起去吗？", "shot": "two"},
+    {"who": "mei", "text": "想，可是我怕累。", "shot": "mei"},
+    {"who": "lin", "text": "没关系，我们慢慢爬。", "shot": "lin"},
+    {"who": "mei", "text": "山上有什么？", "shot": "two"},
+    {"who": "lin", "text": "有一个小动物园。", "shot": "lin"},
+    {"who": "mei", "text": "太好了！我想参观。", "shot": "mei"},
+    {"who": "lin", "text": "那星期六去吧？", "shot": "two"},
+    {"who": "mei", "text": "好，星期六见！", "shot": "wide"}
+  ]
+}

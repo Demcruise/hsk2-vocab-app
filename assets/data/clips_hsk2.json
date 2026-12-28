@@ -114,5 +114,101 @@
       { "who": "lin", "t": [42.89, 44.9], "w": [["好", "hǎo"], ["，"], ["我", "wǒ"], ["答应", "dā ying"], ["你", "nǐ"], ["。"]], "en": "OK, I promise." }
     ],
     "truth": { "en": "Dalin has his dictionary with him.", "ans": false }
+  },
+  "sekolah_6": {
+    "title": "The English homework",
+    "video": "assets/video/hsk2-sekolah-6.mp4",
+    "cast": { "mei": "小美 Xiǎo Měi", "lin": "大林 Dà Lín" },
+    "words": [769, 674, 768, 478, 749, 608, 525, 353],
+    "lines": [
+      { "who": "mei", "t": [0.35, 2.68], "w": [["你", "nǐ"], ["的", "de"], ["作业", "zuò yè", 1], ["写", "xiě"], ["好", "hǎo"], ["了", "le"], ["吗", "ma"], ["？"]], "en": "Have you finished your homework?" },
+      { "who": "lin", "t": [3.23, 6.21], "w": [["没有", "méi yǒu"], ["，"], ["英文", "yīng wén", 1], ["作文", "zuò wén", 1], ["没", "méi"], ["写", "xiě"], ["。"]], "en": "No, I haven't written the English essay." },
+      { "who": "mei", "t": [6.76, 8.48], "w": [["为什么", "wèi shén me"], ["没", "méi"], ["写", "xiě"], ["？"]], "en": "Why not?" },
+      { "who": "lin", "t": [9.03, 11.76], "w": [["生词", "shēng cí", 1], ["太", "tài"], ["多", "duō"], ["，"], ["我", "wǒ"], ["不", "bú"], ["会", "huì"], ["。"]], "en": "Too many new words. I can't do it." },
+      { "who": "mei", "t": [12.31, 14.09], "w": [["查", "chá"], ["字典", "zì diǎn", 1], ["了", "le"], ["吗", "ma"], ["？"]], "en": "Did you look them up in a dictionary?" },
+      { "who": "lin", "t": [14.64, 17.71], "w": [["查", "chá"], ["了", "le"], ["，"], ["可是", "kě shì"], ["还是", "hái shi"], ["很", "hěn"], ["难", "nán"], ["。"]], "en": "Yes, but it's still hard." },
+      { "who": "mei", "t": [18.27, 20.09], "w": [["作文", "zuò wén"], ["写", "xiě"], ["什么", "shén me"], ["？"]], "en": "What is the essay about?" },
+      { "who": "lin", "t": [20.64, 22.67], "w": [["写", "xiě"], ["我们", "wǒ men"], ["的", "de"], ["校园", "xiào yuán", 1], ["。"]], "en": "Our campus." },
+      { "who": "mei", "t": [23.22, 25.02], "w": [["这个", "zhè ge"], ["题", "tí", 1], ["不", "bù"], ["难", "nán"], ["！"]], "en": "That question isn't hard!" },
+      { "who": "lin", "t": [25.57, 28.26], "w": [["真", "zhēn"], ["的", "de"], ["吗", "ma"], ["？"], ["怎么", "zěn me"], ["写", "xiě"], ["？"]], "en": "Really? How do I write it?" },
+      { "who": "mei", "t": [28.81, 31.01], "w": [["写", "xiě"], ["你", "nǐ"], ["喜欢", "xǐ huan"], ["的", "de"], ["地方", "dì fang"], ["。"]], "en": "Write about a place you like." },
+      { "who": "lin", "t": [31.56, 33.97], "w": [["我", "wǒ"], ["最", "zuì"], ["喜欢", "xǐ huan"], ["图书馆", "tú shū guǎn"], ["。"]], "en": "I like the library best." },
+      { "who": "mei", "t": [34.52, 36.63], "w": [["那", "nà"], ["就", "jiù"], ["写", "xiě"], ["图书馆", "tú shū guǎn"], ["！"]], "en": "Then write about the library!" },
+      { "who": "lin", "t": [37.18, 39.87], "w": [["好", "hǎo"], ["，"], ["我", "wǒ"], ["先", "xiān"], ["练习", "liàn xí", 1], ["一下", "yí xià"], ["。"]], "en": "OK, I'll practice first." },
+      { "who": "mei", "t": [40.41, 42.2], "w": [["写", "xiě"], ["完", "wán"], ["给", "gěi"], ["我", "wǒ"], ["看", "kàn"], ["。"]], "en": "Show me when you've finished." }
+    ],
+    "truth": { "en": "Dalin will write about the library.", "ans": true }
+  },
+  "jalan_3": {
+    "title": "How to get to the park",
+    "video": "assets/video/hsk2-jalan-3.mp4",
+    "cast": { "mei": "小美 Xiǎo Měi", "lin": "大林 Dà Lín" },
+    "words": [71, 195, 76, 272, 188, 125, 126, 302, 146, 70, 68],
+    "lines": [
+      { "who": "mei", "t": [0.35, 2.05], "w": [["你", "nǐ"], ["要", "yào"], ["出门", "chū mén", 1], ["吗", "ma"], ["？"]], "en": "Are you going out?" },
+      { "who": "lin", "t": [2.6, 4.89], "w": [["对", "duì"], ["，"], ["我", "wǒ"], ["要", "yào"], ["去", "qù"], ["公园", "gōng yuán", 1], ["。"]], "en": "Yes, I'm going to the park." },
+      { "who": "mei", "t": [5.44, 6.75], "w": [["怎么", "zěn me"], ["去", "qù"], ["？"]], "en": "How will you get there?" },
+      { "who": "lin", "t": [7.3, 9.12], "w": [["坐", "zuò"], ["出租车", "chū zū chē", 1], ["去", "qù"], ["。"]], "en": "By taxi." },
+      { "who": "mei", "t": [9.67, 12.79], "w": [["现在", "xiàn zài"], ["交通", "jiāo tōng", 1], ["不", "bù"], ["好", "hǎo"], ["，"], ["很", "hěn"], ["慢", "màn"], ["。"]], "en": "Traffic is bad now. It'll be slow." },
+      { "who": "lin", "t": [13.34, 15.65], "w": [["那", "nà"], ["坐", "zuò"], ["公共汽车", "gōng gòng qì chē", 1], ["呢", "ne"], ["？"]], "en": "What about the bus?" },
+      { "who": "mei", "t": [16.2, 18.72], "w": [["也", "yě"], ["很", "hěn"], ["慢", "màn"], ["，"], ["坐", "zuò"], ["地铁", "dì tiě", 1], ["吧", "ba"], ["。"]], "en": "That's slow too. Take the subway." },
+      { "who": "lin", "t": [19.27, 21.37], "w": [["地铁站", "dì tiě zhàn", 1], ["在", "zài"], ["哪儿", "nǎ r"], ["？"]], "en": "Where's the subway station?" },
+      { "who": "mei", "t": [21.92, 24.07], "w": [["就", "jiù"], ["在", "zài"], ["酒店", "jiǔ diàn", 1], ["对面", "duì miàn", 1], ["。"]], "en": "Right across from the hotel." },
+      { "who": "lin", "t": [24.62, 27.1], "w": [["从", "cóng"], ["哪个", "nǎ ge"], ["出口", "chū kǒu", 1], ["出来", "chū lái"], ["？"]], "en": "Which exit do I come out of?" },
+      { "who": "mei", "t": [27.65, 30.59], "w": [["二", "èr"], ["号", "hào"], ["出口", "chū kǒu"], ["，"], ["就", "jiù"], ["是", "shì"], ["公园", "gōng yuán"], ["。"]], "en": "Exit 2. The park is right there." },
+      { "who": "lin", "t": [31.14, 33.32], "w": [["要", "yào"], ["坐", "zuò"], ["多", "duō"], ["长", "cháng"], ["时间", "shí jiān"], ["？"]], "en": "How long does it take?" },
+      { "who": "mei", "t": [33.87, 35.67], "w": [["十", "shí"], ["分钟", "fēn zhōng"], ["就", "jiù"], ["到", "dào"], ["。"]], "en": "Only ten minutes." },
+      { "who": "lin", "t": [36.22, 39.22], "w": [["太", "tài"], ["好", "hǎo"], ["了", "le"], ["，"], ["我", "wǒ"], ["现在", "xiàn zài"], ["出发", "chū fā", 1], ["！"]], "en": "Great, I'll set off now!" },
+      { "who": "mei", "t": [39.77, 41.53], "w": [["好", "hǎo"], ["，"], ["再见", "zài jiàn"], ["！"]], "en": "OK, bye!" }
+    ],
+    "truth": { "en": "Dalin takes a taxi to the park.", "ans": false }
+  },
+  "jalan_6": {
+    "title": "Where to park",
+    "video": "assets/video/hsk2-jalan-6.mp4",
+    "cast": { "mei": "小美 Xiǎo Měi", "lin": "大林 Dà Lín" },
+    "words": [427, 751, 366, 537, 538, 469, 767],
+    "lines": [
+      { "who": "mei", "t": [0.35, 2.03], "w": [["你", "nǐ"], ["怎么", "zěn me"], ["来", "lái"], ["的", "de"], ["？"]], "en": "How did you get here?" },
+      { "who": "lin", "t": [2.58, 4.0], "w": [["骑车", "qí chē", 1], ["来", "lái"], ["的", "de"], ["。"]], "en": "By bike." },
+      { "who": "mei", "t": [4.54, 6.76], "w": [["自行车", "zì xíng chē", 1], ["在", "zài"], ["哪儿", "nǎ r"], ["？"]], "en": "Where's your bicycle?" },
+      { "who": "lin", "t": [7.31, 8.52], "w": [["在", "zài"], ["路边", "lù biān", 1], ["。"]], "en": "By the roadside." },
+      { "who": "mei", "t": [9.07, 11.19], "w": [["路边", "lù biān"], ["不", "bù"], ["能", "néng"], ["停车", "tíng chē", 1], ["！"]], "en": "You can't park by the roadside!" },
+      { "who": "lin", "t": [11.74, 13.22], "w": [["那", "nà"], ["停", "tíng"], ["哪儿", "nǎ r"], ["？"]], "en": "Then where do I park it?" },
+      { "who": "mei", "t": [13.77, 16.78], "w": [["电影院", "diàn yǐng yuàn"], ["后面", "hòu miàn"], ["有", "yǒu"], ["停车场", "tíng chē chǎng", 1], ["。"]], "en": "There's a parking lot behind the cinema." },
+      { "who": "lin", "t": [17.33, 19.16], "w": [["入口", "rù kǒu", 1], ["在", "zài"], ["哪儿", "nǎ r"], ["？"]], "en": "Where's the entrance?" },
+      { "who": "mei", "t": [19.71, 21.82], "w": [["在", "zài"], ["电影院", "diàn yǐng yuàn"], ["左边", "zuǒ bian"], ["。"]], "en": "To the left of the cinema." },
+      { "who": "lin", "t": [22.37, 24.97], "w": [["好", "hǎo"], ["，"], ["我", "wǒ"], ["现在", "xiàn zài"], ["去", "qù"], ["停", "tíng"], ["。"]], "en": "OK, I'll go and park it now." },
+      { "who": "mei", "t": [25.52, 27.61], "w": [["电影", "diàn yǐng"], ["快", "kuài"], ["开始", "kāi shǐ"], ["了", "le"], ["！"]], "en": "The movie is about to start!" },
+      { "who": "lin", "t": [28.16, 30.5], "w": [["我们", "wǒ men"], ["的", "de"], ["座位", "zuò wèi", 1], ["在", "zài"], ["哪儿", "nǎ r"], ["？"]], "en": "Where are our seats?" },
+      { "who": "mei", "t": [31.05, 33.58], "w": [["在", "zài"], ["中间", "zhōng jiān"], ["，"], ["很", "hěn"], ["好", "hǎo"], ["找", "zhǎo"], ["。"]], "en": "In the middle, easy to find." },
+      { "who": "lin", "t": [34.13, 36.57], "w": [["好", "hǎo"], ["，"], ["你", "nǐ"], ["先", "xiān"], ["进去", "jìn qù"], ["吧", "ba"], ["。"]], "en": "OK, you go in first." },
+      { "who": "mei", "t": [37.12, 39.41], "w": [["我", "wǒ"], ["在", "zài"], ["座位", "zuò wèi"], ["上", "shàng"], ["等", "děng"], ["你", "nǐ"], ["。"]], "en": "I'll wait for you at our seats." }
+    ],
+    "truth": { "en": "Dalin came by bike.", "ans": true }
+  },
+  "hobi_3": {
+    "title": "A holiday in the mountains",
+    "video": "assets/video/hsk2-hobi-3.mp4",
+    "cast": { "mei": "小美 Xiǎo Měi", "lin": "大林 Dà Lín" },
+    "words": [261, 368, 405, 550, 137, 48],
+    "lines": [
+      { "who": "mei", "t": [0.35, 2.69], "w": [["假期", "jià qī", 1], ["你", "nǐ"], ["去", "qù"], ["旅行", "lǚ xíng", 1], ["吗", "ma"], ["？"]], "en": "Are you traveling this vacation?" },
+      { "who": "lin", "t": [3.24, 5.6], "w": [["对", "duì"], ["，"], ["我", "wǒ"], ["想", "xiǎng"], ["去", "qù"], ["爬山", "pá shān", 1], ["。"]], "en": "Yes, I want to go mountain climbing." },
+      { "who": "mei", "t": [6.15, 8.14], "w": [["去", "qù"], ["哪儿", "nǎ r"], ["爬山", "pá shān"], ["？"]], "en": "Where will you climb?" },
+      { "who": "lin", "t": [8.69, 10.59], "w": [["你", "nǐ"], ["看", "kàn"], ["这", "zhè"], ["张", "zhāng"], ["图片", "tú piàn", 1], ["。"]], "en": "Look at this picture." },
+      { "who": "mei", "t": [11.14, 14.36], "w": [["真", "zhēn"], ["漂亮", "piào liang"], ["！"], ["远", "yuǎn"], ["不", "bu"], ["远", "yuǎn"], ["？"]], "en": "It's beautiful! Is it far?" },
+      { "who": "lin", "t": [14.91, 17.7], "w": [["不", "bù"], ["远", "yuǎn"], ["，"], ["坐", "zuò"], ["车", "chē"], ["一", "yì"], ["小时", "xiǎo shí"], ["。"]], "en": "No, an hour by car." },
+      { "who": "mei", "t": [18.25, 20.23], "w": [["你", "nǐ"], ["一", "yí"], ["个", "gè"], ["人", "rén"], ["去", "qù"], ["吗", "ma"], ["？"]], "en": "Are you going alone?" },
+      { "who": "lin", "t": [20.78, 22.86], "w": [["你", "nǐ"], ["想", "xiǎng"], ["一起", "yì qǐ"], ["去", "qù"], ["吗", "ma"], ["？"]], "en": "Do you want to come with me?" },
+      { "who": "mei", "t": [23.41, 25.97], "w": [["想", "xiǎng"], ["，"], ["可是", "kě shì"], ["我", "wǒ"], ["怕", "pà"], ["累", "lèi"], ["。"]], "en": "Yes, but I'm afraid I'll get tired." },
+      { "who": "lin", "t": [26.52, 29.48], "w": [["没关系", "méi guān xi"], ["，"], ["我们", "wǒ men"], ["慢慢", "màn màn"], ["爬", "pá"], ["。"]], "en": "That's OK, we'll climb slowly." },
+      { "who": "mei", "t": [30.03, 31.96], "w": [["山", "shān"], ["上", "shàng"], ["有", "yǒu"], ["什么", "shén me"], ["？"]], "en": "What's on the mountain?" },
+      { "who": "lin", "t": [32.52, 34.89], "w": [["有", "yǒu"], ["一", "yí"], ["个", "gè"], ["小", "xiǎo"], ["动物园", "dòng wù yuán", 1], ["。"]], "en": "There's a small zoo." },
+      { "who": "mei", "t": [35.44, 38.94], "w": [["太", "tài"], ["好", "hǎo"], ["了", "le"], ["！"], ["我", "wǒ"], ["想", "xiǎng"], ["参观", "cān guān", 1], ["。"]], "en": "Great! I want to look around it." },
+      { "who": "lin", "t": [39.49, 41.5], "w": [["那", "nà"], ["星期六", "xīng qī liù"], ["去", "qù"], ["吧", "ba"], ["？"]], "en": "Shall we go on Saturday, then?" },
+      { "who": "mei", "t": [42.05, 44.34], "w": [["好", "hǎo"], ["，"], ["星期六", "xīng qī liù"], ["见", "jiàn"], ["！"]], "en": "OK, see you on Saturday!" }
+    ],
+    "truth": { "en": "Xiaomei doesn't want to go.", "ans": false }
   }
 }

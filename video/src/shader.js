@@ -35,7 +35,7 @@ void main() {
   vec3 c = texture2D(base, q).rgb;
   c = mix(c, texture2D(write, q).rgb, write_ * (1.0 - smoothstep(598.0, 610.0, p.x)));
   c = mix(c, texture2D(raise, q).rgb, raise_ * smoothstep(598.0, 610.0, p.x));
-  c = mix(c, texture2D(worry, q).rgb, worry_ * area(p, vec2(805.0, 290.0), vec2(190.0, 170.0), 0.3));
+  c = mix(c, texture2D(worry, q).rgb, worry_ * area(p, vec2(818.0, 285.0), vec2(122.0, 118.0), 0.35));
   c = mix(c, texture2D(blink, q).rgb, blinkMei * area(p, vec2(455.0, 322.0), vec2(120.0, 62.0), 0.3));
   c = mix(c, texture2D(blink, q).rgb, blinkLin * area(p, vec2(823.0, 257.0), vec2(115.0, 52.0), 0.3));
   float m = area(p, vec2(468.0, 386.0), vec2(62.0, 44.0), 0.4);

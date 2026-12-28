@@ -28,7 +28,7 @@ True or false: "Dalin has his dictionary with him." → false
 
 ## sekolah_6: The English homework
 
-Awaiting approval. Place: library table by a window. Target words: 作业 (lesson 6)、英文 (lesson 5)、作文 (lesson 6)、生词 (lesson 4)、字典 (lesson 5)、校园 (lesson 5)、题 (lesson 5)、练习 (lesson 4).
+Filmed. Place: library table by a window. Target words: 作业 (lesson 6)、英文 (lesson 5)、作文 (lesson 6)、生词 (lesson 4)、字典 (lesson 5)、校园 (lesson 5)、题 (lesson 5)、练习 (lesson 4).
 
 | # | Who | Line | English |
 |---|---|---|---|
@@ -52,7 +52,7 @@ True or false: "Dalin will write about the library." → true
 
 ## jalan_3: How to get to the park
 
-Awaiting approval. Place: street in front of a house, daytime. Target words: 出门 (lesson 1)、公园 (lesson 3)、出租车 (lesson 1)、交通 (lesson 3)、公共汽车 (lesson 2)、地铁 (lesson 2)、地铁站 (lesson 2)、酒店 (lesson 3)、对面 (lesson 2)、出口 (lesson 1)、出发 (lesson 1).
+Filmed. Place: street in front of a house, daytime. Target words: 出门 (lesson 1)、公园 (lesson 3)、出租车 (lesson 1)、交通 (lesson 3)、公共汽车 (lesson 2)、地铁 (lesson 2)、地铁站 (lesson 2)、酒店 (lesson 3)、对面 (lesson 2)、出口 (lesson 1)、出发 (lesson 1).
 
 | # | Who | Line | English |
 |---|---|---|---|
@@ -62,7 +62,7 @@ Awaiting approval. Place: street in front of a house, daytime. Target words: 出
 | 4 | 大林 | 坐**出租车**去。 | By taxi. |
 | 5 | 小美 | 现在**交通**不好，很慢。 | Traffic is bad now. It'll be slow. |
 | 6 | 大林 | 那坐**公共汽车**呢？ | What about the bus? |
-| 7 | 小美 | 也慢，坐**地铁**吧。 | That's slow too. Take the subway. |
+| 7 | 小美 | 也很慢，坐**地铁**吧。 | That's slow too. Take the subway. |
 | 8 | 大林 | **地铁站**在哪儿？ | Where's the subway station? |
 | 9 | 小美 | 就在**酒店****对面**。 | Right across from the hotel. |
 | 10 | 大林 | 从哪个**出口**出来？ | Which exit do I come out of? |
@@ -76,7 +76,7 @@ True or false: "Dalin takes a taxi to the park." → false
 
 ## jalan_6: Where to park
 
-Awaiting approval. Place: outside a cinema, a bicycle beside them. Target words: 骑车 (lesson 4)、自行车 (lesson 5)、路边 (lesson 4)、停车 (lesson 5)、停车场 (lesson 5)、入口 (lesson 4)、座位 (lesson 6).
+Filmed. Place: outside a cinema, a bicycle beside them. Target words: 骑车 (lesson 4)、自行车 (lesson 5)、路边 (lesson 4)、停车 (lesson 5)、停车场 (lesson 5)、入口 (lesson 4)、座位 (lesson 6).
 
 | # | Who | Line | English |
 |---|---|---|---|
@@ -100,7 +100,7 @@ True or false: "Dalin came by bike." → true
 
 ## hobi_3: A holiday in the mountains
 
-Awaiting approval. Place: living room, a mountain poster without text on the wall. Target words: 假期 (lesson 2)、旅行 (lesson 2)、爬山 (lesson 3)、图片 (lesson 3)、动物园 (lesson 1)、参观 (lesson 1).
+Filmed. Place: living room, a mountain poster without text on the wall. Target words: 假期 (lesson 2)、旅行 (lesson 2)、爬山 (lesson 3)、图片 (lesson 3)、动物园 (lesson 1)、参观 (lesson 1).
 
 | # | Who | Line | English |
 |---|---|---|---|

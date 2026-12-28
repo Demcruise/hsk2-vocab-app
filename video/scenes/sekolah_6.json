@@ -1,0 +1,19 @@
+{
+  "lines": [
+    {"who": "mei", "text": "你的作业写好了吗？", "shot": "wide"},
+    {"who": "lin", "text": "没有，英文作文没写。", "shot": "wide"},
+    {"who": "mei", "text": "为什么没写？", "shot": "mei"},
+    {"who": "lin", "text": "生词太多，我不会。", "shot": "lin", "lin": "worry"},
+    {"who": "mei", "text": "查字典了吗？", "shot": "two", "lin": "worry"},
+    {"who": "lin", "text": "查了，可是还是很难。", "shot": "lin", "lin": "worry"},
+    {"who": "mei", "text": "作文写什么？", "shot": "two"},
+    {"who": "lin", "text": "写我们的校园。", "shot": "two"},
+    {"who": "mei", "text": "这个题不难！", "shot": "mei"},
+    {"who": "lin", "text": "真的吗？怎么写？", "shot": "lin"},
+    {"who": "mei", "text": "写你喜欢的地方。", "shot": "two"},
+    {"who": "lin", "text": "我最喜欢图书馆。", "shot": "lin"},
+    {"who": "mei", "text": "那就写图书馆！", "shot": "mei"},
+    {"who": "lin", "text": "好，我先练习一下。", "shot": "two", "lin": "raise"},
+    {"who": "mei", "text": "写完给我看。", "shot": "wide", "lin": "raise"}
+  ]
+}
