@@ -44,6 +44,16 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   let s = await state();
   ok('fill rendered', s.type === 'fill' && await page.evaluate(() => !!document.querySelector('.ex-blank') && document.querySelectorAll('#exBank .ex-mc-opt').length === 3));
   ok('blank hides the target word', await page.evaluate(() => { const q = S.qList[S.qIdx]; return document.getElementById('exSent').textContent.indexOf(q.word.hanzi) < 0; }));
+  ok('blank hides a word that appears twice', await page.evaluate(() => {
+    const q = S.qList[S.qIdx], old = [q.word, q.sent];
+    q.word = vocab.find((v) => v.sentences.some((x) => x[0].split(v.hanzi).length > 2));
+    q.sent = q.word.sentences.find((x) => x[0].split(q.word.hanzi).length > 2);
+    renderFillQ(q);
+    const hidden = !document.getElementById('exSent').textContent.includes(q.word.hanzi)
+      && !document.getElementById('exPy').textContent.toLowerCase().split(' ').includes(q.word.pinyin);
+    [q.word, q.sent] = old; renderFillQ(q);
+    return hidden;
+  }));
   // Wrong answer via keyboard: progress must not move, item re-queued.
   const wrongKey = await page.evaluate(() => { const q = S.qList[S.qIdx]; return String(((q.ansIdx + 1) % 3) + 1); });
   await page.keyboard.press(wrongKey); await page.keyboard.press('Enter'); await sleep(200);

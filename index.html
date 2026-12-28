@@ -1588,12 +1588,12 @@ function buildFill(v){
 // Hidden when the word's pinyin can't be found at a syllable boundary (tone sandhi etc).
 function fillPinyin(q){
   if(!usePinyin())return '';
-  let s=q.sent[1],w=q.word.pinyin.toLowerCase(),L=s.toLowerCase(),i=-1;
+  let s=q.sent[1],w=q.word.pinyin.toLowerCase(),L=s.toLowerCase(),out='',j=0;
   for(let p=0;(p=L.indexOf(w,p))>=0;p++){
     let b=p===0||L[p-1]===' ',e=p+w.length===L.length||/[\s.,!?;:'"’]/.test(L[p+w.length]);
-    if(b&&e){i=p;break;}
+    if(b&&e){out+=s.slice(j,p)+'＿＿';j=p+w.length;}
   }
-  return i<0?'':s.slice(0,i)+'＿＿'+s.slice(i+w.length);
+  return out&&out+s.slice(j);
 }
 function renderFillQ(q){
   document.getElementById('exPrompt').textContent='Fill in the blank';
@@ -1601,8 +1601,7 @@ function renderFillQ(q){
   document.getElementById('exAnswer').className='hidden';
   document.getElementById('exSpeak').className='hidden';
   document.getElementById('exWriteZone').className='hidden';
-  let i=q.sent[0].indexOf(q.word.hanzi);
-  document.getElementById('exSent').innerHTML=exEsc(q.sent[0].slice(0,i))+'<span class="ex-blank">＿＿</span>'+exEsc(q.sent[0].slice(i+q.word.hanzi.length));
+  document.getElementById('exSent').innerHTML=q.sent[0].split(q.word.hanzi).map(exEsc).join('<span class="ex-blank">＿＿</span>');
   document.getElementById('exPy').textContent=fillPinyin(q);
   document.getElementById('exTts').onclick=function(){speak(q.sent[0]);};
   let box=document.getElementById('exBank');box.className='ex-mc';
