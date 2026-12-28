@@ -71,5 +71,24 @@
       { "who": "lin", "t": [26.8, 29.7], "w": [["因为", "yīn wèi"], ["我", "wǒ"], ["现在", "xiàn zài"], ["很", "hěn"], ["健康", "jiàn kāng", 1], ["！"]], "en": "Because I'm very healthy now!" }
     ],
     "truth": { "en": "Dalin is afraid of doctors.", "ans": true }
+  },
+  "makan_3": {
+    "title": "Your treat",
+    "video": "assets/video/hsk2-makan-3.mp4",
+    "cast": { "mei": "小美 Xiǎo Měi", "lin": "大林 Dà Lín" },
+    "words": [156, 732, 558, 378, 276, 571, 765, 679, 13, 443],
+    "lines": [
+      { "who": "mei", "t": [0.3, 3.05], "w": [["这", "zhè"], ["家", "jiā"], ["饭馆", "fàn guǎn", 1], ["的", "de"], ["中餐", "zhōng cān", 1], ["很", "hěn"], ["好吃", "hǎo chī"], ["。"]], "en": "The Chinese food at this restaurant is great." },
+      { "who": "lin", "t": [3.15, 4.75], "w": [["我", "wǒ"], ["要", "yào"], ["一", "yì"], ["碗", "wǎn", 1], ["面", "miàn", 1], ["！"]], "en": "I want a bowl of noodles!" },
+      { "who": "mei", "t": [4.8, 6.45], "w": [["要", "yào"], ["不", "bu"], ["要", "yào"], ["饺子", "jiǎo zi", 1], ["？"]], "en": "Do you want dumplings?" },
+      { "who": "lin", "t": [7.35, 9.95], "w": [["也", "yě"], ["要", "yào"], ["！"], ["很", "hěn"], ["饿", "è"], ["。"]], "en": "Yes, those too! I'm very hungry." },
+      { "who": "mei", "t": [10.25, 11.75], "w": [["味道", "wèi dào", 1], ["怎么样", "zěn me yàng"], ["？"]], "en": "How does it taste?" },
+      { "who": "lin", "t": [11.8, 14.85], "w": [["很", "hěn"], ["好吃", "hǎo chī"], ["！"], ["你", "nǐ"], ["会", "huì"], ["做饭", "zuò fàn", 1], ["吗", "ma"], ["？"]], "en": "Delicious! Can you cook?" },
+      { "who": "mei", "t": [15.05, 18.15], "w": [["会", "huì"], ["做", "zuò"], ["，"], ["可是", "kě shì"], ["油", "yóu", 1], ["太", "tài"], ["多", "duō"], ["。"]], "en": "I can, but I use too much oil." },
+      { "who": "lin", "t": [18.65, 20.05], "w": [["没关系", "méi guān xi"], ["！"]], "en": "That's OK!" },
+      { "who": "mei", "t": [20.65, 22.35], "w": [["你", "nǐ"], ["吃", "chī"], ["饱", "bǎo", 1], ["了", "le"], ["吗", "ma"], ["？"]], "en": "Are you full?" },
+      { "who": "lin", "t": [22.75, 24.85], "w": [["没有", "méi yǒu"], ["！"], ["你", "nǐ"], ["请客", "qǐng kè", 1], ["！"]], "en": "Not yet! It's your treat!" }
+    ],
+    "truth": { "en": "Xiaomei is paying for the meal.", "ans": true }
   }
 }
