@@ -90,5 +90,29 @@
       { "who": "lin", "t": [22.75, 24.85], "w": [["没有", "méi yǒu"], ["！"], ["你", "nǐ"], ["请客", "qǐng kè", 1], ["！"]], "en": "Not yet! It's your treat!" }
     ],
     "truth": { "en": "Xiaomei is paying for the meal.", "ans": true }
+  },
+  "sekolah_3": {
+    "title": "A word I don't know",
+    "video": "assets/video/hsk2-sekolah-3.mp4",
+    "cast": { "mei": "小美 Xiǎo Měi", "lin": "大林 Dà Lín" },
+    "words": [81, 308, 82, 278, 138, 19],
+    "lines": [
+      { "who": "lin", "t": [0.35, 2.82], "w": [["这个", "zhè ge"], ["词", "cí", 1], ["是", "shì"], ["什么", "shén me"], ["意思", "yì si"], ["？"]], "en": "What does this word mean?" },
+      { "who": "mei", "t": [3.37, 4.73], "w": [["哪个", "nǎ ge"], ["词", "cí"], ["？"]], "en": "Which word?" },
+      { "who": "lin", "t": [5.28, 7.75], "w": [["这个", "zhè ge"], ["句子", "jù zi", 1], ["的", "de"], ["第一", "dì yī"], ["个", "gè"], ["词", "cí"], ["。"]], "en": "The first word in this sentence." },
+      { "who": "mei", "t": [8.3, 12.03], "w": [["我", "wǒ"], ["也", "yě"], ["不", "bù"], ["知道", "zhī dào"], ["。"], ["有", "yǒu"], ["词典", "cí diǎn", 1], ["吗", "ma"], ["？"]], "en": "I don't know either. Do you have a dictionary?" },
+      { "who": "lin", "t": [12.57, 15.24], "w": [["有", "yǒu"], ["，"], ["可是", "kě shì"], ["不", "bù"], ["在", "zài"], ["教室", "jiào shì", 1], ["。"]], "en": "Yes, but it isn't in the classroom." },
+      { "who": "mei", "t": [15.79, 18.18], "w": [["那", "nà"], ["就", "jiù"], ["举手", "jǔ shǒu"], ["问", "wèn"], ["老师", "lǎo shī"], ["吧", "ba"], ["。"]], "en": "Then raise your hand and ask the teacher." },
+      { "who": "lin", "t": [18.73, 20.7], "w": [["我", "wǒ"], ["怕", "pà"], ["读音", "dú yīn", 1], ["不", "bù"], ["对", "duì"], ["。"]], "en": "I'm afraid my pronunciation is wrong." },
+      { "who": "mei", "t": [21.25, 24.24], "w": [["没关系", "méi guān xi"], ["，"], ["这", "zhè"], ["是", "shì"], ["好", "hǎo"], ["机会", "jī huì"], ["。"]], "en": "That's OK, it's a good chance." },
+      { "who": "lin", "t": [24.79, 27.25], "w": [["老师", "lǎo shī"], ["会", "huì"], ["不", "bù"], ["开心", "kāi xīn"], ["吗", "ma"], ["？"]], "en": "Will the teacher be unhappy?" },
+      { "who": "mei", "t": [27.8, 30.21], "w": [["不", "bú"], ["会", "huì"], ["，"], ["老师", "lǎo shī"], ["很", "hěn"], ["好", "hǎo"], ["。"]], "en": "No, the teacher is very nice." },
+      { "who": "lin", "t": [30.76, 33.12], "w": [["好", "hǎo"], ["，"], ["我", "wǒ"], ["现在", "xiàn zài"], ["就", "jiù"], ["问", "wèn"], ["。"]], "en": "OK, I'll ask now." },
+      { "who": "mei", "t": [33.67, 35.92], "w": [["你", "nǐ"], ["问", "wèn"], ["，"], ["我", "wǒ"], ["写", "xiě"], ["笔记", "bǐ jì", 1], ["。"]], "en": "You ask, and I'll take notes." },
+      { "who": "lin", "t": [36.47, 39.58], "w": [["好", "hǎo"], ["办法", "bàn fǎ"], ["！"], ["谢谢", "xiè xie"], ["你", "nǐ"], ["！"]], "en": "Good idea! Thank you!" },
+      { "who": "mei", "t": [40.13, 42.34], "w": [["明天", "míng tiān"], ["要", "yào"], ["带", "dài"], ["词典", "cí diǎn"], ["。"]], "en": "Bring your dictionary tomorrow." },
+      { "who": "lin", "t": [42.89, 44.9], "w": [["好", "hǎo"], ["，"], ["我", "wǒ"], ["答应", "dā ying"], ["你", "nǐ"], ["。"]], "en": "OK, I promise." }
+    ],
+    "truth": { "en": "Dalin has his dictionary with him.", "ans": false }
   }
 }

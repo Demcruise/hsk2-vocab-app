@@ -1,0 +1,19 @@
+{
+  "lines": [
+    {"who": "lin", "text": "这个词是什么意思？", "shot": "wide"},
+    {"who": "mei", "text": "哪个词？", "shot": "wide"},
+    {"who": "lin", "text": "这个句子的第一个词。", "shot": "lin"},
+    {"who": "mei", "text": "我也不知道。有词典吗？", "shot": "mei"},
+    {"who": "lin", "text": "有，可是不在教室。", "shot": "two"},
+    {"who": "mei", "text": "那就举手问老师吧。", "shot": "two"},
+    {"who": "lin", "text": "我怕读音不对。", "shot": "lin", "lin": "worry"},
+    {"who": "mei", "text": "没关系，这是好机会。", "shot": "mei", "lin": "worry"},
+    {"who": "lin", "text": "老师会不开心吗？", "shot": "two", "lin": "worry"},
+    {"who": "mei", "text": "不会，老师很好。", "shot": "two"},
+    {"who": "lin", "text": "好，我现在就问。", "shot": "wide", "lin": "raise"},
+    {"who": "mei", "text": "你问，我写笔记。", "shot": "two", "lin": "raise", "mei": "write"},
+    {"who": "lin", "text": "好办法！谢谢你！", "shot": "lin"},
+    {"who": "mei", "text": "明天要带词典。", "shot": "two"},
+    {"who": "lin", "text": "好，我答应你。", "shot": "two"}
+  ]
+}
