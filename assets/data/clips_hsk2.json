@@ -33,5 +33,24 @@
       { "who": "lin", "t": [26.8, 29.3], "w": [["好", "hǎo"], ["，"], ["那", "nà"], ["我", "wǒ"], ["再", "zài"], ["睡", "shuì"], ["一会儿", "yí huì r", 1], ["。"]], "en": "OK, then I'll sleep a bit more." }
     ],
     "truth": { "en": "Dalin used to nap for ten minutes.", "ans": true }
+  },
+  "orang_3": {
+    "title": "Dinner guests",
+    "video": "assets/video/hsk2-orang-3.mp4",
+    "cast": { "mei": "小美 Xiǎo Měi", "lin": "大林 Dà Lín" },
+    "words": [325, 342, 624, 7, 505, 300, 3, 517, 545, 218, 455, 93],
+    "lines": [
+      { "who": "mei", "t": [0.35, 2.25], "w": [["今天", "jīn tiān"], ["的", "de"], ["客人", "kè rén", 1], ["是", "shì"], ["谁", "shéi"], ["？"]], "en": "Who is today's guest?" },
+      { "who": "lin", "t": [2.4, 5.25], "w": [["我", "wǒ"], ["的", "de"], ["老朋友", "lǎo péng you", 1], ["，"], ["他", "tā"], ["姓", "xìng", 1], ["王", "Wáng"], ["。"]], "en": "My old friend. His family name is Wang." },
+      { "who": "mei", "t": [5.3, 7.05], "w": [["是", "shì"], ["你", "nǐ"], ["的", "de"], ["老", "lǎo"], ["班长", "bān zhǎng", 1], ["吗", "ma"], ["？"]], "en": "Is he your old class monitor?" },
+      { "who": "lin", "t": [7.1, 11.0], "w": [["对", "duì"], ["！"], ["他", "tā"], ["以前", "yǐ qián"], ["是", "shì"], ["司机", "sī jī", 1], ["，"], ["现在", "xiàn zài"], ["是", "shì"], ["经理", "jīng lǐ", 1], ["。"]], "en": "Yes! He used to be a driver. Now he's a manager." },
+      { "who": "mei", "t": [11.2, 13.0], "w": [["他", "tā"], ["爱人", "ài ren", 1], ["呢", "ne"], ["？"]], "en": "And his spouse?" },
+      { "who": "lin", "t": [15.6, 17.7], "w": [["他", "tā"], ["太太", "tài tai", 1], ["是", "shì"], ["我", "wǒ"], ["的", "de"], ["同事", "tóng shì", 1], ["。"]], "en": "His wife is my colleague." },
+      { "who": "mei", "t": [18.0, 19.6], "w": [["他们", "tā men"], ["人", "rén"], ["好", "hǎo"], ["吗", "ma"], ["？"]], "en": "Are they nice?" },
+      { "who": "lin", "t": [20.1, 23.3], "w": [["都", "dōu"], ["是", "shì"], ["好人", "hǎo rén", 1], ["！"], ["今天", "jīn tiān"], ["全家", "quán jiā", 1], ["都", "dōu"], ["来", "lái"], ["。"]], "en": "They're good people! The whole family is coming today." },
+      { "who": "mei", "t": [23.95, 26.5], "w": [["全家", "quán jiā", 1], ["？"], ["一共", "yí gòng"], ["几", "jǐ"], ["个", "ge"], ["人", "rén"], ["？"]], "en": "The whole family? How many people?" },
+      { "who": "lin", "t": [26.8, 29.6], "w": [["十", "shí"], ["个", "ge"], ["！"], ["大家", "dà jiā", 1], ["一起", "yì qǐ"], ["吃饭", "chī fàn"], ["！"]], "en": "Ten! Let's all eat together!" }
+    ],
+    "truth": { "en": "Dalin's friend is a driver now.", "ans": false }
   }
 }
