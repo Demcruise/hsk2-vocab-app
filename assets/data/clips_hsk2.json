@@ -52,5 +52,24 @@
       { "who": "lin", "t": [26.8, 29.6], "w": [["十", "shí"], ["个", "ge"], ["！"], ["大家", "dà jiā", 1], ["一起", "yì qǐ"], ["吃饭", "chī fàn"], ["！"]], "en": "Ten! Let's all eat together!" }
     ],
     "truth": { "en": "Dalin's friend is a driver now.", "ans": false }
+  },
+  "tubuh_3": {
+    "title": "Afraid of the doctor",
+    "video": "assets/video/hsk2-tubuh-3.mp4",
+    "cast": { "mei": "小美 Xiǎo Měi", "lin": "大林 Dà Lín" },
+    "words": [178, 457, 499, 523, 274, 395, 163, 406, 203, 177, 97, 266],
+    "lines": [
+      { "who": "mei", "t": [0.3, 2.4], "w": [["大林", "Dà Lín"], ["，"], ["你", "nǐ"], ["感觉", "gǎn jué", 1], ["怎么样", "zěn me yàng"], ["？"]], "en": "Dalin, how do you feel?" },
+      { "who": "lin", "t": [2.45, 4.7], "w": [["我", "wǒ"], ["全身", "quán shēn", 1], ["都", "dōu"], ["不", "bù"], ["舒服", "shū fu", 1], ["。"]], "en": "My whole body feels unwell." },
+      { "who": "mei", "t": [4.75, 6.8], "w": [["头", "tóu"], ["疼", "téng", 1], ["还是", "hái shi"], ["脚", "jiǎo", 1], ["疼", "téng", 1], ["？"]], "en": "Does your head hurt, or your feet?" },
+      { "who": "lin", "t": [6.85, 9.5], "w": [["都", "dōu"], ["疼", "téng", 1], ["！"], ["很", "hěn"], ["难受", "nán shòu", 1], ["。"]], "en": "Both hurt! I feel awful." },
+      { "who": "mei", "t": [9.9, 12.8], "w": [["我", "wǒ"], ["不", "bú"], ["放心", "fàng xīn", 1], ["，"], ["我们", "wǒ men"], ["去", "qù"], ["医院", "yī yuàn"], ["吧", "ba"], ["。"]], "en": "I'm worried. Let's go to the hospital." },
+      { "who": "lin", "t": [15.3, 17.7], "w": [["不", "bú"], ["去", "qù"], ["！"], ["我", "wǒ"], ["怕", "pà", 1], ["医生", "yī shēng"], ["！"]], "en": "I won't go! I'm afraid of doctors!" },
+      { "who": "mei", "t": [17.8, 20.7], "w": [["别", "bié"], ["怕", "pà", 1], ["，"], ["大家", "dà jiā"], ["都", "dōu"], ["很", "hěn"], ["关心", "guān xīn", 1], ["你", "nǐ"], ["。"]], "en": "Don't be afraid. Everyone cares about you." },
+      { "who": "lin", "t": [20.8, 23.95], "w": [["我", "wǒ"], ["很", "hěn"], ["感动", "gǎn dòng", 1], ["！"], ["可是", "kě shì"], ["，"], ["我", "wǒ"], ["好", "hǎo"], ["了", "le"], ["！"]], "en": "I'm so moved! But I'm better now!" },
+      { "who": "mei", "t": [24.0, 26.1], "w": [["你", "nǐ"], ["怎么", "zěn me"], ["这么", "zhè me"], ["大声", "dà shēng", 1], ["？"]], "en": "Why are you so loud?" },
+      { "who": "lin", "t": [26.8, 29.7], "w": [["因为", "yīn wèi"], ["我", "wǒ"], ["现在", "xiàn zài"], ["很", "hěn"], ["健康", "jiàn kāng", 1], ["！"]], "en": "Because I'm very healthy now!" }
+    ],
+    "truth": { "en": "Dalin is afraid of doctors.", "ans": true }
   }
 }
