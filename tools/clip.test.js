@@ -146,7 +146,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   await page.evaluate(() => switchScreen('quiz')); await sleep(100);
   await page.evaluate(() => [...document.querySelectorAll('#quizPicker .qp-tile')].find((t) => /Videos/.test(t.textContent)).click()); await sleep(200);
   ok('Exercises leads to the Videos page', await page.evaluate(() => document.getElementById('screenClips').classList.contains('active') && document.querySelector('.bottom-nav .active').dataset.screen === 'quiz' && document.querySelector('.sb-item.active').dataset.screen === 'clips'));
-  ok('one tile per clip, each with a picture', await until(() => { const t = [...document.querySelectorAll('.vid-tile img')]; return t.length === Object.keys(CLIPS).length && t.every((i) => i.complete && i.naturalWidth > 0); }));
+  ok('one tile per clip, each with a picture', await until(() => { const t = [...document.querySelectorAll('.vid-tile img')]; t.forEach((i) => { i.loading = 'eager'; }); return t.length === Object.keys(CLIPS).length && t.every((i) => i.complete && i.naturalWidth > 0); }));
   ok('no sideways scroll on Videos', await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth));
   await click('.vid-tile');
   ok('tile starts the clip directly, without a Test step', await until(() => !document.getElementById('clVideo').paused) && (await text('#clSteps')) === 'ClipCheck');

@@ -27,10 +27,14 @@ Bump it too when rebuilding `app/` (the deployed Flutter web build): the root se
 - A unit with an entry in `assets/data/clips_hsk2.json` gets Words, Clip and Check stages before its checkpoint test. Units without one go straight to the test. PWA only.
 - A key with a number, such as `waktu_3`, is a path video: it sits after lesson 3 of that unit, uses only words from the lessons before it, and ends after Check. It does not change the checkpoint. Watched path videos are kept in `S.cp`.
 - The Videos page (`screenClips`, from Exercises or the sidebar) lists the same clips and skips the Words and Test stages.
-- Videos are 16:9 720p H.264 in `assets/video/`, 15 to 30 seconds (Flow makes at most 15 at a time; join two), with no text in the picture, each with a 640px `.jpg` still of the same name. `t` is a line's start and end in seconds: put both in the pauses around the speech (`ffmpeg -af silencedetect=noise=-32dB:d=0.15`).
-- `words` are vocab ids from that unit, and each must be spoken and marked in a line. `node tools/clip.test.js <base url>` checks the data and the player.
+- Videos are 16:9 720p H.264 in `assets/video/`, 15 to 45 seconds (Flow makes at most 15 at a time; join the parts), with no text in the picture, each with a 640px `.jpg` still of the same name. `t` is a line's start and end in seconds: put both in the pauses around the speech (`ffmpeg -af silencedetect=noise=-32dB:d=0.15`).
+- Every group of 3 lessons gets a path video. New ones have 15 lines in three parts, at most 33 hanzi per part, on one topic: each line answers the line before it. Scripts are in `docs/clip_scripts_hsk2.md`.
+- `words` are vocab ids from that unit, and each must be spoken and marked in a line. `UNITS[n].lessons` holds positions in `vocab`, not ids: read a lesson's words as `vocab[i]`. `node tools/clip.test.js <base url>` checks the data and the player.
 - Check the spoken lines with `node tools/clip_speech.js <unit key> <base url>` before publishing: Flow says some words wrong (信用卡 failed in every take, even with pinyin in the prompt). Change the sentence rather than retrying the same one.
-- Made in Google Flow: 360p draft, then the 720p upscale, both from the same reference image so the characters stay the same.
+- New clips are made with Remotion in `video/` and cost no Flow credits. Start from the classroom picture in Flow (0 credits) and change only the surroundings, so both faces stay in the same place. Save the result as 1920x1080 JPG in `video/public/<key>/base.jpg` (not in git), plus `raise.jpg` if the panda needs a pose (the same picture with only the panda changed; the right half is shown).
+- `python reuse_faces.py <key>` then makes the mouth, blink and worried pictures from `sekolah_3`, matched to the new light. It stops if a face moved. For other characters or positions, draw all seven pictures (`base`, `small`, `wide`, `blink`, `worry`, `raise`, `write`) and check the positions in `src/shader.js` and `SHOTS` in `src/Scene.jsx`.
+- Then `cd video && npm install`, write `scenes/<key>.json`, run `python prepare.py <key> 0.95` (Windows voices, prints each line's times), add the key to `src/index.jsx`, and run `npx remotion render <key with a dash> ../assets/video/<file>.mp4`.
+- The first five clips were made in Google Flow: 360p draft, then the 720p upscale, both from the same reference image so the characters stay the same.
 
 ## Mobile UI
 

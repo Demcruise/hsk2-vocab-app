@@ -1,0 +1,19 @@
+{
+  "lines": [
+    {"who": "mei", "text": "你怎么来的？", "shot": "wide"},
+    {"who": "lin", "text": "骑车来的。", "shot": "wide"},
+    {"who": "mei", "text": "自行车在哪儿？", "shot": "two"},
+    {"who": "lin", "text": "在路边。", "shot": "two"},
+    {"who": "mei", "text": "路边不能停车！", "shot": "mei", "lin": "worry"},
+    {"who": "lin", "text": "那停哪儿？", "shot": "lin", "lin": "worry"},
+    {"who": "mei", "text": "电影院后面有停车场。", "shot": "two"},
+    {"who": "lin", "text": "入口在哪儿？", "shot": "lin"},
+    {"who": "mei", "text": "在电影院左边。", "shot": "mei"},
+    {"who": "lin", "text": "好，我现在去停。", "shot": "lin"},
+    {"who": "mei", "text": "电影快开始了！", "shot": "two"},
+    {"who": "lin", "text": "我们的座位在哪儿？", "shot": "two"},
+    {"who": "mei", "text": "在中间，很好找。", "shot": "mei"},
+    {"who": "lin", "text": "好，你先进去吧。", "shot": "lin"},
+    {"who": "mei", "text": "我在座位上等你。", "shot": "wide"}
+  ]
+}

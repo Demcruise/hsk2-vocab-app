@@ -39,3 +39,6 @@ Reverse/
 
 # Reference recordings of other apps, not ours to publish
 Video references/
+
+# Remotion inputs made by hand or by prepare.py (originals are in the Flow project)
+video/public/
