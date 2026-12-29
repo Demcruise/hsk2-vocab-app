@@ -160,6 +160,10 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   await page.reload({ waitUntil: 'networkidle2' }); await sleep(600);
   ok('reload stays on the Videos page', await until(() => S.screen === 'clips' && !!document.querySelector('.vid-tile')));
 
+  await page.evaluate(async () => { const c = await caches.open((await caches.keys())[0]); await c.put('assets/data/clips_hsk2.json', new Response('{}')); });
+  await page.reload({ waitUntil: 'networkidle2' }); await sleep(600);
+  ok('an old saved video list is not shown', await until(() => !!navigator.serviceWorker.controller && !!document.querySelector('.vid-tile'), 3000));
+
   console.log('=== clip fails to load, close ===');
   await page.evaluate((u) => { switchScreen('learn'); window._f = fetch; window.fetch = (x, o) => /\.mp4/.test(x) ? Promise.reject(new Error('offline')) : _f(x, o); openClip(u, UNITS[u].key); }, at);
   await sleep(100); await click('#clNext'); await sleep(100);

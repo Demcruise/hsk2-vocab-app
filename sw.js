@@ -2,13 +2,14 @@
  *
  * Strategy
  *   - navigations  -> network first, fall back to the cached shell (offline use)
+ *   - video list   -> network first, fall back to the cached copy
  *   - other GETs   -> cache first, then network (and populate the cache)
  *
  * Bump VERSION when the app shell itself changes in a way that must be
  * re-precached; normal `index.html` edits are picked up by the network-first
  * navigation handler.
  */
-const VERSION = 'v55';
+const VERSION = 'v56';
 const CACHE = `khsk2-${VERSION}`;
 
 const APP_SHELL = [
@@ -88,6 +89,24 @@ self.addEventListener('fetch', (event) => {
             .then((r) => r || caches.match('./'))
             .then((r) => r || new Response('Offline', { status: 503, statusText: 'Offline' }))
         )
+    );
+    return;
+  }
+
+  // The page is always fresh, so a cached video list would miss new videos on the first visit after a release.
+  if (url.pathname.endsWith('/assets/data/clips_hsk2.json')) {
+    event.respondWith(
+      fetch(req, { cache: 'no-cache' })
+        .then((res) => {
+          if (!res.ok) throw new Error(res.status);
+          const copy = res.clone();
+          caches
+            .open(CACHE)
+            .then((c) => c.put(req, copy))
+            .catch(() => {});
+          return res;
+        })
+        .catch(() => caches.match(req).then((r) => r || Response.error()))
     );
     return;
   }
