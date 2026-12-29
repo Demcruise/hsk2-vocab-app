@@ -1,0 +1,19 @@
+{
+  "lines": [
+    {"who": "mei", "text": "你在看什么？", "shot": "wide", "lin": "raise"},
+    {"who": "lin", "text": "老师的短信。", "shot": "lin", "lin": "raise"},
+    {"who": "mei", "text": "老师说什么？", "shot": "two", "lin": "raise"},
+    {"who": "lin", "text": "问我想不想参加比赛。", "shot": "lin", "lin": "raise"},
+    {"who": "mei", "text": "什么比赛？", "shot": "mei", "lin": "raise"},
+    {"who": "lin", "text": "唱歌比赛。", "shot": "lin", "lin": "raise"},
+    {"who": "mei", "text": "你打算参加吗？", "shot": "two"},
+    {"who": "lin", "text": "我想，可是唱得不好。", "shot": "lin", "lin": "worry"},
+    {"who": "mei", "text": "没关系，我帮助你。", "shot": "mei"},
+    {"who": "lin", "text": "太好了！有什么办法？", "shot": "lin"},
+    {"who": "mei", "text": "一首歌，每天重复唱。", "shot": "mei"},
+    {"who": "lin", "text": "我懂了！什么时候开始？", "shot": "lin"},
+    {"who": "mei", "text": "现在就开始。", "shot": "two"},
+    {"who": "lin", "text": "好，等我一分钟！", "shot": "lin"},
+    {"who": "mei", "text": "好，我等你。", "shot": "wide"}
+  ]
+}

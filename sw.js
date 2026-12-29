@@ -9,7 +9,7 @@
  * re-precached; normal `index.html` edits are picked up by the network-first
  * navigation handler.
  */
-const VERSION = 'v56';
+const VERSION = 'v57';
 const CACHE = `khsk2-${VERSION}`;
 
 const APP_SHELL = [

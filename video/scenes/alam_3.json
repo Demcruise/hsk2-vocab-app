@@ -1,0 +1,19 @@
+{
+  "lines": [
+    {"who": "mei", "text": "明天我们去海边吧！", "shot": "wide"},
+    {"who": "lin", "text": "明天天气怎么样？", "shot": "wide"},
+    {"who": "mei", "text": "晴天，太阳很大。", "shot": "two"},
+    {"who": "lin", "text": "那会很热吧？", "shot": "two"},
+    {"who": "mei", "text": "不热，海边很凉快。", "shot": "mei"},
+    {"who": "lin", "text": "气温多少度？", "shot": "lin"},
+    {"who": "mei", "text": "二十五度。", "shot": "mei"},
+    {"who": "lin", "text": "太好了！能带狗去吗？", "shot": "lin", "lin": "raise"},
+    {"who": "mei", "text": "能，那儿有草地。", "shot": "mei", "lin": "raise"},
+    {"who": "lin", "text": "它最喜欢草地了！", "shot": "lin", "lin": "raise"},
+    {"who": "mei", "text": "我们几点出发？", "shot": "two", "lin": "raise"},
+    {"who": "lin", "text": "早上八点，好吗？", "shot": "two", "lin": "raise"},
+    {"who": "mei", "text": "好，我带点吃的。", "shot": "mei", "lin": "raise"},
+    {"who": "lin", "text": "那我带水。", "shot": "lin", "lin": "raise"},
+    {"who": "mei", "text": "好，明天见！", "shot": "wide", "lin": "raise"}
+  ]
+}

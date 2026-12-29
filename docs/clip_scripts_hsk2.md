@@ -124,7 +124,7 @@ True or false: "Xiaomei doesn't want to go." → false
 
 ## alam_3: A day at the seaside
 
-Awaiting approval. Place: terrace of a house, garden behind; a puppy joins in line 8. Target words: 海边 (lesson 2)、晴天 (lesson 3)、太阳 (lesson 3)、凉快 (lesson 2)、气温 (lesson 3)、狗 (lesson 1)、草地 (lesson 1).
+Filmed. Place: terrace of a house, garden behind; a puppy joins in line 8. Target words: 海边 (lesson 2)、晴天 (lesson 3)、太阳 (lesson 3)、凉快 (lesson 2)、气温 (lesson 3)、狗 (lesson 1)、草地 (lesson 1).
 
 | # | Who | Line | English |
 |---|---|---|---|
@@ -140,7 +140,7 @@ Awaiting approval. Place: terrace of a house, garden behind; a puppy joins in li
 | 10 | 大林 | 它最喜欢草地了！ | It loves lawns! |
 | 11 | 小美 | 我们几点出发？ | What time do we leave? |
 | 12 | 大林 | 早上八点，好吗？ | Eight in the morning, OK? |
-| 13 | 小美 | 好，我带吃的。 | OK, I'll bring the food. |
+| 13 | 小美 | 好，我带点吃的。 | OK, I'll bring some food. |
 | 14 | 大林 | 那我带水。 | Then I'll bring the water. |
 | 15 | 小美 | 好，明天见！ | OK, see you tomorrow! |
 
@@ -148,7 +148,7 @@ True or false: "They will take the dog." → true
 
 ## sifat_3: Dalin's new room
 
-Awaiting approval. Place: cafe table. Target words: 不错 (lesson 1)、安静 (lesson 1)、近 (lesson 3)、方便 (lesson 2)、合适 (lesson 2)、红色 (lesson 3)、可爱 (lesson 3)、安全 (lesson 1).
+Filmed. Place: cafe table. Target words: 不错 (lesson 1)、安静 (lesson 1)、近 (lesson 3)、方便 (lesson 2)、合适 (lesson 2)、红色 (lesson 3)、可爱 (lesson 3)、安全 (lesson 1).
 
 | # | Who | Line | English |
 |---|---|---|---|
@@ -172,7 +172,7 @@ True or false: "Dalin's room is far from school." → false
 
 ## sifat_6: The new schoolbag
 
-Awaiting approval. Place: bench on a school campus; Dalin shows a blue bag. Target words: 漂亮 (lesson 5)、颜色 (lesson 6)、特别 (lesson 6)、蓝色 (lesson 4)、流行 (lesson 4)、轻 (lesson 5)、绿色 (lesson 4)、挺好 (lesson 6).
+Filmed. Place: picnic table on a school campus; Dalin shows a blue bag. Target words: 漂亮 (lesson 5)、颜色 (lesson 6)、特别 (lesson 6)、蓝色 (lesson 4)、流行 (lesson 4)、轻 (lesson 5)、绿色 (lesson 4)、挺好 (lesson 6).
 
 | # | Who | Line | English |
 |---|---|---|---|
@@ -196,7 +196,7 @@ True or false: "The schoolbag is heavy." → false
 
 ## umum_3: The singing contest
 
-Awaiting approval. Place: park bench; Dalin looks at his phone. Target words: 短信 (lesson 3)、参加 (lesson 1)、打算 (lesson 2)、帮助 (lesson 1)、办法 (lesson 1)、重复 (lesson 2)、懂 (lesson 3)、等 (lesson 3).
+Filmed. Place: table in an autumn park; Dalin holds his phone. Target words: 短信 (lesson 3)、参加 (lesson 1)、打算 (lesson 2)、帮助 (lesson 1)、办法 (lesson 1)、重复 (lesson 2)、懂 (lesson 3)、等 (lesson 3).
 
 | # | Who | Line | English |
 |---|---|---|---|
@@ -207,11 +207,11 @@ Awaiting approval. Place: park bench; Dalin looks at his phone. Target words: �
 | 5 | 小美 | 什么比赛？ | What contest? |
 | 6 | 大林 | 唱歌比赛。 | A singing contest. |
 | 7 | 小美 | 你**打算**参加吗？ | Do you plan to join? |
-| 8 | 大林 | 想，可是我唱得不好。 | I want to, but I don't sing well. |
+| 8 | 大林 | 我想，可是唱得不好。 | I want to, but I don't sing well. |
 | 9 | 小美 | 没关系，我**帮助**你。 | That's OK, I'll help you. |
 | 10 | 大林 | 太好了！有什么**办法**？ | Great! What's the method? |
 | 11 | 小美 | 一首歌，每天**重复**唱。 | One song, sung again and again every day. |
-| 12 | 大林 | **懂**了！什么时候开始？ | Got it! When do we start? |
+| 12 | 大林 | 我**懂**了！什么时候开始？ | Got it! When do we start? |
 | 13 | 小美 | 现在就开始。 | Right now. |
 | 14 | 大林 | 好，**等**我一分钟！ | OK, wait a minute for me! |
 | 15 | 小美 | 好，我等你。 | OK, I'll wait for you. |
@@ -220,7 +220,7 @@ True or false: "Dalin thinks he sings well." → false
 
 ## umum_6: The English club
 
-Awaiting approval. Place: school hallway with a blank notice board. Target words: 过来 (lesson 5)、广告 (lesson 5)、好处 (lesson 5)、交朋友 (lesson 6)、方法 (lesson 4)、对话 (lesson 4)、检查 (lesson 6).
+Filmed. Place: school hallway with a blank notice board. Target words: 过来 (lesson 5)、广告 (lesson 5)、好处 (lesson 5)、交朋友 (lesson 6)、方法 (lesson 4)、对话 (lesson 4)、检查 (lesson 6).
 
 | # | Who | Line | English |
 |---|---|---|---|

@@ -1,0 +1,19 @@
+{
+  "lines": [
+    {"who": "mei", "text": "你的新房间怎么样？", "shot": "wide"},
+    {"who": "lin", "text": "很不错，也很安静。", "shot": "lin"},
+    {"who": "mei", "text": "离学校远吗？", "shot": "two"},
+    {"who": "lin", "text": "不远，很近。", "shot": "lin"},
+    {"who": "mei", "text": "那很方便！", "shot": "mei"},
+    {"who": "lin", "text": "对，走路五分钟。", "shot": "two"},
+    {"who": "mei", "text": "房间大不大？", "shot": "mei"},
+    {"who": "lin", "text": "不大，一个人住很合适。", "shot": "lin"},
+    {"who": "mei", "text": "门是什么颜色的？", "shot": "two"},
+    {"who": "lin", "text": "红色的，很可爱。", "shot": "lin"},
+    {"who": "mei", "text": "晚上安全吗？", "shot": "mei"},
+    {"who": "lin", "text": "很安全，你放心。", "shot": "lin"},
+    {"who": "mei", "text": "我可以去看看吗？", "shot": "two"},
+    {"who": "lin", "text": "可以，今天就来吧！", "shot": "two"},
+    {"who": "mei", "text": "好，我们走！", "shot": "wide"}
+  ]
+}

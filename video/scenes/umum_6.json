@@ -1,0 +1,19 @@
+{
+  "lines": [
+    {"who": "mei", "text": "你过来看这个广告！", "shot": "wide"},
+    {"who": "lin", "text": "是什么广告？", "shot": "two"},
+    {"who": "mei", "text": "学校的英语活动。", "shot": "two"},
+    {"who": "lin", "text": "参加有什么好处？", "shot": "lin"},
+    {"who": "mei", "text": "可以交朋友！", "shot": "mei"},
+    {"who": "lin", "text": "我怕说不好。", "shot": "lin", "lin": "worry"},
+    {"who": "mei", "text": "没关系，多练习就好。", "shot": "mei"},
+    {"who": "lin", "text": "有什么好方法？", "shot": "lin"},
+    {"who": "mei", "text": "每天写一个对话。", "shot": "mei"},
+    {"who": "lin", "text": "你能帮我检查吗？", "shot": "two"},
+    {"who": "mei", "text": "能，写完给我。", "shot": "two"},
+    {"who": "lin", "text": "好！活动是什么时候？", "shot": "lin"},
+    {"who": "mei", "text": "星期六上午。", "shot": "mei"},
+    {"who": "lin", "text": "好，我有时间。", "shot": "lin"},
+    {"who": "mei", "text": "太好了，别忘了！", "shot": "wide"}
+  ]
+}
