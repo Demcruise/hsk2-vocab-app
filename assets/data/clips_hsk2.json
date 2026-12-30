@@ -210,5 +210,125 @@
       { "who": "mei", "t": [42.05, 44.34], "w": [["好", "hǎo"], ["，"], ["星期六", "xīng qī liù"], ["见", "jiàn"], ["！"]], "en": "OK, see you on Saturday!" }
     ],
     "truth": { "en": "Xiaomei doesn't want to go.", "ans": false }
+  },
+  "alam_3": {
+    "title": "A day at the seaside",
+    "video": "assets/video/hsk2-alam-3.mp4",
+    "cast": { "mei": "小美 Xiǎo Měi", "lin": "大林 Dà Lín" },
+    "words": [212, 442, 518, 355, 432, 196, 51],
+    "lines": [
+      { "who": "mei", "t": [0.35, 2.84], "w": [["明天", "míng tiān"], ["我们", "wǒ men"], ["去", "qù"], ["海边", "hǎi biān", 1], ["吧", "ba"], ["！"]], "en": "Let's go to the seaside tomorrow!" },
+      { "who": "lin", "t": [3.39, 5.83], "w": [["明天", "míng tiān"], ["天气", "tiān qì"], ["怎么样", "zěn me yàng"], ["？"]], "en": "What will the weather be like?" },
+      { "who": "mei", "t": [6.38, 8.96], "w": [["晴天", "qíng tiān", 1], ["，"], ["太阳", "tài yáng", 1], ["很", "hěn"], ["大", "dà"], ["。"]], "en": "A sunny day, with strong sun." },
+      { "who": "lin", "t": [9.51, 11.18], "w": [["那", "nà"], ["会", "huì"], ["很", "hěn"], ["热", "rè"], ["吧", "ba"], ["？"]], "en": "Won't it be hot, then?" },
+      { "who": "mei", "t": [11.73, 14.47], "w": [["不", "bú"], ["热", "rè"], ["，"], ["海边", "hǎi biān"], ["很", "hěn"], ["凉快", "liáng kuai", 1], ["。"]], "en": "No, it's nice and cool by the sea." },
+      { "who": "lin", "t": [15.02, 16.86], "w": [["气温", "qì wēn", 1], ["多少", "duō shao"], ["度", "dù"], ["？"]], "en": "What's the temperature?" },
+      { "who": "mei", "t": [17.41, 18.79], "w": [["二十五", "èr shí wǔ"], ["度", "dù"], ["。"]], "en": "25 degrees." },
+      { "who": "lin", "t": [19.34, 22.79], "w": [["太", "tài"], ["好", "hǎo"], ["了", "le"], ["！"], ["能", "néng"], ["带", "dài"], ["狗", "gǒu", 1], ["去", "qù"], ["吗", "ma"], ["？"]], "en": "Great! Can we take the dog?" },
+      { "who": "mei", "t": [23.34, 25.86], "w": [["能", "néng"], ["，"], ["那儿", "nà r"], ["有", "yǒu"], ["草地", "cǎo dì", 1], ["。"]], "en": "Yes, there's a lawn there." },
+      { "who": "lin", "t": [26.41, 28.91], "w": [["它", "tā"], ["最", "zuì"], ["喜欢", "xǐ huan"], ["草地", "cǎo dì"], ["了", "le"], ["！"]], "en": "It loves lawns!" },
+      { "who": "mei", "t": [29.46, 31.41], "w": [["我们", "wǒ men"], ["几", "jǐ"], ["点", "diǎn"], ["出发", "chū fā"], ["？"]], "en": "What time do we leave?" },
+      { "who": "lin", "t": [31.96, 34.39], "w": [["早上", "zǎo shang"], ["八", "bā"], ["点", "diǎn"], ["，"], ["好", "hǎo"], ["吗", "ma"], ["？"]], "en": "Eight in the morning, OK?" },
+      { "who": "mei", "t": [34.94, 37.28], "w": [["好", "hǎo"], ["，"], ["我", "wǒ"], ["带", "dài"], ["点", "diǎn"], ["吃", "chī"], ["的", "de"], ["。"]], "en": "OK, I'll bring some food." },
+      { "who": "lin", "t": [37.83, 39.34], "w": [["那", "nà"], ["我", "wǒ"], ["带", "dài"], ["水", "shuǐ"], ["。"]], "en": "Then I'll bring the water." },
+      { "who": "mei", "t": [39.89, 41.95], "w": [["好", "hǎo"], ["，"], ["明天", "míng tiān"], ["见", "jiàn"], ["！"]], "en": "OK, see you tomorrow!" }
+    ],
+    "truth": { "en": "They will take the dog.", "ans": true }
+  },
+  "sifat_3": {
+    "title": "Dalin's new room",
+    "video": "assets/video/hsk2-sifat-3.mp4",
+    "cast": { "mei": "小美 Xiǎo Měi", "lin": "大林 Dà Lín" },
+    "words": [30, 4, 295, 157, 222, 227, 318, 5],
+    "lines": [
+      { "who": "mei", "t": [0.35, 2.86], "w": [["你", "nǐ"], ["的", "de"], ["新", "xīn"], ["房间", "fáng jiān"], ["怎么样", "zěn me yàng"], ["？"]], "en": "How is your new room?" },
+      { "who": "lin", "t": [3.41, 6.03], "w": [["很", "hěn"], ["不错", "bú cuò", 1], ["，"], ["也", "yě"], ["很", "hěn"], ["安静", "ān jìng", 1], ["。"]], "en": "Pretty good, and quiet too." },
+      { "who": "mei", "t": [6.58, 8.43], "w": [["离", "lí"], ["学校", "xué xiào"], ["远", "yuǎn"], ["吗", "ma"], ["？"]], "en": "Is it far from school?" },
+      { "who": "lin", "t": [8.98, 10.85], "w": [["不", "bù"], ["远", "yuǎn"], ["，"], ["很", "hěn"], ["近", "jìn", 1], ["。"]], "en": "No, it's very near." },
+      { "who": "mei", "t": [11.4, 12.95], "w": [["那", "nà"], ["很", "hěn"], ["方便", "fāng biàn", 1], ["！"]], "en": "That's convenient!" },
+      { "who": "lin", "t": [13.5, 15.84], "w": [["对", "duì"], ["，"], ["走路", "zǒu lù"], ["五", "wǔ"], ["分钟", "fēn zhōng"], ["。"]], "en": "Yes, a five-minute walk." },
+      { "who": "mei", "t": [16.39, 18.21], "w": [["房间", "fáng jiān"], ["大", "dà"], ["不", "bu"], ["大", "dà"], ["？"]], "en": "Is the room big?" },
+      { "who": "lin", "t": [18.76, 21.75], "w": [["不", "bú"], ["大", "dà"], ["，"], ["一", "yí"], ["个", "gè"], ["人", "rén"], ["住", "zhù"], ["很", "hěn"], ["合适", "hé shì", 1], ["。"]], "en": "No, but it's right for one person." },
+      { "who": "mei", "t": [22.3, 24.56], "w": [["门", "mén"], ["是", "shì"], ["什么", "shén me"], ["颜色", "yán sè"], ["的", "de"], ["？"]], "en": "What color is the door?" },
+      { "who": "lin", "t": [25.11, 27.4], "w": [["红色", "hóng sè", 1], ["的", "de"], ["，"], ["很", "hěn"], ["可爱", "kě ài", 1], ["。"]], "en": "Red. It's cute." },
+      { "who": "mei", "t": [27.95, 29.77], "w": [["晚上", "wǎn shang"], ["安全", "ān quán", 1], ["吗", "ma"], ["？"]], "en": "Is it safe at night?" },
+      { "who": "lin", "t": [30.32, 32.76], "w": [["很", "hěn"], ["安全", "ān quán"], ["，"], ["你", "nǐ"], ["放心", "fàng xīn"], ["。"]], "en": "Very safe, don't worry." },
+      { "who": "mei", "t": [33.31, 35.65], "w": [["我", "wǒ"], ["可以", "kě yǐ"], ["去", "qù"], ["看看", "kàn kan"], ["吗", "ma"], ["？"]], "en": "Can I go and see it?" },
+      { "who": "lin", "t": [36.2, 38.93], "w": [["可以", "kě yǐ"], ["，"], ["今天", "jīn tiān"], ["就", "jiù"], ["来", "lái"], ["吧", "ba"], ["！"]], "en": "Sure, come today!" },
+      { "who": "mei", "t": [39.48, 41.37], "w": [["好", "hǎo"], ["，"], ["我们", "wǒ men"], ["走", "zǒu"], ["！"]], "en": "OK, let's go!" }
+    ],
+    "truth": { "en": "Dalin's room is far from school.", "ans": false }
+  },
+  "sifat_6": {
+    "title": "The new schoolbag",
+    "video": "assets/video/hsk2-sifat-6.mp4",
+    "cast": { "mei": "小美 Xiǎo Měi", "lin": "大林 Dà Lín" },
+    "words": [416, 631, 521, 338, 364, 437, 371, 540],
+    "lines": [
+      { "who": "mei", "t": [0.35, 2.73], "w": [["这", "zhè"], ["是", "shì"], ["你", "nǐ"], ["的", "de"], ["新", "xīn"], ["书包", "shū bāo"], ["吗", "ma"], ["？"]], "en": "Is this your new schoolbag?" },
+      { "who": "lin", "t": [3.28, 4.96], "w": [["对", "duì"], ["，"], ["漂亮", "piào liang", 1], ["吗", "ma"], ["？"]], "en": "Yes. Is it pretty?" },
+      { "who": "mei", "t": [5.51, 9.19], "w": [["漂亮", "piào liang"], ["！"], ["颜色", "yán sè", 1], ["很", "hěn"], ["特别", "tè bié", 1], ["。"]], "en": "Yes! The color is special." },
+      { "who": "lin", "t": [9.74, 11.84], "w": [["你", "nǐ"], ["喜欢", "xǐ huan"], ["蓝色", "lán sè", 1], ["吗", "ma"], ["？"]], "en": "Do you like blue?" },
+      { "who": "mei", "t": [12.39, 15.33], "w": [["喜欢", "xǐ huan"], ["，"], ["今年", "jīn nián"], ["很", "hěn"], ["流行", "liú xíng", 1], ["。"]], "en": "Yes, it's very popular this year." },
+      { "who": "lin", "t": [15.88, 17.82], "w": [["书包", "shū bāo"], ["也", "yě"], ["很", "hěn"], ["轻", "qīng", 1], ["。"]], "en": "The bag is light too." },
+      { "who": "mei", "t": [18.37, 21.29], "w": [["真", "zhēn"], ["的", "de"], ["？"], ["我", "wǒ"], ["看看", "kàn kan"], ["。"]], "en": "Really? Let me see." },
+      { "who": "lin", "t": [21.84, 23.5], "w": [["好", "hǎo"], ["，"], ["给", "gěi"], ["你", "nǐ"], ["。"]], "en": "OK, here you are." },
+      { "who": "mei", "t": [24.05, 27.39], "w": [["真", "zhēn"], ["轻", "qīng"], ["！"], ["在", "zài"], ["哪儿", "nǎ r"], ["买", "mǎi"], ["的", "de"], ["？"]], "en": "So light! Where did you buy it?" },
+      { "who": "lin", "t": [27.94, 30.54], "w": [["在", "zài"], ["学校", "xué xiào"], ["旁边", "páng biān"], ["的", "de"], ["商店", "shāng diàn"], ["。"]], "en": "At the shop next to the school." },
+      { "who": "mei", "t": [31.09, 33.31], "w": [["还", "hái"], ["有", "yǒu"], ["别的", "bié de"], ["颜色", "yán sè"], ["吗", "ma"], ["？"]], "en": "Are there other colors?" },
+      { "who": "lin", "t": [33.86, 36.25], "w": [["有", "yǒu"], ["，"], ["还", "hái"], ["有", "yǒu"], ["绿色", "lǜ sè", 1], ["的", "de"], ["。"]], "en": "Yes, there's a green one too." },
+      { "who": "mei", "t": [36.8, 38.77], "w": [["绿色", "lǜ sè"], ["的", "de"], ["好看", "hǎo kàn"], ["吗", "ma"], ["？"]], "en": "Does the green one look good?" },
+      { "who": "lin", "t": [39.32, 40.82], "w": [["也", "yě"], ["挺好", "tǐng hǎo", 1], ["的", "de"], ["！"]], "en": "It's very good too!" },
+      { "who": "mei", "t": [41.37, 43.63], "w": [["那", "nà"], ["我", "wǒ"], ["也", "yě"], ["去", "qù"], ["买", "mǎi"], ["一", "yí"], ["个", "gè"], ["！"]], "en": "Then I'll go and buy one too!" }
+    ],
+    "truth": { "en": "The schoolbag is heavy.", "ans": false }
+  },
+  "umum_3": {
+    "title": "The singing contest",
+    "video": "assets/video/hsk2-umum-3.mp4",
+    "cast": { "mei": "小美 Xiǎo Měi", "lin": "大林 Dà Lín" },
+    "words": [141, 49, 87, 12, 9, 66, 134, 120],
+    "lines": [
+      { "who": "mei", "t": [0.35, 2.22], "w": [["你", "nǐ"], ["在", "zài"], ["看", "kàn"], ["什么", "shén me"], ["？"]], "en": "What are you looking at?" },
+      { "who": "lin", "t": [2.77, 4.45], "w": [["老师", "lǎo shī"], ["的", "de"], ["短信", "duǎn xìn", 1], ["。"]], "en": "A text message from the teacher." },
+      { "who": "mei", "t": [5.0, 6.88], "w": [["老师", "lǎo shī"], ["说", "shuō"], ["什么", "shén me"], ["？"]], "en": "What does the teacher say?" },
+      { "who": "lin", "t": [7.43, 10.56], "w": [["问", "wèn"], ["我", "wǒ"], ["想", "xiǎng"], ["不", "bu"], ["想", "xiǎng"], ["参加", "cān jiā", 1], ["比赛", "bǐ sài"], ["。"]], "en": "Asking if I want to join a contest." },
+      { "who": "mei", "t": [11.11, 12.6], "w": [["什么", "shén me"], ["比赛", "bǐ sài"], ["？"]], "en": "What contest?" },
+      { "who": "lin", "t": [13.15, 14.6], "w": [["唱歌", "chàng gē"], ["比赛", "bǐ sài"], ["。"]], "en": "A singing contest." },
+      { "who": "mei", "t": [15.15, 17.34], "w": [["你", "nǐ"], ["打算", "dǎ suàn", 1], ["参加", "cān jiā"], ["吗", "ma"], ["？"]], "en": "Do you plan to join?" },
+      { "who": "lin", "t": [17.89, 20.81], "w": [["我", "wǒ"], ["想", "xiǎng"], ["，"], ["可是", "kě shì"], ["唱", "chàng"], ["得", "de"], ["不", "bù"], ["好", "hǎo"], ["。"]], "en": "I want to, but I don't sing well." },
+      { "who": "mei", "t": [21.36, 23.95], "w": [["没关系", "méi guān xi"], ["，"], ["我", "wǒ"], ["帮助", "bāng zhù", 1], ["你", "nǐ"], ["。"]], "en": "That's OK, I'll help you." },
+      { "who": "lin", "t": [24.5, 27.97], "w": [["太", "tài"], ["好", "hǎo"], ["了", "le"], ["！"], ["有", "yǒu"], ["什么", "shén me"], ["办法", "bàn fǎ", 1], ["？"]], "en": "Great! What's the method?" },
+      { "who": "mei", "t": [28.52, 31.49], "w": [["一", "yì"], ["首", "shǒu"], ["歌", "gē"], ["，"], ["每天", "měi tiān"], ["重复", "chóng fù", 1], ["唱", "chàng"], ["。"]], "en": "One song, sung again and again every day." },
+      { "who": "lin", "t": [32.04, 35.72], "w": [["我", "wǒ"], ["懂", "dǒng", 1], ["了", "le"], ["！"], ["什么", "shén me"], ["时候", "shí hou"], ["开始", "kāi shǐ"], ["？"]], "en": "Got it! When do we start?" },
+      { "who": "mei", "t": [36.27, 38.35], "w": [["现在", "xiàn zài"], ["就", "jiù"], ["开始", "kāi shǐ"], ["。"]], "en": "Right now." },
+      { "who": "lin", "t": [38.9, 41.34], "w": [["好", "hǎo"], ["，"], ["等", "děng", 1], ["我", "wǒ"], ["一", "yì"], ["分钟", "fēn zhōng"], ["！"]], "en": "OK, wait a minute for me!" },
+      { "who": "mei", "t": [41.89, 43.82], "w": [["好", "hǎo"], ["，"], ["我", "wǒ"], ["等", "děng"], ["你", "nǐ"], ["。"]], "en": "OK, I'll wait for you." }
+    ],
+    "truth": { "en": "Dalin thinks he sings well.", "ans": false }
+  },
+  "umum_6": {
+    "title": "The English club",
+    "video": "assets/video/hsk2-umum-6.mp4",
+    "cast": { "mei": "小美 Xiǎo Měi", "lin": "大林 Dà Lín" },
+    "words": [207, 205, 215, 271, 159, 145, 262],
+    "lines": [
+      { "who": "mei", "t": [0.35, 2.88], "w": [["你", "nǐ"], ["过来", "guò lái", 1], ["看", "kàn"], ["这个", "zhè ge"], ["广告", "guǎng gào", 1], ["！"]], "en": "Come over and look at this ad!" },
+      { "who": "lin", "t": [3.44, 5.12], "w": [["是", "shì"], ["什么", "shén me"], ["广告", "guǎng gào"], ["？"]], "en": "What's it for?" },
+      { "who": "mei", "t": [5.67, 7.99], "w": [["学校", "xué xiào"], ["的", "de"], ["英语", "yīng yǔ"], ["活动", "huó dòng"], ["。"]], "en": "The school's English activity." },
+      { "who": "lin", "t": [8.54, 10.99], "w": [["参加", "cān jiā"], ["有", "yǒu"], ["什么", "shén me"], ["好处", "hǎo chù", 1], ["？"]], "en": "What are the benefits of joining?" },
+      { "who": "mei", "t": [11.54, 13.44], "w": [["可以", "kě yǐ"], ["交朋友", "jiāo péng you", 1], ["！"]], "en": "You can make friends!" },
+      { "who": "lin", "t": [13.99, 15.9], "w": [["我", "wǒ"], ["怕", "pà"], ["说", "shuō"], ["不", "bù"], ["好", "hǎo"], ["。"]], "en": "I'm afraid I'll speak badly." },
+      { "who": "mei", "t": [16.45, 19.38], "w": [["没关系", "méi guān xi"], ["，"], ["多", "duō"], ["练习", "liàn xí"], ["就", "jiù"], ["好", "hǎo"], ["。"]], "en": "That's OK, just practice more." },
+      { "who": "lin", "t": [19.93, 22.13], "w": [["有", "yǒu"], ["什么", "shén me"], ["好", "hǎo"], ["方法", "fāng fǎ", 1], ["？"]], "en": "What's a good method?" },
+      { "who": "mei", "t": [22.68, 25.04], "w": [["每天", "měi tiān"], ["写", "xiě"], ["一", "yí"], ["个", "gè"], ["对话", "duì huà", 1], ["。"]], "en": "Write a dialogue every day." },
+      { "who": "lin", "t": [25.59, 27.89], "w": [["你", "nǐ"], ["能", "néng"], ["帮", "bāng"], ["我", "wǒ"], ["检查", "jiǎn chá", 1], ["吗", "ma"], ["？"]], "en": "Can you check it for me?" },
+      { "who": "mei", "t": [28.44, 30.65], "w": [["能", "néng"], ["，"], ["写", "xiě"], ["完", "wán"], ["给", "gěi"], ["我", "wǒ"], ["。"]], "en": "Yes, give it to me when it's done." },
+      { "who": "lin", "t": [31.2, 34.84], "w": [["好", "hǎo"], ["！"], ["活动", "huó dòng"], ["是", "shì"], ["什么", "shén me"], ["时候", "shí hou"], ["？"]], "en": "Great! When is the activity?" },
+      { "who": "mei", "t": [35.39, 37.28], "w": [["星期六", "xīng qī liù"], ["上午", "shàng wǔ"], ["。"]], "en": "Saturday morning." },
+      { "who": "lin", "t": [37.83, 39.88], "w": [["好", "hǎo"], ["，"], ["我", "wǒ"], ["有", "yǒu"], ["时间", "shí jiān"], ["。"]], "en": "Good, I'm free." },
+      { "who": "mei", "t": [40.43, 42.71], "w": [["太", "tài"], ["好", "hǎo"], ["了", "le"], ["，"], ["别", "bié"], ["忘", "wàng"], ["了", "le"], ["！"]], "en": "Great, don't forget!" }
+    ],
+    "truth": { "en": "The club meets on Sunday.", "ans": false }
   }
 }

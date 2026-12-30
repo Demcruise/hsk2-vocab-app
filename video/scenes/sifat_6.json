@@ -1,0 +1,19 @@
+{
+  "lines": [
+    {"who": "mei", "text": "这是你的新书包吗？", "shot": "wide", "lin": "raise"},
+    {"who": "lin", "text": "对，漂亮吗？", "shot": "lin", "lin": "raise"},
+    {"who": "mei", "text": "漂亮！颜色很特别。", "shot": "mei", "lin": "raise"},
+    {"who": "lin", "text": "你喜欢蓝色吗？", "shot": "two", "lin": "raise"},
+    {"who": "mei", "text": "喜欢，今年很流行。", "shot": "mei", "lin": "raise"},
+    {"who": "lin", "text": "书包也很轻。", "shot": "lin", "lin": "raise"},
+    {"who": "mei", "text": "真的？我看看。", "shot": "two", "lin": "raise"},
+    {"who": "lin", "text": "好，给你。", "shot": "lin", "lin": "raise"},
+    {"who": "mei", "text": "真轻！在哪儿买的？", "shot": "mei"},
+    {"who": "lin", "text": "在学校旁边的商店。", "shot": "lin"},
+    {"who": "mei", "text": "还有别的颜色吗？", "shot": "two"},
+    {"who": "lin", "text": "有，还有绿色的。", "shot": "lin"},
+    {"who": "mei", "text": "绿色的好看吗？", "shot": "mei"},
+    {"who": "lin", "text": "也挺好的！", "shot": "two"},
+    {"who": "mei", "text": "那我也去买一个！", "shot": "wide"}
+  ]
+}
